@@ -109,30 +109,28 @@ export default function NewsStrip({ locale }: { locale: string }) {
         background: 'radial-gradient(circle at 80% 50%, rgba(63,168,154,0.2), transparent 60%), linear-gradient(135deg, var(--ink-900), var(--ink-700))',
         color: '#fff', padding: '80px 0', position: 'relative', overflow: 'hidden',
       }}>
-        <div className="wrap" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '48px', alignItems: 'center' }}>
-          <div>
-            <span className="eyebrow" style={{ color: 'var(--sand-400)', fontFamily: ff }}>
-              {isAr ? 'تواصل مع البرنامج' : 'Engage with the programme'}
-            </span>
-            <h2 style={{
-              fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
-              color: '#fff', maxWidth: '24ch', marginTop: '14px',
-            }}>
-              {isAr
-                ? 'المانحون، الشركاء، الباحثون — تواصلوا معنا.'
-                : 'Donors, partners, researchers — get in touch.'}
-            </h2>
-            <p style={{ color: 'rgba(255,255,255,0.8)', maxWidth: '50ch', fontFamily: ff }}>
-              {isAr
-                ? 'فريق عمل AWSP يرحّب باستفسارات جميع أصحاب المصلحة. سيرد ممثل خلال خمسة أيام عمل.'
-                : 'The AWSP Taskforce welcomes enquiries from all stakeholders. A representative will respond within five working days.'}
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link href={`/${locale}/contact`} className="btn btn-light" style={{ fontFamily: ff }}>
+        <div className="wrap">
+          <span className="eyebrow" style={{ color: 'var(--sand-400)', fontFamily: ff }}>
+            {isAr ? 'تواصل مع البرنامج' : 'Engage with the programme'}
+          </span>
+          <h2 style={{
+            fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
+            color: '#fff', maxWidth: '24ch', marginTop: '14px',
+          }}>
+            {isAr
+              ? 'المانحون، الشركاء، الباحثون — تواصلوا معنا.'
+              : 'Donors, partners, researchers — get in touch.'}
+          </h2>
+          <p style={{ color: 'rgba(255,255,255,0.8)', maxWidth: '50ch', fontFamily: ff }}>
+            {isAr
+              ? 'فريق عمل AWSP يرحّب باستفسارات جميع أصحاب المصلحة. سيرد ممثل خلال خمسة أيام عمل.'
+              : 'The AWSP Taskforce welcomes enquiries from all stakeholders. A representative will respond within five working days.'}
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '28px', maxWidth: '320px' }}>
+            <Link href={`/${locale}/contact`} className="btn btn-light" style={{ fontFamily: ff, justifyContent: 'center' }}>
               {isAr ? 'التواصل مع فريق العمل' : 'Contact the Taskforce'}
             </Link>
-            <Link href={`/${locale}/about`} className="btn btn-outline-light" style={{ fontFamily: ff }}>
+            <Link href={`/${locale}/about`} className="btn btn-outline-light" style={{ fontFamily: ff, justifyContent: 'center' }}>
               {isAr ? 'قراءة الإطار' : 'Read the framework'}
             </Link>
           </div>

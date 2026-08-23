@@ -34,6 +34,7 @@ export default function NewsPage({
 
   const featured = newsData.find(n => n.featured);
   const rest = filtered.filter(n => !n.featured || activeCategory);
+  const postsList = activeCategory ? filtered : rest;
 
   return (
     <>
@@ -194,8 +195,8 @@ export default function NewsPage({
             })}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
-            {(activeCategory ? filtered : rest).map(post => (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            {postsList.map(post => (
               <article key={post.id} style={{
                 background: '#fff', border: '1px solid var(--line)',
                 borderRadius: 'var(--radius-lg)', overflow: 'hidden',
@@ -236,12 +237,14 @@ export default function NewsPage({
                     fontFamily: serif, fontSize: '1.15rem',
                     lineHeight: 1.3, color: 'var(--ink-800)',
                     marginBottom: '10px', flex: 1,
+                    whiteSpace: 'normal', overflowWrap: 'break-word',
                   }}>
                     {isAr ? post.title_ar : post.title_en}
                   </h3>
                   <p style={{
                     fontFamily: ff, fontSize: '13px',
                     color: 'var(--gray-600)', lineHeight: 1.6, marginBottom: '16px',
+                    whiteSpace: 'normal', overflowWrap: 'break-word',
                   }}>
                     {isAr ? post.excerpt_ar : post.excerpt_en}
                   </p>
