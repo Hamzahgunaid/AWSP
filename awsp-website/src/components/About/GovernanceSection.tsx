@@ -71,8 +71,8 @@ export default function GovernanceSection({ locale }: { locale: string }) {
         </div>
 
         {/* Role cards */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
+        <div className="stack-mobile" style={{
+          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', minWidth: 0,
           gap: '24px', marginBottom: '80px',
         }}>
           {ROLES.map(role => (

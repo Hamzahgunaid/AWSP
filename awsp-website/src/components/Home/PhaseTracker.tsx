@@ -22,8 +22,8 @@ export default function PhaseTracker({ locale }: { locale: string }) {
       <div className="wrap">
 
         {/* Intro: two-column — headline left, summary card right */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: '1fr 1.2fr',
+        <div className="stack-mobile" style={{
+          display: 'grid', gridTemplateColumns: '1fr 1.2fr', minWidth: 0,
           gap: '64px', alignItems: 'end', marginBottom: '80px',
         }}>
           <div>
@@ -189,10 +189,10 @@ export default function PhaseTracker({ locale }: { locale: string }) {
 
                   {/* Expandable body */}
                   {isOpen && (
-                    <div style={{
+                    <div className="stack-mobile" style={{
                       padding: '24px 28px 28px',
                       borderTop: '1px solid var(--line)',
-                      display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '36px',
+                      display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '36px', minWidth: 0,
                     }}>
                       <div>
                         <p style={{ color: 'var(--gray-700)', lineHeight: 1.6, fontFamily: ff, fontSize: '15px', marginBottom: '20px' }}>

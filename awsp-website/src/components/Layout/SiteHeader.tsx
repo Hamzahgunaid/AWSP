@@ -80,7 +80,7 @@ export default function SiteHeader({ locale }: { locale: string }) {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <nav className="hidden md:flex" style={{ alignItems: 'center', gap: '4px' }}>
             {NAV.map(item => {
               const active = isActive(item.href);
               return (

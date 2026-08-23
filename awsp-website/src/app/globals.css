@@ -39,18 +39,27 @@
   --font-arabic: 'Cairo', 'Noto Naskh Arabic', sans-serif;
   --maxw: 1280px;
   --maxw-narrow: 980px;
-  --gutter: 32px;
+  --container-padding: clamp(1rem, 4vw, 2rem);
+  --gutter: var(--container-padding);
   --radius-sm: 4px;
   --radius: 8px;
   --radius-lg: 16px;
   --radius-pill: 999px;
   --header-h: 74px;
+
+  /* Fluid type scale */
+  --fs-hero: clamp(1.75rem, 5vw + 1rem, 3.25rem);
+  --fs-h1: clamp(1.5rem, 4vw + 0.75rem, 2.5rem);
+  --fs-h2: clamp(1.25rem, 3vw + 0.5rem, 1.875rem);
+  --fs-body-lg: clamp(1rem, 1.5vw + 0.5rem, 1.125rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body {
   margin: 0; padding: 0;
+  width: 100%;
+  overflow-x: hidden;
   background: var(--paper);
   color: var(--gray-900);
   font-size: 16px;
@@ -96,7 +105,6 @@ section.dense { padding: 64px 0; }
 .wrap-narrow { max-width: var(--maxw-narrow); margin: 0 auto; padding: 0 var(--gutter); }
 
 @media (max-width: 720px) {
-  :root { --gutter: 20px; }
   section { padding: 64px 0; }
 }
 
@@ -238,4 +246,24 @@ html[dir='rtl'] .lead { font-family: var(--font-arabic); }
 }
 @media (max-width: 700px) {
   .dash-grid > * { grid-column: span 12 !important; }
+}
+
+/* Mobile-first container/grid safety net — prevents fixed-column
+   inline grids from forcing horizontal overflow at narrow widths. */
+.stack-mobile,
+.stack-mobile-wide {
+  min-width: 0;
+}
+.stack-mobile > *,
+.stack-mobile-wide > * {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .stack-mobile-wide { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  .stack-mobile { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 480px) {
+  .stack-mobile-sm { grid-template-columns: 1fr !important; }
 }

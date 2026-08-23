@@ -48,9 +48,9 @@ export default function HeroSection({ locale }: { locale: string }) {
       }} />
 
       {/* Two-column content grid */}
-      <div className="wrap" style={{
+      <div className="wrap hero-two-col" style={{
         position: 'relative', width: '100%',
-        display: 'grid', gridTemplateColumns: '1.4fr 1fr',
+        display: 'grid', gridTemplateColumns: '1.4fr 1fr', minWidth: 0,
         alignItems: 'end', padding: '80px 0 64px', gap: '48px',
       }}>
 

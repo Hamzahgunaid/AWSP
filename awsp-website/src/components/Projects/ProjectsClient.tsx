@@ -286,6 +286,8 @@ export default function ProjectsClient({
               </div>
             ) : (
               <>
+              <div style={{ overflowX: 'auto' }}>
+              <div style={{ minWidth: '640px' }}>
                 {/* Table header */}
                 <div style={{
                   display: 'grid',
@@ -353,6 +355,8 @@ export default function ProjectsClient({
                     </span>
                   </div>
                 ))}
+              </div>
+              </div>
 
                 {/* Pagination */}
                 {totalPages > 1 && (

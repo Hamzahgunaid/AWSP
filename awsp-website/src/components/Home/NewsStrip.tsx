@@ -52,7 +52,7 @@ export default function NewsStrip({ locale }: { locale: string }) {
             </Link>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: '24px' }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: '24px', minWidth: 0 }}>
             {MOCK_NEWS.map((item, i) => (
               <article key={i} style={{
                 background: '#fff', borderRadius: 'var(--radius-lg)',
