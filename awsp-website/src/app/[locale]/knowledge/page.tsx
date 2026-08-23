@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useRef, useState } from 'react';
+import { use, useState } from 'react';
 import documentsData from '@/data/documents.json';
 
 const DOC_TYPES = [
@@ -41,26 +41,6 @@ export default function KnowledgePage({
 
   const [activeType, setActiveType] = useState<string | null>(null);
   const [search, setSearch] = useState('');
-  const [activeFeatured, setActiveFeatured] = useState(0);
-  const featuredTrackRef = useRef<HTMLDivElement>(null);
-
-  const handleFeaturedScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const el = e.currentTarget;
-    const children = Array.from(el.children) as HTMLElement[];
-    let closest = 0, minDist = Infinity;
-    children.forEach((c, i) => {
-      const dist = Math.abs(c.offsetLeft - el.scrollLeft);
-      if (dist < minDist) { minDist = dist; closest = i; }
-    });
-    setActiveFeatured(closest);
-  };
-
-  const scrollFeaturedTo = (i: number) => {
-    const el = featuredTrackRef.current;
-    if (!el) return;
-    const child = el.children[i] as HTMLElement | undefined;
-    if (child) el.scrollTo({ left: child.offsetLeft, behavior: 'smooth' });
-  };
 
   const filtered = documentsData.filter(doc => {
     const matchType = !activeType || doc.type === activeType;
@@ -135,12 +115,7 @@ export default function KnowledgePage({
               {isAr ? 'الإصدارات المميزة' : 'Featured Publications'}
             </h2>
           </div>
-          <div
-            ref={featuredTrackRef}
-            onScroll={handleFeaturedScroll}
-            className="mobile-carousel"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}
-          >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {featured.map(doc => (
               <div key={doc.id} style={{
                 background: '#fff', border: '1px solid var(--line)',
@@ -234,17 +209,6 @@ export default function KnowledgePage({
                   )}
                 </div>
               </div>
-            ))}
-          </div>
-          <div className="carousel-dots">
-            {featured.map((doc, i) => (
-              <button
-                key={doc.id}
-                type="button"
-                aria-label={`${isAr ? 'الانتقال إلى البطاقة' : 'Go to card'} ${i + 1}`}
-                className={`carousel-dot${i === activeFeatured ? ' active' : ''}`}
-                onClick={() => scrollFeaturedTo(i)}
-              />
             ))}
           </div>
         </div>
