@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useState } from 'react';
+import { use, useRef, useState } from 'react';
 import Link from 'next/link';
 import newsData from '@/data/news.json';
 
@@ -27,6 +27,26 @@ export default function NewsPage({
   const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [activePost, setActivePost] = useState(0);
+  const postsTrackRef = useRef<HTMLDivElement>(null);
+
+  const handlePostsScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const children = Array.from(el.children) as HTMLElement[];
+    let closest = 0, minDist = Infinity;
+    children.forEach((c, i) => {
+      const dist = Math.abs(c.offsetLeft - el.scrollLeft);
+      if (dist < minDist) { minDist = dist; closest = i; }
+    });
+    setActivePost(closest);
+  };
+
+  const scrollPostTo = (i: number) => {
+    const el = postsTrackRef.current;
+    if (!el) return;
+    const child = el.children[i] as HTMLElement | undefined;
+    if (child) el.scrollTo({ left: child.offsetLeft, behavior: 'smooth' });
+  };
 
   const filtered = newsData.filter(n =>
     !activeCategory || n.category === activeCategory
@@ -163,7 +183,7 @@ export default function NewsPage({
         <div className="wrap">
 
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '40px' }}>
-            <button onClick={() => setActiveCategory(null)}
+            <button onClick={() => { setActiveCategory(null); setActivePost(0); }}
               style={{
                 padding: '7px 16px', borderRadius: 'var(--radius-pill)',
                 border: `2px solid ${!activeCategory ? 'var(--ink-800)' : 'var(--line-2)'}`,
@@ -179,7 +199,7 @@ export default function NewsPage({
               if (!count) return null;
               const isActive = activeCategory === cat.id;
               return (
-                <button key={cat.id} onClick={() => setActiveCategory(isActive ? null : cat.id)}
+                <button key={cat.id} onClick={() => { setActiveCategory(isActive ? null : cat.id); setActivePost(0); }}
                   style={{
                     padding: '7px 16px', borderRadius: 'var(--radius-pill)',
                     border: `2px solid ${isActive ? 'var(--teal-500)' : 'var(--line-2)'}`,
@@ -194,8 +214,15 @@ export default function NewsPage({
             })}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
-            {(activeCategory ? filtered : rest).map(post => (
+          {(() => { const postsList = activeCategory ? filtered : rest; return (
+          <>
+          <div
+            ref={postsTrackRef}
+            onScroll={handlePostsScroll}
+            className="mobile-carousel"
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}
+          >
+            {postsList.map(post => (
               <article key={post.id} style={{
                 background: '#fff', border: '1px solid var(--line)',
                 borderRadius: 'var(--radius-lg)', overflow: 'hidden',
@@ -236,12 +263,14 @@ export default function NewsPage({
                     fontFamily: serif, fontSize: '1.15rem',
                     lineHeight: 1.3, color: 'var(--ink-800)',
                     marginBottom: '10px', flex: 1,
+                    whiteSpace: 'normal', overflowWrap: 'break-word',
                   }}>
                     {isAr ? post.title_ar : post.title_en}
                   </h3>
                   <p style={{
                     fontFamily: ff, fontSize: '13px',
                     color: 'var(--gray-600)', lineHeight: 1.6, marginBottom: '16px',
+                    whiteSpace: 'normal', overflowWrap: 'break-word',
                   }}>
                     {isAr ? post.excerpt_ar : post.excerpt_en}
                   </p>
@@ -266,6 +295,19 @@ export default function NewsPage({
               </article>
             ))}
           </div>
+          <div className="carousel-dots">
+            {postsList.map((post, i) => (
+              <button
+                key={post.id}
+                type="button"
+                aria-label={`${isAr ? 'الانتقال إلى البطاقة' : 'Go to card'} ${i + 1}`}
+                className={`carousel-dot${i === activePost ? ' active' : ''}`}
+                onClick={() => scrollPostTo(i)}
+              />
+            ))}
+          </div>
+          </>
+          ); })()}
 
         </div>
       </section>

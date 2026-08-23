@@ -91,7 +91,7 @@ export default function PhasesSection({ locale }: { locale: string }) {
                   <button
                     onClick={() => setOpen(isOpen ? null : i)}
                     style={{
-                      width: '100%', display: 'flex',
+                      width: '100%', display: 'flex', flexWrap: 'wrap',
                       justifyContent: 'space-between', alignItems: 'flex-start',
                       padding: '20px 28px', gap: '16px',
                       background: 'transparent', border: 'none',

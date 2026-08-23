@@ -286,7 +286,8 @@ export default function ProjectsClient({
               </div>
             ) : (
               <>
-              <div style={{ overflowX: 'auto' }}>
+              {/* Desktop/tablet: table view */}
+              <div className="hidden md:block" style={{ overflowX: 'auto' }}>
               <div style={{ minWidth: '640px' }}>
                 {/* Table header */}
                 <div style={{
@@ -356,6 +357,65 @@ export default function ProjectsClient({
                   </div>
                 ))}
               </div>
+              </div>
+
+              {/* Mobile: stacked card list */}
+              <div className="md:hidden" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {paginated.map(p => (
+                  <div key={p.id} style={{
+                    background: '#fff', border: '1px solid var(--line)',
+                    borderRadius: 'var(--radius-lg)', padding: '18px 20px',
+                  }}>
+                    <div style={{ fontFamily: ff, fontWeight: '600', fontSize: '14px', color: 'var(--ink-800)', marginBottom: '2px', lineHeight: 1.4 }}>
+                      {displayName(p, isAr)}
+                    </div>
+                    <div style={{ fontFamily: ff, fontSize: '11px', color: 'var(--gray-400)', marginBottom: '14px' }}>
+                      {p.implementer_ar || p.implementer_en || '—'} · {p.year}
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '12px', borderTop: '1px solid var(--line)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+                        <span style={{ fontFamily: ff, fontSize: '11px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--gray-400)' }}>
+                          {isAr ? 'المديرية' : 'District'}
+                        </span>
+                        <span style={{ fontFamily: ff, fontSize: '13px', color: 'var(--gray-700)', textAlign: 'end' }}>
+                          {displayDistrict(p, isAr)}
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                        <span style={{ fontFamily: ff, fontSize: '11px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--gray-400)' }}>
+                          {isAr ? 'نوع التدخل' : 'Intervention'}
+                        </span>
+                        <span style={{
+                          display: 'inline-block', padding: '2px 8px',
+                          borderRadius: 'var(--radius-pill)', fontSize: '11px',
+                          fontWeight: '600', fontFamily: ff,
+                          background: 'rgba(42,138,138,0.1)', color: 'var(--teal-700)',
+                        }}>
+                          {displaySector(p, isAr)}
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+                        <span style={{ fontFamily: ff, fontSize: '11px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--gray-400)' }}>
+                          {isAr ? 'المانح' : 'Donor'}
+                        </span>
+                        <span style={{ fontFamily: ff, fontSize: '12px', color: 'var(--gray-600)', textAlign: 'end' }}>
+                          {displayDonor(p, isAr)}
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+                        <span style={{ fontFamily: ff, fontSize: '11px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--gray-400)' }}>
+                          {isAr ? 'التكلفة' : 'Cost'}
+                        </span>
+                        <span style={{
+                          fontFamily: serif, fontSize: '13px',
+                          color: 'var(--ink-800)', fontVariantNumeric: 'tabular-nums',
+                        }}>
+                          {p.cost_usd > 0 ? `$${(p.cost_usd / 1000).toFixed(0)}K` : '—'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
 
                 {/* Pagination */}

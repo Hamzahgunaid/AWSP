@@ -267,3 +267,39 @@ html[dir='rtl'] .lead { font-family: var(--font-arabic); }
 @media (max-width: 480px) {
   .stack-mobile-sm { grid-template-columns: 1fr !important; }
 }
+
+/* Mobile card carousel — horizontal scroll-snap with a "peek" of the
+   next card, used for Publications and News & Events cards. */
+@media (max-width: 768px) {
+  .mobile-carousel {
+    display: flex !important;
+    grid-template-columns: none !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .mobile-carousel::-webkit-scrollbar { display: none; }
+  .mobile-carousel > * {
+    scroll-snap-align: start;
+    flex: 0 0 86%;
+    min-width: 0;
+  }
+}
+.carousel-dots {
+  display: none;
+}
+@media (max-width: 768px) {
+  .carousel-dots {
+    display: flex; justify-content: center; align-items: center;
+    gap: 6px; margin-top: 16px;
+  }
+}
+.carousel-dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--line-2); border: none; padding: 0;
+  cursor: pointer; transition: background 160ms ease, width 160ms ease;
+}
+.carousel-dot.active {
+  background: var(--teal-500); width: 18px;
+}
