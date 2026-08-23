@@ -115,7 +115,7 @@ export default function KnowledgePage({
               {isAr ? 'الإصدارات المميزة' : 'Featured Publications'}
             </h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {featured.map(doc => (
               <div key={doc.id} style={{
                 background: '#fff', border: '1px solid var(--line)',
