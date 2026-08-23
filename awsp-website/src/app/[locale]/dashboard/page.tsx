@@ -7,7 +7,7 @@ const PHASES = [
   { n: 1,  status: 'completed', labelEn: 'Framework',      labelAr: 'الإطار' },
   { n: 2,  status: 'active',    labelEn: 'Survey Align',   labelAr: 'مواءمة' },
   { n: 3,  status: 'active',    labelEn: 'Survey Design',  labelAr: 'تصميم' },
-  { n: 4,  status: 'planned',   labelEn: 'Survey ToRs',    labelAr: 'مرجعية' },
+  { n: 4,  status: 'active',    labelEn: 'Survey ToRs',    labelAr: 'مرجعية' },
   { n: 5,  status: 'planned',   labelEn: 'Survey Impl',    labelAr: 'تنفيذ' },
   { n: 6,  status: 'planned',   labelEn: 'Options Align',  labelAr: 'مواءمة خيارات' },
   { n: 7,  status: 'planned',   labelEn: 'Options ToRs',   labelAr: 'مرجعية خيارات' },
@@ -118,13 +118,13 @@ export default function DashboardPage() {
           background: `radial-gradient(circle at 90% 20%, rgba(63,168,154,0.2), transparent 50%),
                        radial-gradient(circle at 10% 90%, rgba(91,177,227,0.12), transparent 50%)`,
         }} />
-        <div className="wrap" style={{
-          position: 'relative', display: 'grid',
+        <div className="wrap stack-mobile" style={{
+          position: 'relative', display: 'grid', minWidth: 0,
           gridTemplateColumns: '1fr auto', gap: '32px', alignItems: 'end',
         }}>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: '10px',
+              display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap',
               fontSize: '12px', fontWeight: '600', letterSpacing: '0.14em',
               textTransform: 'uppercase', color: 'var(--sand-400)', fontFamily: ff,
             }}>
@@ -133,7 +133,7 @@ export default function DashboardPage() {
             </span>
             <h1 style={{
               fontFamily: serif, color: '#fff',
-              fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', margin: '12px 0 0',
+              fontSize: 'var(--fs-hero)', margin: '12px 0 0',
             }}>
               {isAr ? 'لقطة حية لخطة قطاع المياه في عدن' : 'Live snapshot of the Aden Water Sector Plan'}
             </h1>
@@ -156,7 +156,7 @@ export default function DashboardPage() {
               <span>{isAr ? 'المصدر: قاعدة بيانات AWSP v1.1' : 'Data source: AWSP Reference Database v1.1'}</span>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
               padding: '12px 20px', fontSize: '14px', fontWeight: '600',
@@ -184,9 +184,9 @@ export default function DashboardPage() {
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
           {/* ── ROW 1: KPI tiles ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', minWidth: 0 }}>
             {[
-              { labelEn: 'Projects Delivered',   labelAr: 'المشاريع المنجزة',      value: '193',   unit: '',  deltaEn: '+12 vs last quarter',  deltaAr: '+١٢ مقارنة بالربع الماضي', trend: 'up',   noteEn: 'Across 8 districts',               noteAr: 'عبر ٨ مديريات' },
+              { labelEn: 'Projects Delivered',   labelAr: 'المشاريع المنجزة',      value: '194',   unit: '',  deltaEn: '+12 vs last quarter',  deltaAr: '+١٢ مقارنة بالربع الماضي', trend: 'up',   noteEn: 'Across 8 districts',               noteAr: 'عبر ٨ مديريات' },
               { labelEn: 'Total Investment',      labelAr: 'إجمالي الاستثمار',      value: '$51.9', unit: 'M', deltaEn: '+$4.2M YTD',            deltaAr: '+٤.٢ م. هذا العام',         trend: 'up',   noteEn: 'Aggregate · USD',                  noteAr: 'إجمالي بالدولار' },
               { labelEn: 'Active Donors',         labelAr: 'الجهات المانحة النشطة', value: '22',    unit: '',  deltaEn: '+2 this quarter',        deltaAr: '+٢ هذا الربع',              trend: 'up',   noteEn: 'Bilateral · multilateral · INGO',  noteAr: 'ثنائي · متعدد الأطراف · منظمات' },
               { labelEn: 'Phase Completion',      labelAr: 'اكتمال المراحل',         value: '28',    unit: '%', deltaEn: 'On schedule',             deltaAr: 'في الموعد المحدد',           trend: 'flat', noteEn: '3 of 12 phases done or active',    noteAr: '٣ من ١٢ مرحلة مكتملة أو نشطة' },
@@ -221,7 +221,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 2: Phase progress + Activity feed ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '2fr 1fr', gap: '16px' }}>
 
             {/* Phase progress panel */}
             <div style={panelStyle}>
@@ -353,7 +353,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 3: District SVG map + Donor bars ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
 
             {/* Interactive SVG district map */}
             <div style={panelStyle}>
@@ -386,45 +386,29 @@ export default function DashboardPage() {
                 />
                 {/* Legend */}
                 <div style={{
-                  marginTop: '12px',
-                  display: 'flex',
-                  gap: '16px',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  fontSize: '11px',
-                  color: 'var(--gray-700)',
-                  fontFamily: ff,
+                  marginTop: '12px', display: 'flex',
+                  gap: '16px', alignItems: 'center', flexWrap: 'wrap',
+                  fontSize: '11px', color: 'var(--gray-700)', fontFamily: ff,
                 }}>
-                  <span style={{
-                    fontWeight: '600',
-                    color: 'var(--gray-500)',
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
-                    flexShrink: 0,
-                  }}>
-                    {mapMetric === 'investment'
-                      ? (isAr ? 'الحجم حسب الاستثمار · لون موحد' : 'Size by investment · unified colour')
-                      : (isAr ? 'الحجم حسب عدد المشاريع' : 'Size by project count')}
+                  <span style={{ fontWeight: '600', color: 'var(--gray-500)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                    {isAr ? 'الحجم حسب:' : 'Size by:'}
                   </span>
-                  {mapMetric !== 'investment' && (
-                    <>
-                      <span style={{ color: 'var(--line-2)' }}>·</span>
-                      {[
-                        { color: '#0D7A6E', size: 14, label: isAr ? 'أكثر من ٣٠' : '> 30 projects' },
-                        { color: '#2A8A8A', size: 11, label: isAr ? '١٦–٣٠' : '16–30 projects' },
-                        { color: '#6BC3B6', size: 9,  label: isAr ? 'أقل من ١٥' : 'Under 15 projects' },
-                      ].map(s => (
-                        <span key={s.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                          <span style={{
-                            width: `${s.size}px`, height: `${s.size}px`,
-                            borderRadius: '50%', background: s.color,
-                            display: 'inline-block', flexShrink: 0,
-                          }} />
-                          {s.label}
-                        </span>
-                      ))}
-                    </>
-                  )}
+                  {mapMetric === 'count'
+                    ? <span style={{ fontFamily: ff }}>{isAr ? 'عدد المشاريع' : 'Number of projects'}</span>
+                    : <span style={{ fontFamily: ff }}>{isAr ? 'حجم الاستثمار' : 'Investment volume'}</span>
+                  }
+                  <span style={{ color: 'var(--line-2)' }}>·</span>
+                  {[
+                    { color: '#0D7A6E', label: isAr ? '٣٠+' : '30+' },
+                    { color: '#2A8A8A', label: isAr ? '٢٥–٢٩' : '25–29' },
+                    { color: '#E8B14A', label: isAr ? '٢٠–٢٤' : '20–24' },
+                    { color: '#3B8FD4', label: isAr ? 'أقل من ٢٠' : 'Under 20' },
+                  ].map(s => (
+                    <span key={s.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: s.color, display: 'inline-block' }} />
+                      {s.label}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -458,7 +442,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 4: Investment trend + Health indicators ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
 
             {/* Investment trend SVG area chart */}
             <div style={panelStyle}>
@@ -555,7 +539,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 5: District table + Sector donut ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
 
             {/* District breakdown table */}
             <div style={panelStyle}>
@@ -614,7 +598,7 @@ export default function DashboardPage() {
                   <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--sand-400)" strokeWidth="8" strokeDasharray="30 70" strokeDashoffset="-18"/>
                   <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--blue-500)" strokeWidth="8" strokeDasharray="24 76" strokeDashoffset="-48"/>
                   <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--gray-300)" strokeWidth="8" strokeDasharray="3 97" strokeDashoffset="-72"/>
-                  <text x="21" y="21" textAnchor="middle" fontFamily="Source Serif 4, serif" fontSize="6" fill="var(--ink-800)" fontWeight="500">193</text>
+                  <text x="21" y="21" textAnchor="middle" fontFamily="Source Serif 4, serif" fontSize="6" fill="var(--ink-800)" fontWeight="500">194</text>
                   <text x="21" y="26" textAnchor="middle" fontFamily="Source Sans 3, sans-serif" fontSize="2.4" letterSpacing="0.3" fill="var(--gray-500)">PROJECTS</text>
                 </svg>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>

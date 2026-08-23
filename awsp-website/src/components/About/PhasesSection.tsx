@@ -143,10 +143,10 @@ export default function PhasesSection({ locale }: { locale: string }) {
                   </button>
 
                   {isOpen && (
-                    <div style={{
+                    <div className="stack-mobile" style={{
                       padding: '20px 28px 28px',
                       borderTop: '1px solid var(--line)',
-                      display: 'grid',
+                      display: 'grid', minWidth: 0,
                       gridTemplateColumns: '1.4fr 1fr',
                       gap: '32px',
                     }}>
