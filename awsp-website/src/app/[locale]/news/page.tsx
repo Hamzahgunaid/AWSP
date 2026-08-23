@@ -89,10 +89,10 @@ export default function NewsPage({
       {featured && !activeCategory && (
         <section style={{ background: 'var(--bone)', padding: '64px 0' }}>
           <div className="wrap">
-            <div style={{
+            <div className="stack-mobile" style={{
               background: '#fff', border: '1px solid var(--line)',
               borderRadius: 'var(--radius-lg)', overflow: 'hidden',
-              display: 'grid', gridTemplateColumns: '1.2fr 1fr',
+              display: 'grid', gridTemplateColumns: '1.2fr 1fr', minWidth: 0,
             }}>
               <div style={{
                 minHeight: '360px',

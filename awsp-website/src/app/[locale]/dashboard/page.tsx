@@ -118,13 +118,13 @@ export default function DashboardPage() {
           background: `radial-gradient(circle at 90% 20%, rgba(63,168,154,0.2), transparent 50%),
                        radial-gradient(circle at 10% 90%, rgba(91,177,227,0.12), transparent 50%)`,
         }} />
-        <div className="wrap" style={{
-          position: 'relative', display: 'grid',
+        <div className="wrap stack-mobile" style={{
+          position: 'relative', display: 'grid', minWidth: 0,
           gridTemplateColumns: '1fr auto', gap: '32px', alignItems: 'end',
         }}>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: '10px',
+              display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap',
               fontSize: '12px', fontWeight: '600', letterSpacing: '0.14em',
               textTransform: 'uppercase', color: 'var(--sand-400)', fontFamily: ff,
             }}>
@@ -133,7 +133,7 @@ export default function DashboardPage() {
             </span>
             <h1 style={{
               fontFamily: serif, color: '#fff',
-              fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', margin: '12px 0 0',
+              fontSize: 'var(--fs-hero)', margin: '12px 0 0',
             }}>
               {isAr ? 'لقطة حية لخطة قطاع المياه في عدن' : 'Live snapshot of the Aden Water Sector Plan'}
             </h1>
@@ -156,7 +156,7 @@ export default function DashboardPage() {
               <span>{isAr ? 'المصدر: قاعدة بيانات AWSP v1.1' : 'Data source: AWSP Reference Database v1.1'}</span>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
               padding: '12px 20px', fontSize: '14px', fontWeight: '600',
@@ -184,7 +184,7 @@ export default function DashboardPage() {
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
           {/* ── ROW 1: KPI tiles ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', minWidth: 0 }}>
             {[
               { labelEn: 'Projects Delivered',   labelAr: 'المشاريع المنجزة',      value: '194',   unit: '',  deltaEn: '+12 vs last quarter',  deltaAr: '+١٢ مقارنة بالربع الماضي', trend: 'up',   noteEn: 'Across 8 districts',               noteAr: 'عبر ٨ مديريات' },
               { labelEn: 'Total Investment',      labelAr: 'إجمالي الاستثمار',      value: '$51.9', unit: 'M', deltaEn: '+$4.2M YTD',            deltaAr: '+٤.٢ م. هذا العام',         trend: 'up',   noteEn: 'Aggregate · USD',                  noteAr: 'إجمالي بالدولار' },
@@ -221,7 +221,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 2: Phase progress + Activity feed ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '2fr 1fr', gap: '16px' }}>
 
             {/* Phase progress panel */}
             <div style={panelStyle}>
@@ -353,7 +353,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 3: District SVG map + Donor bars ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
 
             {/* Interactive SVG district map */}
             <div style={panelStyle}>
@@ -442,7 +442,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 4: Investment trend + Health indicators ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
 
             {/* Investment trend SVG area chart */}
             <div style={panelStyle}>
@@ -539,7 +539,7 @@ export default function DashboardPage() {
           </div>
 
           {/* ── ROW 5: District table + Sector donut ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
+          <div className="stack-mobile-wide" style={{ display: 'grid', minWidth: 0, gridTemplateColumns: '7fr 5fr', gap: '16px' }}>
 
             {/* District breakdown table */}
             <div style={panelStyle}>

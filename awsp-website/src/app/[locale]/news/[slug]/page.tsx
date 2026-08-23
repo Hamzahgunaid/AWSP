@@ -92,7 +92,7 @@ export default async function NewsArticlePage({
       {/* Article body */}
       <section style={{ background: 'var(--paper)', padding: '64px 0 96px' }}>
         <div className="wrap-narrow">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 240px', gap: '64px', alignItems: 'start' }}>
+          <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 240px', gap: '64px', alignItems: 'start', minWidth: 0 }}>
 
             <div>
               {(isAr ? post.body_ar : post.body_en).split('\n\n').map((para, i) => (

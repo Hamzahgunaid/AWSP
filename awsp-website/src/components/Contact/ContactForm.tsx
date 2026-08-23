@@ -68,7 +68,7 @@ export default function ContactForm({ locale }: { locale: string }) {
   return (
     <section style={{ background: 'var(--paper)', padding: '96px 0' }}>
       <div className="wrap">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '64px', alignItems: 'start' }}>
+        <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '64px', alignItems: 'start', minWidth: 0 }}>
 
           {/* LEFT — context */}
           <div>
