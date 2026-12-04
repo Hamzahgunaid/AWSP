@@ -117,7 +117,7 @@
 [data-status='active'] > .home-phase__node,
 .home-phase__node[data-status='active'] { background: var(--blue-600); border-color: var(--blue-600); color: var(--surface); }
 
-.home-phase__name { display: block; font-weight: 600; font-size: 14px; line-height: 1.35; color: var(--text); }
+.home-phase__name { display: block; font-weight: 600; font-size: 14px; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; hyphens: auto; }
 .home-phase__status { display: block; font-size: 13px; color: var(--text-muted); }
 
 .home-phases__bar {

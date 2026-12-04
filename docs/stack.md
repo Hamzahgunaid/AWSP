@@ -13,8 +13,8 @@ Project security level: **L2 Sensitive** (Taskforce member profiles).
 | GitHub Actions | CI on pull requests to main (`.github/workflows/ci.yml`) | to confirm | to confirm | to confirm | L2 |
 | Google Fonts (via `next/font/google`) | Vazirmatn and Public Sans. Downloaded at build time and served by the site; no request to Google from visitors | Free public service | to confirm | to confirm | to confirm |
 | npm registry | Package installs during build and CI | Free public registry | to confirm | to confirm | to confirm |
-| CARTO basemaps (`basemaps.cartocdn.com`, light_all) | Base map tiles for the Projects and Dashboard maps | to confirm | to confirm | to confirm | to confirm |
-| Unsplash (`images.unsplash.com`) | Hot-linked photos in the home hero, news strip and `news.json` | to confirm | to confirm | to confirm | to confirm |
+| CARTO basemaps (`basemaps.cartocdn.com`, light_all) | Base map tiles for the Projects and Dashboard maps and the Home map preview | to confirm | to confirm | to confirm | to confirm |
+| Unsplash (`images.unsplash.com`) | Hot-linked photos in `news.json` (news pages; the Home page no longer shows them) | to confirm | to confirm | to confirm | to confirm |
 | Email for `taskforce@awsp.gov.ye` | Receives messages from the contact page `mailto:` link | to confirm | to confirm | to confirm | to confirm |
 
 ## Libraries that matter for operations (no separate service account)

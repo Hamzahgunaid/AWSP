@@ -1,6 +1,6 @@
 # CONTEXT.md: AWSP website, current state
 
-Last updated: 2026-12-04 (Brief 002)
+Last updated: 2026-12-04 (Brief 003)
 
 ## Current state
 
@@ -85,10 +85,10 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 - **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 002: Global shell and navigation. Branch `brief-002-global-shell`, stacked on Brief 001 (PR #32, open). Pull request to `main` opened, awaiting Technical Reviewer merge after #32. Briefs 000b and 000c merged (PR #30, PR #31).
+Brief 003: Home. Branch `brief-003-home`, stacked on Brief 002 (PR #33, open). Pull request to `main` opened, awaiting Technical Reviewer merge after #32 and #33.
 
 ## Next task
-Brief 003 onwards: page briefs inside the new shell (to be issued by the Product Owner).
+Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Product Owner decisions D1 to D4 of Brief 003 are pending.
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -129,5 +129,19 @@ Brief 003 onwards: page briefs inside the new shell (to be issued by the Product
 - Open:
   - `/docs/` files are not in the repository, so these links return 404: `AWSP_Development_Framework.pdf` (footer, Home, About, Knowledge), `2025_04_30_Vol_A_Diagnostic_Study_Summary_Report_and_Roadmap_Arabic_Final.pdf` and `AWSP_Website_Specification_v1_2.pdf` (Knowledge, from `src/data/documents.json`). The Product Owner supplies the Framework PDF (D2).
   - With `investEnabled` on, the header Partner with Us button shows from 1024 px; between 768 and 1023 px it has no room. Settled in the Invest brief (D6).
-  - English-page toggle name: kept as the existing string "التبديل إلى العربية" with `lang="ar"`. D4 says it "stays English"; the Product Owner to confirm whether new English wording is wanted.
-  - Install banner (`InstallPromptBanner`) shows the mark with the English name on Arabic pages and no `lang` attribute. Outside the shell scope; follow-up.
+  - English-page toggle name: closed in Brief 003 ("Switch to Arabic").
+  - Install banner name on Arabic pages: closed in Brief 003 ("خطة قطاع المياه في عدن", `lang="ar"`).
+
+### Brief 003: Home (built, pull request open)
+- Done: Home rebuilt with nine sections in board order (hero, key figures, why invest now, plan progress, priority areas, where we work, partners, latest news, call to action). Ticker, scroll indicator, snapshot cards and old news section removed (`KPIBand`, `NewsStrip`, `SnapshotCards` deleted). Styles in `src/app/[locale]/home.css`; live figures in `src/components/Home/homeData.ts`.
+- Carried over from Brief 002: English toggle "Switch to Arabic"; header and mobile panel menus named "Main navigation" / "التنقل الرئيسي"; footer menu named "Footer navigation" / "روابط التذييل"; install banner mark named in Arabic with `lang="ar"` on Arabic pages (`BrandMark` takes `label` and `lang`).
+- Defaults built, awaiting the Product Owner: D1 key figures computed from data (194, $78.4M, 8 districts, 40 donors, 12 phases); D2 summary "1 of 12" and next milestone from the earliest-ending phase in progress (December 2025, in the past because statuses in `phases.json` are stale); D3 fact check of the four Diagnostic Study figures blocked (no PDF in `public/docs/`); D4 English project titles use the intervention and district fallback (`name_en` is empty).
+- Open:
+  - Framework PDF still 404 (Brief 002 D2).
+  - LWSCA partner link is `#contact` in `partners.json` (protected data); it points to no anchor on Home.
+  - Map tiles show "API KEY REQUIRED" in the test environment; confirm on the Vercel preview.
+  - Map has no accessible name and its markers are not keyboard reachable (wording needs approval). The reused map also catches the mouse wheel on Home.
+  - Map tooltips build HTML from project text without escaping (`ProjectsMap.tsx`, existing); fix before any project-write API exists.
+  - "At a glance" uses Eastern Arabic digits while the rest of Home uses Western digits (locked wording).
+  - News dates are stored in English only, so Arabic pages show them in English.
+

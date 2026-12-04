@@ -4,12 +4,19 @@ import LogoImage from '@/components/Shared/LogoImage';
 // Our Primary Partners (Brief 003 section 7). Live partner data, logos, links
 // and text, restyled to the Home board. No donor logo wall (Stage 2).
 
-const BARS = ['var(--blue-600)', 'var(--blue-500)', 'var(--amber-500)'];
-const LINKS = [
-  { en: 'Visit MWE',          ar: 'زيارة موقع الوزارة' },
-  { en: 'Visit LWSCA',        ar: 'زيارة موقع المؤسسة' },
-  { en: 'Meet the Taskforce', ar: 'تعرف على فريق العمل' },
-];
+// Keyed by partner id, so a change of order in the data cannot swap them.
+const STYLE: Record<string, { bar: string; en: string; ar: string }> = {
+  mwe:       { bar: 'var(--blue-600)',  en: 'Visit MWE',          ar: 'زيارة موقع الوزارة' },
+  lwsca:     { bar: 'var(--blue-500)',  en: 'Visit LWSCA',        ar: 'زيارة موقع المؤسسة' },
+  taskforce: { bar: 'var(--amber-500)', en: 'Meet the Taskforce', ar: 'تعرف على فريق العمل' },
+};
+
+/** Site paths in the data have no language prefix (for example /about#governance): add the page language. */
+function localiseHref(href: string, locale: string): string {
+  if (!href.startsWith('/') || href.startsWith('//')) return href;
+  if (/^\/(ar|en)(\/|#|\?|$)/.test(href)) return href;
+  return `/${locale}${href}`;
+}
 
 export default function PartnerCards({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
@@ -32,14 +39,15 @@ export default function PartnerCards({ locale }: { locale: string }) {
         </div>
 
         <ul className="home-partners">
-          {partnersData.map((p, i) => {
+          {partnersData.map(p => {
             const external = p.href.startsWith('http');
+            const style = STYLE[p.id];
             return (
               <li key={p.id}>
                 <a
-                  href={p.href}
+                  href={localiseHref(p.href, locale)}
                   className="home-card home-partner"
-                  style={{ ['--bar' as string]: BARS[i] }}
+                  style={{ ['--bar' as string]: style?.bar ?? 'var(--blue-600)' }}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
                   <span className="home-partner__logo">
@@ -50,7 +58,7 @@ export default function PartnerCards({ locale }: { locale: string }) {
                   <span className="home-partner__name">{isAr ? p.name_ar : p.name_en}</span>
                   <span className="home-partner__text">{isAr ? p.description_ar : p.description_en}</span>
                   <span className="home-link">
-                    {isAr ? LINKS[i]?.ar : LINKS[i]?.en}
+                    {isAr ? style?.ar : style?.en}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className="icon-dir">
                       {external
                         ? <path d="M7 17L17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />

@@ -86,7 +86,8 @@ export function mapProjects() {
 /** The latest news items by publication date. */
 export function latestNews(count = 3) {
   return [...news]
-    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+    // published_at is stored as "28 April 2026"; an unreadable date sorts last.
+    .sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0))
     .slice(0, count);
 }
 
