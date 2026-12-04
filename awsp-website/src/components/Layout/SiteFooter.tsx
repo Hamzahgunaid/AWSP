@@ -38,8 +38,8 @@ export default function SiteFooter({ locale }: { locale: string }) {
           </div>
 
           {/* Quick Links: the main menu */}
-          <nav className="site-footer__col" aria-labelledby="footer-quicklinks">
-            <h2 id="footer-quicklinks" className="site-footer__heading">
+          <nav className="site-footer__col" aria-label={isAr ? 'روابط التذييل' : 'Footer navigation'}>
+            <h2 className="site-footer__heading">
               {isAr ? 'روابط سريعة' : 'Quick Links'}
             </h2>
             <ul>

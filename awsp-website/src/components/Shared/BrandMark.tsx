@@ -9,9 +9,13 @@ type Props = {
   variant?: 'colour' | 'reverse';
   /** Set when the mark sits next to text that already names AWSP. */
   decorative?: boolean;
+  /** Accessible name; defaults to BRAND_ALT. */
+  label?: string;
+  /** Language of the label when it differs from the page. */
+  lang?: string;
 };
 
-export default function BrandMark({ size, variant = 'colour', decorative = false }: Props) {
+export default function BrandMark({ size, variant = 'colour', decorative = false, label = BRAND_ALT, lang }: Props) {
   const reverse = variant === 'reverse';
   const drop = reverse ? 'var(--surface)' : 'var(--blue-600)';
   const buildings = reverse ? 'var(--blue-600)' : 'var(--surface)';
@@ -20,7 +24,7 @@ export default function BrandMark({ size, variant = 'colour', decorative = false
   const main = 'var(--amber-500)';
   const a11y = decorative
     ? { 'aria-hidden': true as const, focusable: false as const }
-    : { role: 'img', 'aria-label': BRAND_ALT };
+    : { role: 'img', 'aria-label': label, ...(lang ? { lang } : {}) };
 
   return (
     <svg
