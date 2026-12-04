@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 const TABS = [
   { id: 'framework',    en: 'AWSP Framework',        ar: 'إطار AWSP' },
@@ -9,18 +9,22 @@ const TABS = [
   { id: 'stakeholders', en: 'Stakeholders',           ar: 'أصحاب المصلحة' },
 ];
 
+function subscribeHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
+const getHash = () => window.location.hash.replace('#', '');
+const getServerHash = () => '';
+
 export default function AboutSubNav({ locale }: { locale: string }) {
-  const [active, setActive] = useState('framework');
+  const hash = useSyncExternalStore(subscribeHash, getHash, getServerHash);
+  const [selected, setSelected] = useState<string | null>(null);
+  const active = selected ?? (TABS.some(t => t.id === hash) ? hash : 'framework');
   const isAr = locale === 'ar';
   const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
 
-  useEffect(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash && TABS.find(t => t.id === hash)) setActive(hash);
-  }, []);
-
   const scrollTo = (id: string) => {
-    setActive(id);
+    setSelected(id);
     const el = document.getElementById(id);
     if (el) {
       const offset = 74 + 52;

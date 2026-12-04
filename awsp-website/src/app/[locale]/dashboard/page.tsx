@@ -57,17 +57,6 @@ const ACTIVITY = [
   { icon: '+', iconType: 'default', titleEn: 'Taskforce expansion',       titleAr: 'توسيع فريق العمل',            descEn: '2 new technical officers from LWSCA',         descAr: 'ضابطان تقنيان جديدان من المؤسسة المحلية',        date: '15 Apr' },
 ];
 
-const BUBBLES_COLOR: Record<string, string> = {
-  'Al-Mansoura':   'var(--teal-500)',
-  'Al-Buraiqeh':   'var(--teal-500)',
-  'Sheikh Othman': 'var(--sand-400)',
-  'Khormaksar':    'var(--sand-400)',
-  'Crater':        'var(--teal-500)',
-  'Al-Mualla':     'var(--blue-500)',
-  'Dar Saad':      'var(--teal-500)',
-  'Tawahi':        'var(--blue-500)',
-};
-
 export default function DashboardPage() {
   const [locale] = useState('en');
   const [hoveredDistrict, setHoveredDistrict] = useState<string | null>(null);

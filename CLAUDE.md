@@ -42,9 +42,9 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 ## 3. Tech stack and folder map
 
 ### Stack (as found on 2026-12-04)
-- Next.js 16.2.6, App Router, TypeScript. React 19.2.4. Read `awsp-website/AGENTS.md`: this Next.js version differs from older documentation.
+- Next.js 16.4.5, App Router, TypeScript. React 19.2.4. Read `awsp-website/AGENTS.md`: this Next.js version differs from older documentation.
 - Tailwind CSS v4 (`@tailwindcss/postcss`) with CSS custom properties in `src/app/globals.css`.
-- Maps: Leaflet 1.9.4 and React-Leaflet. Leaflet is loaded with dynamic `import('leaflet')`. Leaflet CSS is loaded from unpkg.com.
+- Maps: Leaflet 1.9.4 and React-Leaflet. Leaflet is loaded with dynamic `import('leaflet')`. Leaflet CSS is imported from the leaflet package (`leaflet/dist/leaflet.css`).
 - External runtime assets: CARTO basemap tiles, Unsplash photos (hot-linked). See `docs/stack.md`.
 - Charts: Recharts is installed but not imported by any file.
 - Auth: next-auth v4 (credentials provider) for /admin. Middleware in `src/proxy.ts`.
@@ -64,6 +64,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 | Typecheck | `npx tsc --noEmit` (no script in package.json) |
 | Build | `npm run build` |
 | Unit tests | none yet (no test script) |
+| Dependency audit | `node scripts/audit-check.mjs` (from the root; high and critical block, listed exceptions only) |
 | All session checks | `scripts/run-tests.sh` (from the root) |
 
 ### Folder map
@@ -72,7 +73,8 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 ├── .claude/               settings.json, agents/, skills/, rule-check-allow
 ├── .github/               pull_request_template.md, workflows/ci.yml
 ├── docs/                  briefs/, decisions/, design/, incidents/, stack.md
-├── scripts/               rule-check.sh, run-tests.sh, check-allowlist.sh
+├── scripts/               rule-check.sh, run-tests.sh, check-allowlist.sh,
+│                          audit-check.mjs
 └── awsp-website/          Next.js app
     ├── public/            icons/, images/, data/aden-districts.geojson,
     │                      locales/{ar,en}/common.json, manifest.json, sw.js

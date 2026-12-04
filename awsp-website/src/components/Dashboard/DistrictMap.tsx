@@ -1,5 +1,6 @@
 'use client';
 
+import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
 
 interface DistrictMapProps {
@@ -53,105 +54,6 @@ export default function DistrictMap({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const geoLayerRef = useRef<any>(null);
   const isAr = locale === 'ar';
-
-  useEffect(() => {
-    if (!mapRef.current || mapInstanceRef.current) return;
-
-    import('leaflet').then(L => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      delete (L.Icon.Default.prototype as any)._getIconUrl;
-
-      const map = L.map(mapRef.current!, {
-        center: [12.815, 45.020],
-        zoom: 12,
-        zoomControl: true,
-        scrollWheelZoom: false,
-        attributionControl: true,
-        minZoom: 11,
-        maxZoom: 16,
-      });
-
-      mapInstanceRef.current = map;
-
-      // CartoDB light tiles — clean base
-      L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-        {
-          attribution: '© OpenStreetMap contributors © CARTO',
-          subdomains: 'abcd',
-          maxZoom: 16,
-        }
-      ).addTo(map);
-
-      // Load GeoJSON — thin outline only, NO fill
-      fetch('/data/aden-districts.geojson')
-        .then(r => r.json())
-        .then(geojson => {
-          geoLayerRef.current = L.geoJSON(geojson, {
-            style: () => ({
-              fillColor: 'transparent',
-              fillOpacity: 0,
-              color: '#2A8A8A',
-              weight: 1.5,
-              opacity: 0.5,
-              dashArray: '4 3',
-            }),
-            onEachFeature: (feature, layer) => {
-              const name = feature.properties?.name || '';
-              layer.on('mouseover', () => onHover(name));
-              layer.on('mouseout', () => onHover(null));
-            },
-          }).addTo(map);
-
-          // After GeoJSON loads, draw bubbles
-          drawBubbles(L, map, metric);
-        });
-    });
-
-    return () => {
-      if (mapInstanceRef.current) {
-        mapInstanceRef.current.remove();
-        mapInstanceRef.current = null;
-      }
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Redraw bubbles when metric changes
-  useEffect(() => {
-    if (!mapInstanceRef.current) return;
-    import('leaflet').then(L => {
-      // Safely remove all circle layers
-      Object.values(circleLayersRef.current).forEach(c => {
-        try { c.remove(); } catch (_) {}
-      });
-      // Safely remove all label layers
-      Object.values(labelLayersRef.current).forEach(l => {
-        try { l.remove(); } catch (_) {}
-      });
-      circleLayersRef.current = {};
-      labelLayersRef.current = {};
-      drawBubbles(L, mapInstanceRef.current, metric);
-    });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [metric]);
-
-  // Highlight hovered circle
-  useEffect(() => {
-    Object.entries(circleLayersRef.current).forEach(([name, circle]) => {
-      // Skip label markers — they don't have setStyle
-      if (typeof circle.setStyle !== 'function') return;
-      const isHovered = hoveredDistrict === name;
-      circle.setStyle({
-        fillOpacity: isHovered ? 0.9 : 0.75,
-        weight: isHovered ? 3 : 1.5,
-        color: isHovered ? '#0E2A47' : '#fff',
-      });
-      if (isHovered && typeof circle.bringToFront === 'function') {
-        circle.bringToFront();
-      }
-    });
-  }, [hoveredDistrict]);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function drawBubbles(L: any, map: any, currentMetric: string) {
@@ -251,12 +153,107 @@ export default function DistrictMap({
     });
   }
 
+  useEffect(() => {
+    if (!mapRef.current || mapInstanceRef.current) return;
+
+    import('leaflet').then(L => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      delete (L.Icon.Default.prototype as any)._getIconUrl;
+
+      const map = L.map(mapRef.current!, {
+        center: [12.815, 45.020],
+        zoom: 12,
+        zoomControl: true,
+        scrollWheelZoom: false,
+        attributionControl: true,
+        minZoom: 11,
+        maxZoom: 16,
+      });
+
+      mapInstanceRef.current = map;
+
+      // CartoDB light tiles — clean base
+      L.tileLayer(
+        'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+        {
+          attribution: '© OpenStreetMap contributors © CARTO',
+          subdomains: 'abcd',
+          maxZoom: 16,
+        }
+      ).addTo(map);
+
+      // Load GeoJSON — thin outline only, NO fill
+      fetch('/data/aden-districts.geojson')
+        .then(r => r.json())
+        .then(geojson => {
+          geoLayerRef.current = L.geoJSON(geojson, {
+            style: () => ({
+              fillColor: 'transparent',
+              fillOpacity: 0,
+              color: '#2A8A8A',
+              weight: 1.5,
+              opacity: 0.5,
+              dashArray: '4 3',
+            }),
+            onEachFeature: (feature, layer) => {
+              const name = feature.properties?.name || '';
+              layer.on('mouseover', () => onHover(name));
+              layer.on('mouseout', () => onHover(null));
+            },
+          }).addTo(map);
+
+          // After GeoJSON loads, draw bubbles
+          drawBubbles(L, map, metric);
+        });
+    });
+
+    return () => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Redraw bubbles when metric changes
+  useEffect(() => {
+    if (!mapInstanceRef.current) return;
+    import('leaflet').then(L => {
+      // Safely remove all circle layers
+      Object.values(circleLayersRef.current).forEach(c => {
+        try { c.remove(); } catch {}
+      });
+      // Safely remove all label layers
+      Object.values(labelLayersRef.current).forEach(l => {
+        try { l.remove(); } catch {}
+      });
+      circleLayersRef.current = {};
+      labelLayersRef.current = {};
+      drawBubbles(L, mapInstanceRef.current, metric);
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [metric]);
+
+  // Highlight hovered circle
+  useEffect(() => {
+    Object.entries(circleLayersRef.current).forEach(([name, circle]) => {
+      // Skip label markers — they don't have setStyle
+      if (typeof circle.setStyle !== 'function') return;
+      const isHovered = hoveredDistrict === name;
+      circle.setStyle({
+        fillOpacity: isHovered ? 0.9 : 0.75,
+        weight: isHovered ? 3 : 1.5,
+        color: isHovered ? '#0E2A47' : '#fff',
+      });
+      if (isHovered && typeof circle.bringToFront === 'function') {
+        circle.bringToFront();
+      }
+    });
+  }, [hoveredDistrict]);
+
   return (
     <>
-      <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      />
       <div
         ref={mapRef}
         style={{

@@ -49,30 +49,11 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
 
-      # Reported, not blocking yet: known baseline failures (see CONTEXT.md).
-      # A follow-up brief fixes them and removes continue-on-error.
-      - name: Lint (full, reported only)
-        id: lint
-        continue-on-error: true
+      - name: Lint (full)
         run: npm run lint
 
-      - name: Audit (high and above, reported only)
-        id: audit
-        continue-on-error: true
-        run: npm audit --audit-level=high
-
-      - name: Report non-blocking results
-        if: always()
-        run: |
-          {
-            echo "## Non-blocking checks"
-            echo ""
-            echo "| Check | Result |"
-            echo "|---|---|"
-            echo "| Full lint | ${{ steps.lint.outcome }} |"
-            echo "| npm audit --audit-level=high | ${{ steps.audit.outcome }} |"
-            echo ""
-            echo "Known baseline failures are recorded in CONTEXT.md. They do not block this pull request yet."
-          } >> "$GITHUB_STEP_SUMMARY"
-          if [ "${{ steps.lint.outcome }}" = "failure" ]; then echo "::warning title=Lint::Full lint failed (non-blocking baseline). See the Lint step."; fi
-          if [ "${{ steps.audit.outcome }}" = "failure" ]; then echo "::warning title=Audit::npm audit found high or critical issues (non-blocking baseline). See the Audit step."; fi
+      # Fails on any high or critical advisory, except the xlsx advisory IDs
+      # listed in scripts/audit-check.mjs while Brief 000c's xlsx decision is open.
+      - name: Audit (high and above)
+        working-directory: .
+        run: node scripts/audit-check.mjs
