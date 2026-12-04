@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "opus",
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env*)",
+      "Read(./**/.env*)",
+      "Read(./secrets/**)",
+      "Edit(./.env*)",
+      "Edit(./**/.env*)",
+      "Edit(./secrets/**)"
+    ],
+    "allow": [
+      "Bash(npm ci)",
+      "Bash(npm run lint)",
+      "Bash(npm run build)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npx eslint:*)",
+      "Bash(npm --prefix awsp-website ci)",
+      "Bash(npm --prefix awsp-website run lint)",
+      "Bash(npm --prefix awsp-website run build)",
+      "Bash(scripts/run-tests.sh)",
+      "Bash(scripts/run-tests.sh --full-lint)",
+      "Bash(scripts/rule-check.sh:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/rule-check.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/run-tests.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
