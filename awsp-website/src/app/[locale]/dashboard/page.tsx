@@ -30,13 +30,13 @@ const DISTRICTS = [
 ];
 
 const DONORS = [
-  { name: 'ICRC',           val: '$14.8M', pct: 92, color: 'var(--teal-500)' },
-  { name: 'UNICEF',         val: '$11.6M', pct: 72, color: 'var(--blue-500)' },
-  { name: 'European Union', val: '$9.4M',  pct: 58, color: 'var(--sand-400)' },
-  { name: 'World Bank',     val: '$7.8M',  pct: 48, color: 'var(--teal-500)' },
-  { name: 'KfW',            val: '$6.8M',  pct: 42, color: 'var(--blue-500)' },
-  { name: 'USAID',          val: '$5.2M',  pct: 32, color: 'var(--blue-400)' },
-  { name: 'GIZ',            val: '$3.6M',  pct: 22, color: 'var(--teal-600)' },
+  { name: 'ICRC',           val: '$14.8M', pct: 92, color: 'var(--blue-700)' },
+  { name: 'UNICEF',         val: '$11.6M', pct: 72, color: 'var(--blue-700)' },
+  { name: 'European Union', val: '$9.4M',  pct: 58, color: 'var(--amber-500)' },
+  { name: 'World Bank',     val: '$7.8M',  pct: 48, color: 'var(--blue-700)' },
+  { name: 'KfW',            val: '$6.8M',  pct: 42, color: 'var(--blue-700)' },
+  { name: 'USAID',          val: '$5.2M',  pct: 32, color: 'var(--blue-700)' },
+  { name: 'GIZ',            val: '$3.6M',  pct: 22, color: 'var(--blue-700)' },
 ];
 
 const INDICATORS = [
@@ -63,17 +63,17 @@ export default function DashboardPage() {
   const [mapMetric, setMapMetric] = useState<'count' | 'investment' | 'sector'>('count');
   const [activeRange, setActiveRange] = useState<'3y' | '5y' | 'all'>('5y');
   const isAr = locale === 'ar';
-  const ff    = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff    = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   const indicatorColor = (s: string) =>
-    ({ good: { dot: 'var(--teal-500)', text: 'var(--teal-700)', bg: 'rgba(42,138,138,0.08)' },
-       warn: { dot: 'var(--sand-400)', text: '#B5710A',          bg: 'rgba(232,177,74,0.10)' },
+    ({ good: { dot: 'var(--blue-600)', text: 'var(--blue-700)', bg: 'color-mix(in srgb, var(--blue-600) 8%, transparent)' },
+       warn: { dot: 'var(--amber-500)', text: 'var(--amber-text)',        bg: 'color-mix(in srgb, var(--amber-500) 10%, transparent)' },
        risk: { dot: '#C25A4E',         text: '#B23E33',           bg: 'rgba(194,90,78,0.08)' },
-    }[s] || { dot: 'var(--gray-300)', text: 'var(--gray-500)', bg: 'var(--bone)' });
+    }[s] || { dot: 'var(--line)', text: 'var(--text-muted)', bg: 'var(--blue-50)' });
 
   const panelStyle: React.CSSProperties = {
-    background: '#fff', border: '1px solid var(--line)',
+    background: 'var(--surface)', border: '1px solid var(--line)',
     borderRadius: 'var(--radius-lg)', padding: '24px',
     position: 'relative', transition: 'border-color 200ms ease, box-shadow 200ms ease',
   };
@@ -83,14 +83,14 @@ export default function DashboardPage() {
   };
   const headH3: React.CSSProperties = {
     margin: 0, fontFamily: ff, fontSize: '13px', fontWeight: '600',
-    letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--gray-500)',
+    letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)',
   };
   const moreLink: React.CSSProperties = {
-    fontSize: '12px', color: 'var(--teal-600)', fontWeight: '600',
+    fontSize: '12px', color: 'var(--blue-700)', fontWeight: '600',
     letterSpacing: '0.04em', textDecoration: 'none', fontFamily: ff,
   };
   const tabsBg: React.CSSProperties = {
-    display: 'flex', gap: '4px', background: 'var(--bone)',
+    display: 'flex', gap: '4px', background: 'var(--blue-50)',
     padding: '4px', borderRadius: 'var(--radius-pill)',
   };
 
@@ -98,14 +98,14 @@ export default function DashboardPage() {
     <>
       {/* ── HERO ── */}
       <section style={{
-        background: 'var(--ink-900)', color: '#fff',
+        background: 'var(--blue-700)', color: 'var(--surface)',
         padding: 'calc(74px + 36px) 0 32px',
         position: 'relative', overflow: 'hidden',
       }}>
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
-          background: `radial-gradient(circle at 90% 20%, rgba(63,168,154,0.2), transparent 50%),
-                       radial-gradient(circle at 10% 90%, rgba(91,177,227,0.12), transparent 50%)`,
+          background: `radial-gradient(circle at 90% 20%, color-mix(in srgb, var(--blue-500) 20%, transparent), transparent 50%),
+                       radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--sky) 12%, transparent), transparent 50%)`,
         }} />
         <div className="wrap stack-mobile" style={{
           position: 'relative', display: 'grid', minWidth: 0,
@@ -115,28 +115,28 @@ export default function DashboardPage() {
             <span style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap',
               fontSize: '12px', fontWeight: '600', letterSpacing: '0.14em',
-              textTransform: 'uppercase', color: 'var(--sand-400)', fontFamily: ff,
+              textTransform: 'uppercase', color: 'var(--amber-100)', fontFamily: ff,
             }}>
-              <span style={{ width: '24px', height: '1.5px', background: 'var(--sand-400)', display: 'inline-block' }} />
+              <span style={{ width: '24px', height: '1.5px', background: 'var(--amber-500)', display: 'inline-block' }} />
               {isAr ? 'لوحة التحكم' : 'Programme Dashboard'}
             </span>
             <h1 style={{
-              fontFamily: serif, color: '#fff',
+              fontFamily: serif, color: 'var(--surface)',
               fontSize: 'var(--fs-hero)', margin: '12px 0 0',
             }}>
               {isAr ? 'لقطة حية لخطة قطاع المياه في عدن' : 'Live snapshot of the Aden Water Sector Plan'}
             </h1>
             <div style={{
-              color: 'rgba(255,255,255,0.6)', fontSize: '13px', marginTop: '14px',
+              color: 'var(--blue-100)', fontSize: '13px', marginTop: '14px',
               display: 'flex', gap: '22px', flexWrap: 'wrap', alignItems: 'center', fontFamily: ff,
             }}>
               <span style={{
                 display: 'inline-flex', alignItems: 'center', gap: '8px',
-                fontWeight: '600', color: 'var(--teal-300)', letterSpacing: '0.05em',
+                fontWeight: '600', color: 'var(--amber-100)', letterSpacing: '0.05em',
               }}>
                 <span style={{
                   width: '8px', height: '8px', borderRadius: '50%',
-                  background: 'var(--teal-300)', display: 'inline-block',
+                  background: 'var(--blue-300)', display: 'inline-block',
                   animation: 'dashPulse 1.6s ease-out infinite',
                 }} />
                 {isAr ? 'مباشر' : 'LIVE'}
@@ -149,18 +149,18 @@ export default function DashboardPage() {
             <button style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
               padding: '12px 20px', fontSize: '14px', fontWeight: '600',
-              background: 'transparent', color: '#fff',
+              background: 'transparent', color: 'var(--surface)',
               border: '1.5px solid rgba(255,255,255,0.4)',
-              borderRadius: 'var(--radius)', cursor: 'pointer', fontFamily: ff,
+              borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontFamily: ff,
             }}>
               {isAr ? 'تحديث' : 'Refresh'}
             </button>
             <button style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
               padding: '12px 20px', fontSize: '14px', fontWeight: '600',
-              background: 'rgba(255,255,255,0.95)', color: 'var(--ink-800)',
+              background: 'rgba(255,255,255,0.95)', color: 'var(--text)',
               border: '1.5px solid transparent',
-              borderRadius: 'var(--radius)', cursor: 'pointer', fontFamily: ff,
+              borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontFamily: ff,
             }}>
               {isAr ? 'تصدير' : 'Export'}
             </button>
@@ -169,7 +169,7 @@ export default function DashboardPage() {
       </section>
 
       {/* ── DASHBOARD SHELL ── */}
-      <section style={{ background: 'var(--paper)', padding: '32px 0 96px', borderTop: '1px solid var(--line)' }}>
+      <section style={{ background: 'var(--page)', padding: '32px 0 96px', borderTop: '1px solid var(--line)' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
           {/* ── ROW 1: KPI tiles ── */}
@@ -183,26 +183,26 @@ export default function DashboardPage() {
               <div key={i} style={panelStyle}>
                 <div style={{
                   fontSize: '12px', fontWeight: '600', letterSpacing: '0.08em',
-                  textTransform: 'uppercase', color: 'var(--gray-500)', marginBottom: '14px', fontFamily: ff,
+                  textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '14px', fontFamily: ff,
                 }}>
                   {isAr ? tile.labelAr : tile.labelEn}
                 </div>
                 <div style={{
                   fontFamily: serif, fontSize: '44px', fontWeight: '400',
-                  color: 'var(--ink-800)', lineHeight: 1,
+                  color: 'var(--text)', lineHeight: 1,
                   fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em',
                 }}>
                   {tile.value}
-                  <span style={{ fontSize: '0.5em', color: 'var(--gray-500)', marginInlineStart: '4px' }}>{tile.unit}</span>
+                  <span style={{ fontSize: '0.5em', color: 'var(--text-muted)', marginInlineStart: '4px' }}>{tile.unit}</span>
                 </div>
                 <div style={{
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   fontSize: '12px', fontWeight: '600', marginTop: '8px',
-                  color: tile.trend === 'up' ? 'var(--teal-600)' : 'var(--gray-500)', fontFamily: ff,
+                  color: tile.trend === 'up' ? 'var(--blue-700)' : 'var(--text-muted)', fontFamily: ff,
                 }}>
                   {tile.trend === 'up' ? '↑' : '→'} {isAr ? tile.deltaAr : tile.deltaEn}
                 </div>
-                <div style={{ fontSize: '12px', color: 'var(--gray-500)', marginTop: '6px', fontFamily: ff }}>
+                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', fontFamily: ff }}>
                   {isAr ? tile.noteAr : tile.noteEn}
                 </div>
               </div>
@@ -225,23 +225,23 @@ export default function DashboardPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '24px', marginBottom: '24px' }}>
                 <svg width="100" height="100" viewBox="0 0 100 100" style={{ flexShrink: 0 }}>
                   <circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" strokeWidth="10"/>
-                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--teal-500)" strokeWidth="10"
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--blue-600)" strokeWidth="10"
                     strokeDasharray="263.9" strokeDashoffset="190" strokeLinecap="round"
                     transform="rotate(-90 50 50)"/>
-                  <text x="50" y="48" textAnchor="middle" fontFamily="Source Serif 4, serif" fontSize="22" fontWeight="500" fill="var(--ink-800)">28%</text>
-                  <text x="50" y="64" textAnchor="middle" fontFamily="Source Sans 3, sans-serif" fontSize="9" letterSpacing="1" fill="var(--gray-500)">COMPLETE</text>
+                  <text x="50" y="48" textAnchor="middle" fontSize="22" fontWeight="500" fill="var(--blue-700)">28%</text>
+                  <text x="50" y="64" textAnchor="middle" fontSize="9" letterSpacing="1" fill="var(--text-muted)">COMPLETE</text>
                 </svg>
                 <div>
-                  <strong style={{ fontFamily: serif, fontSize: '22px', color: 'var(--ink-800)', display: 'block', lineHeight: 1 }}>
+                  <strong style={{ fontFamily: serif, fontSize: '22px', color: 'var(--text)', display: 'block', lineHeight: 1 }}>
                     {isAr ? 'المرحلتان ٢ و٣ جاريتان' : 'Phases 2 & 3 in progress'}
                   </strong>
-                  <div style={{ fontSize: '13px', color: 'var(--gray-500)', marginTop: '6px', fontFamily: ff }}>
+                  <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '6px', fontFamily: ff }}>
                     {isAr
                       ? 'مواءمة المسوحات + الانتهاء من التصميم · يوليو ٢٠٢٥ — يناير ٢٠٢٦'
                       : 'Survey alignment + design finalisation · Jul 2025 — Jan 2026 window'}
                   </div>
-                  <div style={{ fontSize: '13px', color: 'var(--gray-500)', marginTop: '8px', fontFamily: ff }}>
-                    <strong style={{ color: 'var(--teal-700)', fontFamily: ff }}>
+                  <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '8px', fontFamily: ff }}>
+                    <strong style={{ color: 'var(--blue-700)', fontFamily: ff }}>
                       {isAr ? 'المعلم القادم:' : 'Next milestone:'}
                     </strong>{' '}
                     {isAr ? 'الموافقة على تصميم المسح · يناير ٢٠٢٦' : 'Survey design sign-off · Jan 2026'}
@@ -255,10 +255,10 @@ export default function DashboardPage() {
                   <div key={p.n} style={{
                     height: '56px', borderRadius: '6px',
                     background: p.status === 'completed'
-                      ? 'rgba(232,177,74,0.22)'
+                      ? 'color-mix(in srgb, var(--amber-500) 22%, transparent)'
                       : p.status === 'active'
-                      ? 'var(--teal-500)'
-                      : 'var(--gray-100)',
+                      ? 'var(--blue-700)'
+                      : 'var(--blue-50)',
                     display: 'flex', flexDirection: 'column',
                     justifyContent: 'flex-end', padding: '6px 8px',
                     cursor: 'pointer', border: '1px solid transparent',
@@ -270,10 +270,10 @@ export default function DashboardPage() {
                     <div style={{
                       fontFamily: serif, fontSize: '13px', lineHeight: 1,
                       color: p.status === 'active'
-                        ? '#fff'
+                        ? 'var(--surface)'
                         : p.status === 'completed'
-                        ? '#8B5C20'
-                        : 'var(--gray-500)',
+                        ? 'var(--amber-text)'
+                        : 'var(--text-muted)',
                     }}>
                       {p.n}
                     </div>
@@ -283,7 +283,7 @@ export default function DashboardPage() {
               {/* Year labels */}
               <div style={{
                 display: 'flex', justifyContent: 'space-between', marginTop: '8px',
-                fontSize: '11px', color: 'var(--gray-400)',
+                fontSize: '11px', color: 'var(--text-muted)',
                 fontVariantNumeric: 'tabular-nums', fontFamily: ff,
               }}>
                 <span>Jul 2025</span><span>Jan 2027</span><span>Jan 2029</span>
@@ -300,12 +300,12 @@ export default function DashboardPage() {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 {ACTIVITY.map((row, i) => {
-                  const icBg    = row.iconType === 'gold'    ? 'rgba(232,177,74,0.18)'
-                                : row.iconType === 'blue'    ? 'rgba(91,177,227,0.15)'
-                                : 'var(--bone)';
-                  const icColor = row.iconType === 'gold'    ? '#8B5C20'
+                  const icBg    = row.iconType === 'gold'    ? 'color-mix(in srgb, var(--amber-500) 18%, transparent)'
+                                : row.iconType === 'blue'    ? 'color-mix(in srgb, var(--sky) 15%, transparent)'
+                                : 'var(--blue-50)';
+                  const icColor = row.iconType === 'gold'    ? 'var(--amber-text)'
                                 : row.iconType === 'blue'    ? 'var(--blue-600)'
-                                : 'var(--teal-600)';
+                                : 'var(--blue-700)';
                   return (
                     <div key={i} style={{
                       display: 'grid', gridTemplateColumns: '48px 1fr auto',
@@ -321,15 +321,15 @@ export default function DashboardPage() {
                         {row.icon}
                       </span>
                       <div>
-                        <h4 style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: '600', color: 'var(--ink-800)', fontFamily: ff }}>
+                        <h4 style={{ margin: '0 0 2px', fontSize: '14px', fontWeight: '600', color: 'var(--text)', fontFamily: ff }}>
                           {isAr ? row.titleAr : row.titleEn}
                         </h4>
-                        <p style={{ margin: 0, fontSize: '13px', color: 'var(--gray-500)', fontFamily: ff }}>
+                        <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', fontFamily: ff }}>
                           {isAr ? row.descAr : row.descEn}
                         </p>
                       </div>
                       <time style={{
-                        fontSize: '12px', color: 'var(--gray-400)',
+                        fontSize: '12px', color: 'var(--text-muted)',
                         fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', fontFamily: ff,
                       }}>
                         {row.date}
@@ -351,10 +351,10 @@ export default function DashboardPage() {
                 <div style={tabsBg}>
                   {(['count', 'investment', 'sector'] as const).map(m => (
                     <button key={m} onClick={() => setMapMetric(m)} style={{
-                      background: mapMetric === m ? '#fff' : 'transparent',
+                      background: mapMetric === m ? 'var(--surface)' : 'transparent',
                       border: 0, cursor: 'pointer', padding: '6px 14px',
                       fontSize: '12px', fontWeight: '600',
-                      color: mapMetric === m ? 'var(--ink-800)' : 'var(--gray-600)',
+                      color: mapMetric === m ? 'var(--text)' : 'var(--text-muted)',
                       borderRadius: 'var(--radius-pill)', fontFamily: ff,
                       boxShadow: mapMetric === m ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                     }}>
@@ -377,24 +377,24 @@ export default function DashboardPage() {
                 <div style={{
                   marginTop: '12px', display: 'flex',
                   gap: '16px', alignItems: 'center', flexWrap: 'wrap',
-                  fontSize: '11px', color: 'var(--gray-700)', fontFamily: ff,
+                  fontSize: '11px', color: 'var(--text)', fontFamily: ff,
                 }}>
-                  <span style={{ fontWeight: '600', color: 'var(--gray-500)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                  <span style={{ fontWeight: '600', color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                     {isAr ? 'الحجم حسب:' : 'Size by:'}
                   </span>
                   {mapMetric === 'count'
                     ? <span style={{ fontFamily: ff }}>{isAr ? 'عدد المشاريع' : 'Number of projects'}</span>
                     : <span style={{ fontFamily: ff }}>{isAr ? 'حجم الاستثمار' : 'Investment volume'}</span>
                   }
-                  <span style={{ color: 'var(--line-2)' }}>·</span>
+                  <span style={{ color: 'var(--line)' }}>·</span>
                   {[
-                    { color: '#0D7A6E', label: isAr ? '٣٠+' : '30+' },
-                    { color: '#2A8A8A', label: isAr ? '٢٥–٢٩' : '25–29' },
-                    { color: '#E8B14A', label: isAr ? '٢٠–٢٤' : '20–24' },
-                    { color: '#3B8FD4', label: isAr ? 'أقل من ٢٠' : 'Under 20' },
+                    { color: 'var(--blue-700)', label: isAr ? '٣٠+' : '30+' },
+                    { color: 'var(--blue-300)', label: isAr ? '٢٥–٢٩' : '25–29' },
+                    { color: 'var(--amber-500)', label: isAr ? '٢٠–٢٤' : '20–24' },
+                    { color: 'var(--blue-100)', label: isAr ? 'أقل من ٢٠' : 'Under 20' },
                   ].map(s => (
                     <span key={s.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: s.color, display: 'inline-block' }} />
+                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: s.color, border: '1px solid var(--blue-700)', display: 'inline-block' }} />
                       {s.label}
                     </span>
                   ))}
@@ -413,8 +413,8 @@ export default function DashboardPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {DONORS.map((d, i) => (
                   <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 72px', gap: '14px', alignItems: 'center' }}>
-                    <span style={{ fontSize: '13px', color: 'var(--ink-800)', fontWeight: '500', fontFamily: ff }}>{d.name}</span>
-                    <div style={{ height: '8px', background: 'var(--bone)', borderRadius: '999px', overflow: 'hidden' }}>
+                    <span style={{ fontSize: '13px', color: 'var(--text)', fontWeight: '500', fontFamily: ff }}>{d.name}</span>
+                    <div style={{ height: '8px', background: 'var(--blue-50)', borderRadius: '999px', overflow: 'hidden' }}>
                       <div style={{
                         height: '100%', width: `${d.pct}%`, background: d.color,
                         borderRadius: '999px', transition: 'width 800ms cubic-bezier(0.2,0.8,0.2,1)',
@@ -422,7 +422,7 @@ export default function DashboardPage() {
                     </div>
                     <span style={{
                       textAlign: 'right', fontFamily: serif, fontSize: '14px',
-                      color: 'var(--ink-800)', fontVariantNumeric: 'tabular-nums',
+                      color: 'var(--text)', fontVariantNumeric: 'tabular-nums',
                     }}>{d.val}</span>
                   </div>
                 ))}
@@ -440,10 +440,10 @@ export default function DashboardPage() {
                 <div style={tabsBg}>
                   {(['3y', '5y', 'all'] as const).map(r => (
                     <button key={r} onClick={() => setActiveRange(r)} style={{
-                      background: activeRange === r ? '#fff' : 'transparent',
+                      background: activeRange === r ? 'var(--surface)' : 'transparent',
                       border: 0, cursor: 'pointer', padding: '6px 14px',
                       fontSize: '12px', fontWeight: '600',
-                      color: activeRange === r ? 'var(--ink-800)' : 'var(--gray-600)',
+                      color: activeRange === r ? 'var(--text)' : 'var(--text-muted)',
                       borderRadius: 'var(--radius-pill)', fontFamily: ff,
                       boxShadow: activeRange === r ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                     }}>
@@ -455,31 +455,31 @@ export default function DashboardPage() {
               <svg viewBox="0 0 600 220" style={{ width: '100%', height: '220px' }}>
                 <defs>
                   <linearGradient id="invFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="var(--teal-500)" stopOpacity="0.32"/>
-                    <stop offset="1" stopColor="var(--teal-500)" stopOpacity="0"/>
+                    <stop offset="0" stopColor="var(--blue-600)" stopOpacity="0.32"/>
+                    <stop offset="1" stopColor="var(--blue-600)" stopOpacity="0"/>
                   </linearGradient>
                 </defs>
-                <g fontFamily="Source Sans 3, sans-serif" fontSize="10" fill="var(--gray-400)">
+                <g fontSize="10" fill="var(--text-muted)">
                   {[180, 140, 100, 60, 20].map((y, i) => (
                     <g key={y}>
                       <line x1="38" y1={y} x2="580" y2={y} stroke="var(--line)" strokeWidth="1"/>
                       <text x="32" y={y + 4} textAnchor="end">{['$0', '$15M', '$30M', '$45M', '$60M'][i]}</text>
                     </g>
                   ))}
-                  <line x1="40" y1="20" x2="40" y2="180" stroke="var(--line-2)"/>
-                  <line x1="40" y1="180" x2="580" y2="180" stroke="var(--line-2)"/>
+                  <line x1="40" y1="20" x2="40" y2="180" stroke="var(--line)"/>
+                  <line x1="40" y1="180" x2="580" y2="180" stroke="var(--line)"/>
                   <polygon points="60,170 150,150 240,130 330,90 420,55 510,40 580,30 580,180 60,180" fill="url(#invFill)"/>
                   <polyline points="60,170 150,150 240,130 330,90 420,55 510,40 580,30"
-                    stroke="var(--teal-500)" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                    stroke="var(--blue-600)" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
                   {([[60, 170], [150, 150], [240, 130], [330, 90], [420, 55], [510, 40]] as [number, number][]).map(([cx, cy], i) => (
-                    <circle key={i} cx={cx} cy={cy} r="3.5" fill="var(--teal-500)"/>
+                    <circle key={i} cx={cx} cy={cy} r="3.5" fill="var(--blue-600)"/>
                   ))}
-                  <circle cx="580" cy="30" r="4.5" fill="var(--teal-500)" stroke="#fff" strokeWidth="2"/>
+                  <circle cx="580" cy="30" r="4.5" fill="var(--blue-600)" stroke="var(--surface)" strokeWidth="2"/>
                   {['2020', '2021', '2022', '2023', '2024', '2025', 'YTD'].map((lbl, i) => (
                     <text key={lbl} x={60 + i * ((580 - 60) / 6)} y="205" textAnchor="middle">{lbl}</text>
                   ))}
-                  <line x1="580" y1="30" x2="580" y2="55" stroke="var(--teal-500)" strokeWidth="1" strokeDasharray="2 2"/>
-                  <text x="572" y="22" textAnchor="end" fontFamily="Source Serif 4, serif" fontSize="11" fill="var(--ink-800)" fontWeight="500">$51.9M</text>
+                  <line x1="580" y1="30" x2="580" y2="55" stroke="var(--blue-600)" strokeWidth="1" strokeDasharray="2 2"/>
+                  <text x="572" y="22" textAnchor="end" fontSize="11" fill="var(--blue-700)" fontWeight="500">$51.9M</text>
                 </g>
               </svg>
             </div>
@@ -503,7 +503,7 @@ export default function DashboardPage() {
                     }}>
                       <div style={{
                         fontSize: '10px', fontWeight: '600', letterSpacing: '0.08em',
-                        textTransform: 'uppercase', color: 'var(--gray-500)', fontFamily: ff,
+                        textTransform: 'uppercase', color: 'var(--text-muted)', fontFamily: ff,
                       }}>
                         {isAr ? ind.labelAr : ind.label}
                       </div>
@@ -517,7 +517,7 @@ export default function DashboardPage() {
                         }} />
                         {isAr ? ind.levelAr : ind.level}
                       </div>
-                      <p style={{ fontSize: '11px', color: 'var(--gray-600)', margin: 0, lineHeight: 1.4, fontFamily: ff }}>
+                      <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: 0, lineHeight: 1.4, fontFamily: ff }}>
                         {isAr ? ind.noteAr : ind.note}
                       </p>
                     </div>
@@ -541,9 +541,9 @@ export default function DashboardPage() {
               <div style={{ fontSize: '13px' }}>
                 <div style={{
                   display: 'grid', gridTemplateColumns: '1fr 56px 80px', gap: '10px',
-                  padding: '9px 0', borderBottom: '1px solid var(--line-2)',
+                  padding: '9px 0', borderBottom: '1px solid var(--line)',
                   fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase',
-                  color: 'var(--gray-400)', fontFamily: ff,
+                  color: 'var(--text-muted)', fontFamily: ff,
                 }}>
                   <span>{isAr ? 'المديرية' : 'District'}</span>
                   <span>{isAr ? 'المشاريع' : 'Projects'}</span>
@@ -556,17 +556,17 @@ export default function DashboardPage() {
                       padding: '9px 0',
                       borderBottom: i < DISTRICTS.length - 1 ? '1px solid var(--line)' : 'none',
                       alignItems: 'center',
-                      background: hoveredDistrict === d.en ? 'var(--bone)' : 'transparent',
+                      background: hoveredDistrict === d.en ? 'var(--blue-50)' : 'transparent',
                       transition: 'background 160ms ease', cursor: 'default',
                     }}
                     onMouseEnter={() => setHoveredDistrict(d.en)}
                     onMouseLeave={() => setHoveredDistrict(null)}
                   >
-                    <span style={{ color: 'var(--ink-800)', fontWeight: '500', fontFamily: ff }}>
+                    <span style={{ color: 'var(--text)', fontWeight: '500', fontFamily: ff }}>
                       {isAr ? d.ar : d.en}
                     </span>
-                    <span style={{ color: 'var(--gray-500)', fontVariantNumeric: 'tabular-nums', fontFamily: ff }}>{d.count}</span>
-                    <span style={{ textAlign: 'right', fontFamily: serif, color: 'var(--ink-800)', fontVariantNumeric: 'tabular-nums' }}>{d.inv}</span>
+                    <span style={{ color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums', fontFamily: ff }}>{d.count}</span>
+                    <span style={{ textAlign: 'right', fontFamily: serif, color: 'var(--text)', fontVariantNumeric: 'tabular-nums' }}>{d.inv}</span>
                   </div>
                 ))}
               </div>
@@ -582,20 +582,20 @@ export default function DashboardPage() {
               </div>
               <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
                 <svg width="160" height="160" viewBox="0 0 42 42" style={{ flexShrink: 0 }}>
-                  <circle cx="21" cy="21" r="15.915" fill="#fff" stroke="var(--line)" strokeWidth="8"/>
-                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--teal-500)" strokeWidth="8" strokeDasharray="43 57" strokeDashoffset="25"/>
-                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--sand-400)" strokeWidth="8" strokeDasharray="30 70" strokeDashoffset="-18"/>
+                  <circle cx="21" cy="21" r="15.915" fill="var(--surface)" stroke="var(--line)" strokeWidth="8"/>
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--blue-600)" strokeWidth="8" strokeDasharray="43 57" strokeDashoffset="25"/>
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--amber-500)" strokeWidth="8" strokeDasharray="30 70" strokeDashoffset="-18"/>
                   <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--blue-500)" strokeWidth="8" strokeDasharray="24 76" strokeDashoffset="-48"/>
-                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--gray-300)" strokeWidth="8" strokeDasharray="3 97" strokeDashoffset="-72"/>
-                  <text x="21" y="21" textAnchor="middle" fontFamily="Source Serif 4, serif" fontSize="6" fill="var(--ink-800)" fontWeight="500">194</text>
-                  <text x="21" y="26" textAnchor="middle" fontFamily="Source Sans 3, sans-serif" fontSize="2.4" letterSpacing="0.3" fill="var(--gray-500)">PROJECTS</text>
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--line)" strokeWidth="8" strokeDasharray="3 97" strokeDashoffset="-72"/>
+                  <text x="21" y="21" textAnchor="middle" fontSize="6" fill="var(--blue-700)" fontWeight="500">194</text>
+                  <text x="21" y="26" textAnchor="middle" fontSize="2.4" letterSpacing="0.3" fill="var(--text-muted)">PROJECTS</text>
                 </svg>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {[
-                    { color: 'var(--teal-500)', labelEn: 'Water Supply',   labelAr: 'إمداد المياه',   pct: '43%' },
-                    { color: 'var(--sand-400)', labelEn: 'Sanitation',     labelAr: 'الصرف الصحي',   pct: '30%' },
+                    { color: 'var(--blue-600)', labelEn: 'Water Supply',   labelAr: 'إمداد المياه',   pct: '43%' },
+                    { color: 'var(--amber-500)', labelEn: 'Sanitation',     labelAr: 'الصرف الصحي',   pct: '30%' },
                     { color: 'var(--blue-500)', labelEn: 'Infrastructure', labelAr: 'البنية التحتية', pct: '24%' },
-                    { color: 'var(--gray-300)', labelEn: 'Capacity',       labelAr: 'بناء القدرات',   pct: '3%' },
+                    { color: 'var(--line)', labelEn: 'Capacity',       labelAr: 'بناء القدرات',   pct: '3%' },
                   ].map(s => (
                     <div key={s.labelEn} style={{
                       display: 'flex', justifyContent: 'space-between',
@@ -608,7 +608,7 @@ export default function DashboardPage() {
                         }} />
                         {isAr ? s.labelAr : s.labelEn}
                       </span>
-                      <span style={{ fontFamily: serif, color: 'var(--ink-800)' }}>{s.pct}</span>
+                      <span style={{ fontFamily: serif, color: 'var(--text)' }}>{s.pct}</span>
                     </div>
                   ))}
                 </div>

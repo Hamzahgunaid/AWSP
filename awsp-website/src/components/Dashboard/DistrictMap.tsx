@@ -3,6 +3,14 @@
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
 
+// Leaflet writes colours into SVG attributes. Resolve the brand token to its
+// value so the colour does not depend on var() support in those attributes.
+function cssVar(value: string): string {
+  const m = /^var\((--[a-z0-9-]+)\)$/.exec(value);
+  if (!m || typeof window === 'undefined') return value;
+  return getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || value;
+}
+
 interface DistrictMapProps {
   hoveredDistrict: string | null;
   onHover: (name: string | null) => void;
@@ -70,33 +78,34 @@ export default function DistrictMap({
       const label = currentMetric === 'investment' ? d.inv : String(d.count);
       const distName = isAr ? d.ar : name;
 
-      // Bubble colour — teal for water/high, sand for sanitation/medium, blue for infra/low
+      // Bubble colour by project count: --blue-700 (30+), --blue-300 (25–29), --amber-500 (20–24), --blue-100 (under 20)
       const bubbleColor =
-        d.count >= 30 ? '#0D7A6E' :
-        d.count >= 25 ? '#2A8A8A' :
-        d.count >= 20 ? '#E8B14A' :
-        '#3B8FD4';
+        d.count >= 30 ? 'var(--blue-700)' :
+        d.count >= 25 ? 'var(--blue-300)' :
+        d.count >= 20 ? 'var(--amber-500)' :
+        'var(--blue-100)';
 
-      const textColor = d.count >= 20 && d.count < 25 ? '#0E2A47' : '#fff';
+      // White labels only on solid --blue-700; dark text on the lighter fills (WCAG AA).
+      const textColor = d.count >= 30 ? 'var(--surface)' : 'var(--text)';
 
       // Create circle marker
       const circle = L.circleMarker([d.lat, d.lng], {
         radius,
-        fillColor: bubbleColor,
-        fillOpacity: 0.78,
-        color: '#fff',
+        fillColor: cssVar(bubbleColor),
+        fillOpacity: 1,
+        color: cssVar('var(--blue-700)'),
         weight: 1.5,
       });
 
       // Tooltip
       circle.bindTooltip(`
-        <div style="font-family: Source Sans 3, sans-serif; min-width: 150px; padding: 2px;">
+        <div style="font-family: ${isAr ? 'var(--font-ar)' : 'var(--font-en)'}; min-width: 150px; padding: 2px;">
           <strong style="
-            font-size: 14px; color: #0E2A47;
-            font-family: Source Serif 4, serif;
+            font-size: 14px; color: var(--text);
+            font-family: inherit;
             display: block; margin-bottom: 4px;
           ">${distName}</strong>
-          <div style="font-size: 12px; color: #6B6B6B; display: flex; gap: 10px;">
+          <div style="font-size: 12px; color: var(--text-muted); display: flex; gap: 10px;">
             <span>${d.count} projects</span>
             <span>·</span>
             <span>${d.inv}</span>
@@ -126,7 +135,7 @@ export default function DistrictMap({
               pointer-events: none;
             ">
               <span style="
-                font-family: Source Serif 4, serif;
+                font-family: var(--font-en);
                 font-size: ${radius > 30 ? 14 : 11}px;
                 font-weight: 600;
                 color: ${textColor};
@@ -190,7 +199,7 @@ export default function DistrictMap({
             style: () => ({
               fillColor: 'transparent',
               fillOpacity: 0,
-              color: '#2A8A8A',
+              color: cssVar('var(--blue-600)'),
               weight: 1.5,
               opacity: 0.5,
               dashArray: '4 3',
@@ -242,9 +251,9 @@ export default function DistrictMap({
       if (typeof circle.setStyle !== 'function') return;
       const isHovered = hoveredDistrict === name;
       circle.setStyle({
-        fillOpacity: isHovered ? 0.9 : 0.75,
+        fillOpacity: 1,
         weight: isHovered ? 3 : 1.5,
-        color: isHovered ? '#0E2A47' : '#fff',
+        color: cssVar(isHovered ? 'var(--text)' : 'var(--blue-700)'),
       });
       if (isHovered && typeof circle.bringToFront === 'function') {
         circle.bringToFront();
@@ -265,10 +274,10 @@ export default function DistrictMap({
       <style>{`
         .awsp-tooltip {
           background: white !important;
-          border: 1px solid #E5DFD0 !important;
+          border: 1px solid var(--line) !important;
           border-radius: 8px !important;
           padding: 10px 14px !important;
-          box-shadow: 0 4px 16px rgba(14,42,71,0.12) !important;
+          box-shadow: 0 4px 16px color-mix(in srgb, var(--text) 12%, transparent) !important;
           font-size: 13px !important;
         }
         .awsp-tooltip::before { display: none !important; }
@@ -278,7 +287,7 @@ export default function DistrictMap({
           background: rgba(255,255,255,0.8) !important;
         }
         .leaflet-control-zoom a {
-          color: var(--ink-800) !important;
+          color: var(--text) !important;
           border-color: var(--line) !important;
         }
       `}</style>

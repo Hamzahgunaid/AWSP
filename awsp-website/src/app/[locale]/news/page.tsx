@@ -11,9 +11,9 @@ const CATEGORIES = [
 ];
 
 const CAT_COLORS: Record<string, string> = {
-  milestone: 'var(--sand-500)',
-  event:     'var(--teal-600)',
-  update:    'var(--blue-600)',
+  milestone: 'var(--amber-text)',
+  event:     'var(--blue-700)',
+  update:    'var(--blue-700)',
 };
 
 export default function NewsPage({
@@ -23,8 +23,8 @@ export default function NewsPage({
 }) {
   const { locale } = use(params);
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
@@ -40,15 +40,15 @@ export default function NewsPage({
     <>
       {/* ── HERO ── */}
       <div style={{
-        background: 'var(--ink-800)', color: '#fff',
+        background: 'var(--blue-700)', color: 'var(--surface)',
         padding: 'calc(74px + 64px) 0 80px',
         position: 'relative', overflow: 'hidden',
       }}>
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
           background: `
-            radial-gradient(circle at 85% 30%, rgba(63,168,154,0.18), transparent 50%),
-            radial-gradient(circle at 15% 80%, rgba(91,177,227,0.12), transparent 50%)
+            radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--blue-500) 18%, transparent), transparent 50%),
+            radial-gradient(circle at 15% 80%, color-mix(in srgb, var(--sky) 12%, transparent), transparent 50%)
           `,
         }} />
         <div style={{
@@ -60,13 +60,13 @@ export default function NewsPage({
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: '10px',
             fontSize: '12px', fontWeight: '600', letterSpacing: '0.14em',
-            textTransform: 'uppercase', color: 'var(--sand-400)', fontFamily: ff,
+            textTransform: 'uppercase', color: 'var(--amber-100)', fontFamily: ff,
           }}>
-            <span style={{ width: '24px', height: '1.5px', background: 'var(--sand-400)', display: 'inline-block' }} />
+            <span style={{ width: '24px', height: '1.5px', background: 'var(--amber-500)', display: 'inline-block' }} />
             {isAr ? 'أخبار البرنامج' : 'Programme News'}
           </span>
           <h1 style={{
-            fontFamily: serif, color: '#fff',
+            fontFamily: serif, color: 'var(--surface)',
             marginTop: '16px', marginBottom: '24px',
             fontSize: 'clamp(2.4rem, 4.2vw, 4.4rem)',
             lineHeight: 1.04, letterSpacing: '-0.022em', fontWeight: 400,
@@ -74,9 +74,9 @@ export default function NewsPage({
             {isAr ? 'الأخبار والفعاليات' : 'News & Events'}
           </h1>
           <p style={{
-            fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
+            fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
             fontSize: 'clamp(1.1rem, 1.4vw, 1.35rem)',
-            color: 'rgba(255,255,255,0.78)',
+            color: 'var(--blue-100)',
             maxWidth: '56ch', lineHeight: 1.45,
           }}>
             {isAr
@@ -88,16 +88,16 @@ export default function NewsPage({
 
       {/* ── FEATURED POST ── */}
       {featured && !activeCategory && (
-        <section style={{ background: 'var(--bone)', padding: '64px 0' }}>
+        <section style={{ background: 'var(--blue-50)', padding: '64px 0' }}>
           <div className="wrap">
             <div className="stack-mobile" style={{
-              background: '#fff', border: '1px solid var(--line)',
+              background: 'var(--surface)', border: '1px solid var(--line)',
               borderRadius: 'var(--radius-lg)', overflow: 'hidden',
               display: 'grid', gridTemplateColumns: '1.2fr 1fr', minWidth: 0,
             }}>
               <div style={{
                 minHeight: '360px',
-                backgroundImage: `linear-gradient(180deg, rgba(14,42,71,0.2), rgba(14,42,71,0.5)), url('${featured.img}')`,
+                backgroundImage: `linear-gradient(180deg, color-mix(in srgb, var(--text) 20%, transparent), color-mix(in srgb, var(--text) 50%, transparent)), url('${featured.img}')`,
                 backgroundSize: 'cover', backgroundPosition: 'center',
                 position: 'relative',
               }}>
@@ -106,7 +106,7 @@ export default function NewsPage({
                   padding: '4px 12px', borderRadius: 'var(--radius-pill)',
                   fontSize: '11px', fontWeight: '600', fontFamily: ff,
                   background: 'rgba(255,255,255,0.9)',
-                  color: CAT_COLORS[featured.category] || 'var(--ink-800)',
+                  color: CAT_COLORS[featured.category] || 'var(--text)',
                   textTransform: 'uppercase', letterSpacing: '0.08em',
                 }}>
                   {isAr ? featured.category_ar : featured.category_en}
@@ -114,18 +114,18 @@ export default function NewsPage({
               </div>
 
               <div style={{ padding: '40px' }}>
-                <div style={{ fontSize: '12px', color: 'var(--gray-400)', fontFamily: ff, marginBottom: '16px' }}>
+                <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontFamily: ff, marginBottom: '16px' }}>
                   {featured.published_at} · {featured.read_time} {isAr ? 'دقائق قراءة' : 'min read'}
                 </div>
                 <h2 style={{
                   fontFamily: serif, fontSize: '1.6rem',
-                  lineHeight: 1.2, color: 'var(--ink-800)', marginBottom: '16px',
+                  lineHeight: 1.2, color: 'var(--text)', marginBottom: '16px',
                 }}>
                   {isAr ? featured.title_ar : featured.title_en}
                 </h2>
                 <p style={{
                   fontFamily: ff, fontSize: '14px',
-                  color: 'var(--gray-700)', lineHeight: 1.7, marginBottom: '28px',
+                  color: 'var(--text)', lineHeight: 1.7, marginBottom: '28px',
                 }}>
                   {isAr ? featured.excerpt_ar : featured.excerpt_en}
                 </p>
@@ -134,7 +134,7 @@ export default function NewsPage({
                     <span key={tag} style={{
                       padding: '4px 10px', borderRadius: 'var(--radius-pill)',
                       fontSize: '11px', fontWeight: '600', fontFamily: ff,
-                      background: 'var(--bone)', color: 'var(--gray-600)',
+                      background: 'var(--blue-50)', color: 'var(--text-muted)',
                     }}>
                       {tag}
                     </span>
@@ -143,8 +143,8 @@ export default function NewsPage({
                 <Link href={`/${locale}/news/${featured.slug}`}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '8px',
-                    padding: '12px 24px', background: 'var(--ink-800)', color: '#fff',
-                    borderRadius: 'var(--radius)', fontSize: '14px',
+                    padding: '12px 24px', background: 'var(--blue-700)', color: 'var(--surface)',
+                    borderRadius: 'var(--radius-sm)', fontSize: '14px',
                     fontWeight: '600', fontFamily: ff, textDecoration: 'none',
                   }}
                 >
@@ -160,16 +160,16 @@ export default function NewsPage({
       )}
 
       {/* ── ALL POSTS ── */}
-      <section style={{ background: 'var(--paper)', padding: '64px 0 96px' }}>
+      <section style={{ background: 'var(--page)', padding: '64px 0 96px' }}>
         <div className="wrap">
 
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '40px' }}>
             <button onClick={() => setActiveCategory(null)}
               style={{
                 padding: '7px 16px', borderRadius: 'var(--radius-pill)',
-                border: `2px solid ${!activeCategory ? 'var(--ink-800)' : 'var(--line-2)'}`,
-                background: !activeCategory ? 'var(--ink-800)' : '#fff',
-                color: !activeCategory ? '#fff' : 'var(--gray-500)',
+                border: `2px solid ${!activeCategory ? 'var(--blue-700)' : 'var(--line)'}`,
+                background: !activeCategory ? 'var(--blue-700)' : 'var(--surface)',
+                color: !activeCategory ? 'var(--surface)' : 'var(--text-muted)',
                 fontFamily: ff, fontSize: '13px', fontWeight: '600', cursor: 'pointer',
               }}
             >
@@ -183,9 +183,9 @@ export default function NewsPage({
                 <button key={cat.id} onClick={() => setActiveCategory(isActive ? null : cat.id)}
                   style={{
                     padding: '7px 16px', borderRadius: 'var(--radius-pill)',
-                    border: `2px solid ${isActive ? 'var(--teal-500)' : 'var(--line-2)'}`,
-                    background: isActive ? 'var(--teal-500)' : '#fff',
-                    color: isActive ? '#fff' : 'var(--gray-500)',
+                    border: `2px solid ${isActive ? 'var(--blue-600)' : 'var(--line)'}`,
+                    background: isActive ? 'var(--blue-700)' : 'var(--surface)',
+                    color: isActive ? 'var(--surface)' : 'var(--text-muted)',
                     fontFamily: ff, fontSize: '13px', fontWeight: '600', cursor: 'pointer',
                   }}
                 >
@@ -198,14 +198,14 @@ export default function NewsPage({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {postsList.map(post => (
               <article key={post.id} style={{
-                background: '#fff', border: '1px solid var(--line)',
+                background: 'var(--surface)', border: '1px solid var(--line)',
                 borderRadius: 'var(--radius-lg)', overflow: 'hidden',
                 display: 'flex', flexDirection: 'column',
                 transition: 'all 220ms ease',
               }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 18px 40px -22px rgba(14,42,71,0.18)';
+                (e.currentTarget as HTMLElement).style.boxShadow = '0 18px 40px -22px color-mix(in srgb, var(--text) 18%, transparent)';
               }}
               onMouseLeave={e => {
                 (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
@@ -214,7 +214,7 @@ export default function NewsPage({
               >
                 <div style={{
                   aspectRatio: '16/9',
-                  backgroundImage: `linear-gradient(180deg, rgba(14,42,71,0.15), rgba(14,42,71,0.5)), url('${post.img}')`,
+                  backgroundImage: `linear-gradient(180deg, color-mix(in srgb, var(--text) 15%, transparent), color-mix(in srgb, var(--text) 50%, transparent)), url('${post.img}')`,
                   backgroundSize: 'cover', backgroundPosition: 'center',
                 }} />
 
@@ -224,18 +224,18 @@ export default function NewsPage({
                       display: 'inline-flex', alignItems: 'center', gap: '6px',
                       fontSize: '10px', fontWeight: '600', letterSpacing: '0.1em',
                       textTransform: 'uppercase', fontFamily: ff,
-                      color: CAT_COLORS[post.category] || 'var(--teal-600)',
+                      color: CAT_COLORS[post.category] || 'var(--blue-700)',
                     }}>
                       <span style={{ width: '6px', height: '6px', background: 'currentColor', borderRadius: '50%' }} />
                       {isAr ? post.category_ar : post.category_en}
                     </span>
-                    <span style={{ fontSize: '11px', color: 'var(--gray-400)', fontFamily: ff }}>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontFamily: ff }}>
                       {post.read_time} {isAr ? 'دق' : 'min'}
                     </span>
                   </div>
                   <h3 style={{
                     fontFamily: serif, fontSize: '1.15rem',
-                    lineHeight: 1.3, color: 'var(--ink-800)',
+                    lineHeight: 1.3, color: 'var(--text)',
                     marginBottom: '10px', flex: 1,
                     whiteSpace: 'normal', overflowWrap: 'break-word',
                   }}>
@@ -243,20 +243,20 @@ export default function NewsPage({
                   </h3>
                   <p style={{
                     fontFamily: ff, fontSize: '13px',
-                    color: 'var(--gray-600)', lineHeight: 1.6, marginBottom: '16px',
+                    color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '16px',
                     whiteSpace: 'normal', overflowWrap: 'break-word',
                   }}>
                     {isAr ? post.excerpt_ar : post.excerpt_en}
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '16px', borderTop: '1px solid var(--line)' }}>
-                    <span style={{ fontSize: '12px', color: 'var(--gray-400)', fontFamily: ff }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontFamily: ff }}>
                       {post.published_at}
                     </span>
                     <Link href={`/${locale}/news/${post.slug}`}
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: '6px',
                         fontSize: '13px', fontWeight: '600', fontFamily: ff,
-                        color: 'var(--ink-800)', textDecoration: 'none',
+                        color: 'var(--text)', textDecoration: 'none',
                       }}
                     >
                       {isAr ? 'اقرأ' : 'Read'}

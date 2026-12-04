@@ -51,7 +51,8 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 - CMS: JSON files in `src/data/`, edited through /admin and the `/api/admin/*` routes, which write to those files.
 - Contact: `mailto:` link. No email service (Resend is not in use on this branch).
 - PWA: hand-written `public/sw.js` and `public/manifest.json`. No next-pwa.
-- Fonts: Google Fonts via `@import` in `globals.css` (Cairo, Noto Naskh Arabic, Source Serif 4, Source Sans 3).
+- Fonts: Vazirmatn (Arabic) and Public Sans (English) through `next/font/google` (`src/app/fonts.ts`), exposed as `--font-ar` and `--font-en`. Files are downloaded at build time and served by the site.
+- Brand: Gate 2 tokens in `globals.css`. Logo files in `public/brand/`; the mark and lockup are drawn by `src/components/Shared/BrandMark.tsx` and `BrandLockup.tsx`.
 - Text: most visible text is inline in components (`isAr ? '…' : '…'`). The locale files exist but no source file imports them.
 - Hosting: Vercel (`vercel.json` at the root and in `awsp-website/`).
 - Package manager: npm (`awsp-website/package-lock.json`). Node 22 in CI.
@@ -76,7 +77,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 ├── scripts/               rule-check.sh, run-tests.sh, check-allowlist.sh,
 │                          audit-check.mjs
 └── awsp-website/          Next.js app
-    ├── public/            icons/, images/, data/aden-districts.geojson,
+    ├── public/            brand/, icons/, images/, data/aden-districts.geojson,
     │                      locales/{ar,en}/common.json, manifest.json, sw.js
     └── src/
         ├── app/
@@ -86,14 +87,14 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
         │   │              knowledge, partners
         │   ├── api/       admin/ (news, knowledge, phases), auth/[...nextauth]
         │   ├── offline/   PWA offline page
-        │   ├── globals.css   live design tokens and global styles
+        │   ├── globals.css   brand tokens and global styles
+        │   ├── fonts.ts   Vazirmatn and Public Sans (next/font)
         │   └── page.tsx   redirects / to /ar
         ├── components/    About, Admin, Contact, Dashboard, Home, Layout,
         │                  Projects, PWA, Shared
         ├── data/          CMS JSON: projects, phases, news, documents,
         │                  partners, stakeholders, taskforce
         ├── lib/           auth.ts, utils.ts
-        ├── styles/        tokens.css (older token set, not imported)
         ├── types/         index.ts
         └── proxy.ts       next-auth middleware for /admin
 ```
@@ -132,7 +133,7 @@ Agent files: `.claude/agents/<name>.md`. Keep this table and the files identical
 
 ### Brand
 - Brand tokens come from the Gate 2 design approval (`docs/decisions/`), applied through `globals.css`.
-- Brief 001 (Brand foundation) introduces the Gate 2 tokens. Until then, existing colours stay as they are. Do not add new ones.
+- Brief 001 (Brand foundation) introduced the Gate 2 tokens. Use them in new code. The legacy token names in `globals.css` are aliases for /admin only. Do not add new colours.
 
 ## 7. Security
 - **Level: L2 Sensitive.** The site shows Taskforce member profiles.

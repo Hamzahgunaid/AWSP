@@ -2,12 +2,12 @@ import Link from 'next/link';
 
 export default function AboutHero({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
     <div style={{
-      background: 'var(--ink-800)',
-      color: '#fff',
+      background: 'var(--blue-700)',
+      color: 'var(--surface)',
       padding: 'calc(74px + 64px) 0 80px',
       position: 'relative',
       overflow: 'hidden',
@@ -16,8 +16,8 @@ export default function AboutHero({ locale }: { locale: string }) {
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background: `
-          radial-gradient(circle at 85% 30%, rgba(63,168,154,0.18), transparent 50%),
-          radial-gradient(circle at 15% 80%, rgba(91,177,227,0.12), transparent 50%)
+          radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--blue-500) 18%, transparent), transparent 50%),
+          radial-gradient(circle at 15% 80%, color-mix(in srgb, var(--sky) 12%, transparent), transparent 50%)
         `,
       }} />
       {/* Topo lines */}
@@ -31,15 +31,15 @@ export default function AboutHero({ locale }: { locale: string }) {
         <span style={{
           display: 'inline-flex', alignItems: 'center', gap: '10px',
           fontSize: '12px', fontWeight: '600', letterSpacing: '0.14em',
-          textTransform: 'uppercase', color: 'var(--sand-400)', fontFamily: ff,
+          textTransform: 'uppercase', color: 'var(--amber-100)', fontFamily: ff,
         }}>
-          <span style={{ width: '24px', height: '1.5px', background: 'var(--sand-400)', display: 'inline-block' }} />
+          <span style={{ width: '24px', height: '1.5px', background: 'var(--amber-500)', display: 'inline-block' }} />
           {isAr ? 'عن البرنامج' : 'About the Programme'}
         </span>
 
         <h1 style={{
-          fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
-          color: '#fff', marginTop: '16px', marginBottom: '24px',
+          fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
+          color: 'var(--surface)', marginTop: '16px', marginBottom: '24px',
           fontSize: 'clamp(2.4rem, 4.2vw, 4.4rem)',
           lineHeight: 1.04, letterSpacing: '-0.022em', fontWeight: 400,
         }}>
@@ -47,9 +47,9 @@ export default function AboutHero({ locale }: { locale: string }) {
         </h1>
 
         <p style={{
-          fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
+          fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
           fontSize: 'clamp(1.1rem, 1.4vw, 1.35rem)',
-          color: 'rgba(255,255,255,0.78)', maxWidth: '64ch',
+          color: 'var(--blue-100)', maxWidth: '64ch',
           lineHeight: 1.45, marginBottom: '40px',
         }}>
           {isAr
@@ -62,8 +62,8 @@ export default function AboutHero({ locale }: { locale: string }) {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',
               padding: '14px 24px', fontSize: '15px', fontWeight: '600',
-              background: 'rgba(255,255,255,0.95)', color: 'var(--ink-800)',
-              borderRadius: 'var(--radius)', border: '1.5px solid transparent',
+              background: 'rgba(255,255,255,0.95)', color: 'var(--text)',
+              borderRadius: 'var(--radius-sm)', border: '1.5px solid transparent',
               textDecoration: 'none', fontFamily: ff, cursor: 'pointer',
               transition: 'all 180ms ease',
             }}
@@ -77,8 +77,8 @@ export default function AboutHero({ locale }: { locale: string }) {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',
               padding: '14px 24px', fontSize: '15px', fontWeight: '600',
-              background: 'transparent', color: '#fff',
-              borderRadius: 'var(--radius)', border: '1.5px solid rgba(255,255,255,0.5)',
+              background: 'transparent', color: 'var(--surface)',
+              borderRadius: 'var(--radius-sm)', border: '1.5px solid rgba(255,255,255,0.5)',
               textDecoration: 'none', fontFamily: ff,
               transition: 'all 180ms ease',
             }}

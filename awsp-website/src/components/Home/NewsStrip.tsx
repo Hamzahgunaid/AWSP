@@ -28,19 +28,19 @@ const MOCK_NEWS = [
 
 export default function NewsStrip({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
     <>
       {/* News section */}
-      <section style={{ background: 'var(--paper)' }}>
+      <section style={{ background: 'var(--page)' }}>
         <div className="wrap">
           <div className="section-head">
             <div className="heading">
               <span className="eyebrow" style={{ fontFamily: ff }}>
                 {isAr ? 'آخر ما في البرنامج' : 'Latest from the Programme'}
               </span>
-              <h2 style={{ fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)', margin: '12px 0 0' }}>
+              <h2 style={{ fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)', margin: '12px 0 0' }}>
                 {isAr ? 'الأخبار والفعاليات' : 'News & events'}
               </h2>
             </div>
@@ -55,7 +55,7 @@ export default function NewsStrip({ locale }: { locale: string }) {
           <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: '24px', minWidth: 0 }}>
             {MOCK_NEWS.map((item, i) => (
               <article key={i} style={{
-                background: '#fff', borderRadius: 'var(--radius-lg)',
+                background: 'var(--surface)', borderRadius: 'var(--radius-lg)',
                 border: '1px solid var(--line)', overflow: 'hidden',
                 display: 'flex', flexDirection: 'column',
                 transition: 'all 220ms ease',
@@ -63,7 +63,7 @@ export default function NewsStrip({ locale }: { locale: string }) {
               onMouseEnter={e => {
                 const el = e.currentTarget as HTMLElement;
                 el.style.transform = 'translateY(-3px)';
-                el.style.boxShadow = '0 18px 40px -22px rgba(14,42,71,0.18)';
+                el.style.boxShadow = '0 18px 40px -22px color-mix(in srgb, var(--text) 18%, transparent)';
               }}
               onMouseLeave={e => {
                 const el = e.currentTarget as HTMLElement;
@@ -73,28 +73,28 @@ export default function NewsStrip({ locale }: { locale: string }) {
               >
                 <div style={{
                   aspectRatio: item.featured ? '4/3' : '16/9',
-                  backgroundImage: `linear-gradient(180deg, rgba(14,42,71,0.2), rgba(14,42,71,0.6)), url('${item.img}')`,
+                  backgroundImage: `linear-gradient(180deg, color-mix(in srgb, var(--text) 20%, transparent), color-mix(in srgb, var(--text) 60%, transparent)), url('${item.img}')`,
                   backgroundSize: 'cover', backgroundPosition: 'center',
                 }} />
                 <div style={{ padding: '24px 28px 28px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                   <span style={{
                     display: 'inline-flex', alignItems: 'center', gap: '8px',
                     fontSize: '11px', fontWeight: '600', letterSpacing: '0.12em',
-                    textTransform: 'uppercase', color: 'var(--teal-600)',
+                    textTransform: 'uppercase', color: 'var(--blue-700)',
                     marginBottom: '12px', fontFamily: ff,
                   }}>
                     <span style={{ width: '6px', height: '6px', background: 'currentColor', borderRadius: '50%' }} />
                     {isAr ? item.tag.ar : item.tag.en}
                   </span>
                   <h3 style={{
-                    fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
+                    fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
                     fontSize: item.featured ? '1.45rem' : '1.2rem',
                     lineHeight: 1.25, marginBottom: '12px', flex: 1,
-                    color: 'var(--ink-800)',
+                    color: 'var(--text)',
                   }}>
                     {isAr ? item.title.ar : item.title.en}
                   </h3>
-                  <div style={{ fontSize: '13px', color: 'var(--gray-500)', fontVariantNumeric: 'tabular-nums', fontFamily: ff }}>
+                  <div style={{ fontSize: '13px', color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums', fontFamily: ff }}>
                     {item.meta}
                   </div>
                 </div>
@@ -106,22 +106,22 @@ export default function NewsStrip({ locale }: { locale: string }) {
 
       {/* CTA Band */}
       <section style={{
-        background: 'radial-gradient(circle at 80% 50%, rgba(63,168,154,0.2), transparent 60%), linear-gradient(135deg, var(--ink-900), var(--ink-700))',
-        color: '#fff', padding: '80px 0', position: 'relative', overflow: 'hidden',
+        background: 'radial-gradient(circle at 80% 50%, color-mix(in srgb, var(--blue-500) 20%, transparent), transparent 60%), linear-gradient(135deg, var(--blue-700), var(--blue-700))',
+        color: 'var(--surface)', padding: '80px 0', position: 'relative', overflow: 'hidden',
       }}>
         <div className="wrap">
-          <span className="eyebrow" style={{ color: 'var(--sand-400)', fontFamily: ff }}>
+          <span className="eyebrow" style={{ color: 'var(--amber-100)', fontFamily: ff }}>
             {isAr ? 'تواصل مع البرنامج' : 'Engage with the programme'}
           </span>
           <h2 style={{
-            fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
-            color: '#fff', maxWidth: '24ch', marginTop: '14px',
+            fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
+            color: 'var(--surface)', maxWidth: '24ch', marginTop: '14px',
           }}>
             {isAr
               ? 'المانحون، الشركاء، الباحثون — تواصلوا معنا.'
               : 'Donors, partners, researchers — get in touch.'}
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.8)', maxWidth: '50ch', fontFamily: ff }}>
+          <p style={{ color: 'var(--blue-100)', maxWidth: '50ch', fontFamily: ff }}>
             {isAr
               ? 'فريق عمل AWSP يرحّب باستفسارات جميع أصحاب المصلحة. سيرد ممثل خلال خمسة أيام عمل.'
               : 'The AWSP Taskforce welcomes enquiries from all stakeholders. A representative will respond within five working days.'}

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'awsp-shell-v1';
+const CACHE_VERSION = 'awsp-shell-v2';
 const APP_SHELL = [
   '/manifest.json',
   '/offline',

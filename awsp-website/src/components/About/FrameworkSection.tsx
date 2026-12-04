@@ -48,11 +48,11 @@ const PRINCIPLES = [
 
 export default function FrameworkSection({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
-    <section id="framework" style={{ background: 'var(--paper)', padding: '96px 0' }}>
+    <section id="framework" style={{ background: 'var(--page)', padding: '96px 0' }}>
       <div className="wrap">
 
         {/* Section heading */}
@@ -72,27 +72,27 @@ export default function FrameworkSection({ locale }: { locale: string }) {
 
         {/* Vision box */}
         <div style={{
-          background: '#fff', border: '1px solid var(--line)',
-          borderInlineStart: '4px solid var(--teal-500)',
+          background: 'var(--surface)', border: '1px solid var(--line)',
+          borderInlineStart: '4px solid var(--blue-600)',
           borderRadius: 'var(--radius-lg)', padding: '36px',
           marginBottom: '80px', maxWidth: '860px',
         }}>
           <div style={{
             fontSize: '11px', fontWeight: '600', letterSpacing: '0.14em',
-            textTransform: 'uppercase', color: 'var(--teal-600)',
+            textTransform: 'uppercase', color: 'var(--blue-700)',
             marginBottom: '16px', fontFamily: ff,
           }}>
             {isAr ? 'رؤية البرنامج' : 'Programme Vision'}
           </div>
           <p style={{
             fontFamily: serif, fontSize: '1.2rem', lineHeight: 1.65,
-            color: 'var(--ink-800)', fontStyle: 'italic', marginBottom: '16px',
+            color: 'var(--text)', fontStyle: 'italic', marginBottom: '16px',
           }}>
             {isAr
               ? '"تطوير نظام مياه وصرف صحي مستقر ومستدام ومرن مناخياً في عدن، مبني على أسس مؤسسية قوية والشمول الاجتماعي والكفاءة التقنية العالية — يضمن المساواة في الوصول إلى الخدمات والكفاءة في التسليم والإدارة المسؤولة للموارد."'
               : '"To develop a stable, sustainable, and climate-resilient water and sanitation system in Aden, grounded in strong institutional foundations, social inclusion, and high technical competence — ensuring equitable access to services, efficiency in delivery, and responsible resource management, while fostering public trust, protecting public health, and supporting sustainable economic development."'}
           </p>
-          <div style={{ fontSize: '13px', color: 'var(--gray-500)', fontFamily: ff }}>
+          <div style={{ fontSize: '13px', color: 'var(--text-muted)', fontFamily: ff }}>
             — {isAr ? 'إطار AWSP، الإصدار ١.٠، يونيو ٢٠٢٥' : 'AWSP Framework, Version 1.0, June 2025'}
           </div>
         </div>
@@ -105,21 +105,21 @@ export default function FrameworkSection({ locale }: { locale: string }) {
           {OBJECTIVES.map(obj => (
             <div key={obj.num} style={{
               display: 'flex', gap: '24px', alignItems: 'flex-start',
-              background: '#fff', border: '1px solid var(--line)',
+              background: 'var(--surface)', border: '1px solid var(--line)',
               borderRadius: 'var(--radius-lg)', padding: '28px',
             }}>
               <span style={{
-                fontFamily: 'var(--font-serif)', fontSize: '2.5rem',
-                fontWeight: '400', color: 'var(--line-2)',
+                fontFamily: 'var(--font-en)', fontSize: '2.5rem',
+                fontWeight: '400', color: 'var(--line)',
                 lineHeight: 1, flexShrink: 0, letterSpacing: '-0.02em',
               }}>
                 {obj.num}
               </span>
               <div>
-                <h4 style={{ fontFamily: serif, marginBottom: '10px', color: 'var(--ink-800)' }}>
+                <h4 style={{ fontFamily: serif, marginBottom: '10px', color: 'var(--text)' }}>
                   {isAr ? obj.ar : obj.en}
                 </h4>
-                <p style={{ color: 'var(--gray-700)', lineHeight: 1.7, fontSize: '15px', fontFamily: ff }}>
+                <p style={{ color: 'var(--text)', lineHeight: 1.7, fontSize: '15px', fontFamily: ff }}>
                   {isAr ? obj.descAr : obj.descEn}
                 </p>
               </div>
@@ -139,12 +139,12 @@ export default function FrameworkSection({ locale }: { locale: string }) {
           {PRINCIPLES.map(p => (
             <div key={p.num} style={{
               display: 'flex', alignItems: 'center', gap: '16px',
-              background: '#fff', border: '1px solid var(--line)',
+              background: 'var(--surface)', border: '1px solid var(--line)',
               borderRadius: 'var(--radius-lg)', padding: '20px 24px',
             }}>
               <div style={{
                 width: '36px', height: '36px', borderRadius: '50%',
-                background: 'var(--ink-800)', color: '#fff',
+                background: 'var(--blue-700)', color: 'var(--surface)',
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '14px', fontWeight: '700', fontFamily: ff, flexShrink: 0,
               }}>
@@ -152,7 +152,7 @@ export default function FrameworkSection({ locale }: { locale: string }) {
               </div>
               <span style={{
                 fontFamily: ff, fontSize: '14px', fontWeight: '600',
-                color: 'var(--ink-800)', lineHeight: 1.4,
+                color: 'var(--text)', lineHeight: 1.4,
               }}>
                 {isAr ? p.ar : p.en}
               </span>
@@ -162,7 +162,7 @@ export default function FrameworkSection({ locale }: { locale: string }) {
 
         {/* Download CTA */}
         <div style={{
-          background: 'var(--bone)', border: '1px solid var(--line)',
+          background: 'var(--blue-50)', border: '1px solid var(--line)',
           borderRadius: 'var(--radius-lg)', padding: '36px 40px',
           display: 'flex', justifyContent: 'space-between',
           alignItems: 'center', gap: '24px', flexWrap: 'wrap',
@@ -171,7 +171,7 @@ export default function FrameworkSection({ locale }: { locale: string }) {
             <h4 style={{ fontFamily: serif, marginBottom: '6px' }}>
               {isAr ? 'وثيقة الإطار الكاملة' : 'Full Framework Document'}
             </h4>
-            <p style={{ color: 'var(--gray-500)', fontSize: '14px', fontFamily: ff, margin: 0 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '14px', fontFamily: ff, margin: 0 }}>
               {isAr
                 ? 'الإصدار ١.٠ — يونيو ٢٠٢٥ — ٢٨ صفحة — PDF'
                 : 'Version 1.0 — June 2025 — 28 pages — PDF'}
@@ -181,8 +181,8 @@ export default function FrameworkSection({ locale }: { locale: string }) {
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',
               padding: '14px 24px', fontSize: '15px', fontWeight: '600',
-              background: 'var(--ink-800)', color: '#fff',
-              borderRadius: 'var(--radius)', border: 'none',
+              background: 'var(--blue-700)', color: 'var(--surface)',
+              borderRadius: 'var(--radius-sm)', border: 'none',
               textDecoration: 'none', fontFamily: ff, flexShrink: 0,
             }}
           >

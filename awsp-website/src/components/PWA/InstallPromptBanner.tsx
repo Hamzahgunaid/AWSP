@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import BrandMark from '@/components/Shared/BrandMark';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -39,7 +40,7 @@ const noopSubscribe = () => () => {};
 
 export default function InstallPromptBanner({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [userDismissed, setUserDismissed] = useState(false);
@@ -97,25 +98,19 @@ export default function InstallPromptBanner({ locale }: { locale: string }) {
     >
       <div style={{
         width: '100%', maxWidth: '480px',
-        background: 'var(--paper)', border: '1px solid var(--line-2)',
-        borderRadius: 'var(--radius-lg)', boxShadow: '0 12px 32px -12px rgba(14,42,71,0.35)',
+        background: 'var(--page)', border: '1px solid var(--line)',
+        borderRadius: 'var(--radius-lg)', boxShadow: '0 12px 32px -12px color-mix(in srgb, var(--text) 35%, transparent)',
         padding: '16px', display: 'flex', alignItems: 'center', gap: '14px',
       }}>
-        <img
-          src="/images/awsp-logo-emblem.png"
-          alt="AWSP"
-          width={40}
-          height={40}
-          style={{ width: '40px', height: '40px', flexShrink: 0 }}
-        />
+        <BrandMark size={40} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
             fontFamily: ff, fontSize: '13px', fontWeight: 600,
-            color: 'var(--ink-800)', marginBottom: '2px',
+            color: 'var(--text)', marginBottom: '2px',
           }}>
             {isAr ? 'ثبّت تطبيق AWSP' : 'Install the AWSP app'}
           </div>
-          <div style={{ fontFamily: ff, fontSize: '12px', color: 'var(--gray-500)', lineHeight: 1.4 }}>
+          <div style={{ fontFamily: ff, fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.4 }}>
             {showIos
               ? (isAr
                   ? 'اضغط على زر المشاركة، ثم اختر "إضافة إلى الشاشة الرئيسية".'
@@ -131,8 +126,8 @@ export default function InstallPromptBanner({ locale }: { locale: string }) {
               onClick={handleInstall}
               style={{
                 padding: '8px 16px', fontFamily: ff, fontSize: '13px', fontWeight: 600,
-                background: 'var(--ink-800)', color: '#fff', border: 'none',
-                borderRadius: 'var(--radius)', cursor: 'pointer',
+                background: 'var(--blue-700)', color: 'var(--surface)', border: 'none',
+                borderRadius: 'var(--radius-sm)', cursor: 'pointer',
               }}
             >
               {isAr ? 'تثبيت' : 'Install'}
@@ -145,7 +140,7 @@ export default function InstallPromptBanner({ locale }: { locale: string }) {
               width: '28px', height: '28px', display: 'inline-flex',
               alignItems: 'center', justifyContent: 'center',
               background: 'transparent', border: 'none', cursor: 'pointer',
-              color: 'var(--gray-400)', fontSize: '18px', lineHeight: 1, flexShrink: 0,
+              color: 'var(--text-muted)', fontSize: '18px', lineHeight: 1, flexShrink: 0,
             }}
           >
             ×

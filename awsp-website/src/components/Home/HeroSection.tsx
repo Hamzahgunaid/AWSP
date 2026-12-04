@@ -18,13 +18,13 @@ const AT_A_GLANCE = [
 
 export default function HeroSection({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
   const allTicker = [...TICKER, ...TICKER];
 
   return (
     <section style={{
       position: 'relative', minHeight: '92vh',
-      background: 'var(--ink-900)', color: '#fff',
+      background: 'var(--blue-700)', color: 'var(--surface)',
       display: 'flex', alignItems: 'stretch',
       overflow: 'hidden', marginTop: '-74px', paddingTop: '74px',
     }}>
@@ -33,8 +33,8 @@ export default function HeroSection({ locale }: { locale: string }) {
       <div style={{
         position: 'absolute', inset: 0,
         backgroundImage: `
-          linear-gradient(180deg, rgba(10,31,56,0.65) 0%, rgba(10,31,56,0.78) 60%, rgba(10,31,56,0.94) 100%),
-          linear-gradient(90deg, rgba(10,31,56,0.85) 0%, rgba(10,31,56,0.45) 50%, rgba(10,31,56,0.65) 100%),
+          linear-gradient(180deg, color-mix(in srgb, var(--blue-700) 65%, transparent) 0%, color-mix(in srgb, var(--blue-700) 78%, transparent) 60%, color-mix(in srgb, var(--blue-700) 94%, transparent) 100%),
+          linear-gradient(90deg, color-mix(in srgb, var(--blue-700) 85%, transparent) 0%, color-mix(in srgb, var(--blue-700) 45%, transparent) 50%, color-mix(in srgb, var(--blue-700) 65%, transparent) 100%),
           url('https://images.unsplash.com/photo-1583146193020-3b35cb04165f?w=2000&q=80&auto=format&fit=crop')
         `,
         backgroundSize: 'cover', backgroundPosition: 'center', filter: 'saturate(0.85)',
@@ -59,18 +59,18 @@ export default function HeroSection({ locale }: { locale: string }) {
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '14px',
             fontSize: '12px', fontWeight: '600', letterSpacing: '0.18em',
-            textTransform: 'uppercase', color: 'var(--sand-400)',
+            textTransform: 'uppercase', color: 'var(--amber-100)',
             marginBottom: '28px', fontFamily: ff,
           }}>
-            <span style={{ width: '32px', height: '1.5px', background: 'var(--sand-400)', display: 'inline-block', flexShrink: 0 }} />
+            <span style={{ width: '32px', height: '1.5px', background: 'var(--amber-500)', display: 'inline-block', flexShrink: 0 }} />
             {isAr ? 'وزارة المياه والبيئة' : 'Ministry of Water and Environment'}
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--sand-400)', flexShrink: 0 }} />
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--amber-500)', flexShrink: 0 }} />
             {isAr ? 'المؤسسة المحلية — عدن' : 'LWSCA — Aden'}
           </div>
 
           <h1 style={{
-            fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
-            color: '#fff',
+            fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
+            color: 'var(--surface)',
             fontSize: 'clamp(2.8rem, 6vw, 5.6rem)',
             lineHeight: 0.98, letterSpacing: '-0.025em',
             fontWeight: isAr ? '600' : '400',
@@ -80,9 +80,9 @@ export default function HeroSection({ locale }: { locale: string }) {
           </h1>
 
           <p style={{
-            fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
+            fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
             fontSize: 'clamp(1.15rem, 1.5vw, 1.4rem)',
-            color: 'rgba(255,255,255,0.82)',
+            color: 'var(--blue-100)',
             maxWidth: '38ch', lineHeight: 1.45, marginBottom: '40px',
           }}>
             {isAr
@@ -114,7 +114,7 @@ export default function HeroSection({ locale }: { locale: string }) {
         }}>
           <div style={{
             fontSize: '11px', fontWeight: '600', letterSpacing: '0.16em',
-            textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)',
+            textTransform: 'uppercase', color: 'var(--blue-100)',
             marginBottom: '22px', fontFamily: ff,
           }}>
             {isAr ? 'لمحة سريعة' : 'At a glance'}
@@ -128,14 +128,14 @@ export default function HeroSection({ locale }: { locale: string }) {
                 borderBottom: '1px solid rgba(255,255,255,0.1)',
               }}>
                 <div style={{
-                  fontFamily: 'var(--font-serif)', fontSize: '13px',
-                  color: 'var(--sand-400)', letterSpacing: '0.05em',
+                  fontFamily: 'var(--font-en)', fontSize: '13px',
+                  color: 'var(--amber-100)', letterSpacing: '0.05em',
                   flexShrink: 0, width: '32px',
                 }}>
                   {row.num}
                 </div>
-                <div style={{ fontSize: '14px', color: 'rgba(255,255,255,0.85)', lineHeight: 1.4, fontFamily: ff }}>
-                  <strong style={{ display: 'block', color: '#fff', fontWeight: '600', marginBottom: '2px' }}>
+                <div style={{ fontSize: '14px', color: 'var(--blue-100)', lineHeight: 1.4, fontFamily: ff }}>
+                  <strong style={{ display: 'block', color: 'var(--surface)', fontWeight: '600', marginBottom: '2px' }}>
                     {d.strong}
                   </strong>
                   {d.body}
@@ -151,7 +151,7 @@ export default function HeroSection({ locale }: { locale: string }) {
         position: 'absolute', bottom: '52px', left: '50%',
         transform: 'translateX(-50%)',
         fontSize: '11px', letterSpacing: '0.18em', textTransform: 'uppercase',
-        color: 'rgba(255,255,255,0.5)',
+        color: 'var(--blue-100)',
         display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
         fontFamily: ff,
       }}>
@@ -169,12 +169,12 @@ export default function HeroSection({ locale }: { locale: string }) {
         background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(8px)',
         borderTop: '1px solid rgba(255,255,255,0.12)',
         padding: '12px 0', fontSize: '13px',
-        color: 'rgba(255,255,255,0.85)', overflow: 'hidden',
+        color: 'var(--blue-100)', overflow: 'hidden',
       }}>
         <div className="wrap" style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
           <span style={{
             fontWeight: '700', fontSize: '11px', letterSpacing: '0.14em',
-            textTransform: 'uppercase', color: 'var(--sand-400)',
+            textTransform: 'uppercase', color: 'var(--amber-100)',
             flexShrink: 0, paddingInlineEnd: '18px',
             borderInlineEnd: '1px solid rgba(255,255,255,0.2)',
             fontFamily: ff,
@@ -188,7 +188,7 @@ export default function HeroSection({ locale }: { locale: string }) {
           }}>
             {allTicker.map((t, i) => (
               <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', fontFamily: ff }}>
-                <span style={{ color: 'var(--teal-300)', fontWeight: '600', fontSize: '12px', letterSpacing: '0.04em' }}>{t.date}</span>
+                <span style={{ color: 'var(--amber-100)', fontWeight: '600', fontSize: '12px', letterSpacing: '0.04em' }}>{t.date}</span>
                 <span>{isAr ? t.ar : t.en}</span>
               </span>
             ))}

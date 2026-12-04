@@ -17,8 +17,8 @@ const TASKFORCE = [
 ];
 
 const DEPT_STYLE: Record<string, { bg: string; color: string }> = {
-  MWE:   { bg: 'rgba(42,120,184,0.1)',   color: 'var(--blue-600)' },
-  LWSCA: { bg: 'rgba(42,138,138,0.1)',   color: 'var(--teal-700)' },
+  MWE:   { bg: 'color-mix(in srgb, var(--blue-600) 10%, transparent)',   color: 'var(--blue-700)' },
+  LWSCA: { bg: 'color-mix(in srgb, var(--blue-600) 10%, transparent)',   color: 'var(--blue-700)' },
 };
 
 function initials(name: string) {
@@ -28,19 +28,19 @@ function initials(name: string) {
 const ROLES = [
   {
     abbr: 'MWE', titleEn: 'Ministry of Water and Environment', titleAr: 'وزارة المياه والبيئة',
-    bg: 'rgba(42,120,184,0.08)', color: 'var(--blue-600)',
+    bg: 'color-mix(in srgb, var(--blue-600) 8%, transparent)', color: 'var(--blue-700)',
     descEn: 'Lead sector institution providing strategic direction, sectoral oversight, and coordination with national frameworks and international agreements.',
     descAr: 'الجهة القائدة للقطاع — توفير التوجيه الاستراتيجي والإشراف على القطاع والتنسيق مع الأطر الوطنية والاتفاقيات الدولية.',
   },
   {
     abbr: 'LWSCA', titleEn: 'Local Water & Sanitation Corporation – Aden', titleAr: 'المؤسسة المحلية للمياه والصرف الصحي – عدن',
-    bg: 'rgba(42,138,138,0.08)', color: 'var(--teal-600)',
+    bg: 'color-mix(in srgb, var(--blue-600) 8%, transparent)', color: 'var(--blue-700)',
     descEn: 'Principal service provider contributing operational data, field expertise, and technical input throughout the planning process.',
     descAr: 'مزود الخدمة الرئيسي — تقديم البيانات التشغيلية والخبرة الميدانية والمدخلات التقنية طوال عملية التخطيط.',
   },
   {
     abbr: 'TF', titleEn: 'AWSP Taskforce', titleAr: 'فريق عمل AWSP',
-    bg: 'rgba(200,137,58,0.08)', color: 'var(--sand-500)',
+    bg: 'color-mix(in srgb, var(--amber-500) 8%, transparent)', color: 'var(--amber-text)',
     descEn: 'Joint body from MWE and LWSCA fulfilling three roles: Administration, Oversight, and Interface — the operational engine of the planning process.',
     descAr: 'هيئة مشتركة من وزارة المياه والمؤسسة المحلية تضطلع بثلاثة أدوار: الإدارة والإشراف والتواصل — المحرك التشغيلي للعملية.',
   },
@@ -48,11 +48,11 @@ const ROLES = [
 
 export default function GovernanceSection({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
-    <section id="governance" style={{ background: 'var(--paper)', padding: '96px 0' }}>
+    <section id="governance" style={{ background: 'var(--page)', padding: '96px 0' }}>
       <div className="wrap">
 
         {/* Heading */}
@@ -83,16 +83,16 @@ export default function GovernanceSection({ locale }: { locale: string }) {
               <div style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 width: '48px', height: '48px', borderRadius: '12px',
-                background: role.color, color: '#fff',
+                background: role.color, color: 'var(--surface)',
                 fontFamily: ff, fontWeight: '700', fontSize: '13px',
                 marginBottom: '16px',
               }}>
                 {role.abbr}
               </div>
-              <h3 style={{ fontFamily: serif, fontSize: '1.1rem', marginBottom: '10px', color: 'var(--ink-800)' }}>
+              <h3 style={{ fontFamily: serif, fontSize: '1.1rem', marginBottom: '10px', color: 'var(--text)' }}>
                 {isAr ? role.titleAr : role.titleEn}
               </h3>
-              <p style={{ color: 'var(--gray-700)', fontSize: '14px', lineHeight: 1.65, fontFamily: ff }}>
+              <p style={{ color: 'var(--text)', fontSize: '14px', lineHeight: 1.65, fontFamily: ff }}>
                 {isAr ? role.descAr : role.descEn}
               </p>
             </div>
@@ -109,10 +109,10 @@ export default function GovernanceSection({ locale }: { locale: string }) {
           gap: '16px',
         }}>
           {TASKFORCE.map((m, i) => {
-            const ds = DEPT_STYLE[m.dept] || { bg: 'var(--bone)', color: 'var(--gray-500)' };
+            const ds = DEPT_STYLE[m.dept] || { bg: 'var(--blue-50)', color: 'var(--text-muted)' };
             return (
               <div key={i} style={{
-                background: '#fff', border: '1px solid var(--line)',
+                background: 'var(--surface)', border: '1px solid var(--line)',
                 borderRadius: 'var(--radius-lg)', padding: '24px 16px',
                 textAlign: 'center',
                 transition: 'all 220ms ease',
@@ -120,7 +120,7 @@ export default function GovernanceSection({ locale }: { locale: string }) {
                 {/* Avatar */}
                 <div style={{
                   width: '64px', height: '64px', borderRadius: '50%',
-                  background: 'var(--ink-800)', color: '#fff',
+                  background: 'var(--blue-700)', color: 'var(--surface)',
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '18px', fontWeight: '700', fontFamily: ff,
                   marginBottom: '14px', border: '3px solid var(--line)',
@@ -129,12 +129,12 @@ export default function GovernanceSection({ locale }: { locale: string }) {
                 </div>
                 <h4 style={{
                   fontFamily: ff, fontSize: '13px', fontWeight: '700',
-                  color: 'var(--ink-800)', marginBottom: '4px',
+                  color: 'var(--text)', marginBottom: '4px',
                 }}>
                   {isAr ? m.nameAr : m.nameEn}
                 </h4>
                 <p style={{
-                  fontFamily: ff, fontSize: '11px', color: 'var(--gray-500)',
+                  fontFamily: ff, fontSize: '11px', color: 'var(--text-muted)',
                   lineHeight: 1.4, marginBottom: '10px',
                 }}>
                   {isAr ? m.titleAr : m.titleEn}
