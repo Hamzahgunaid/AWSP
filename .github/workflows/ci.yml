@@ -55,5 +55,6 @@ jobs:
       # Fails on any high or critical advisory, except the xlsx advisory IDs
       # listed in scripts/audit-check.mjs while Brief 000c's xlsx decision is open.
       - name: Audit (high and above)
+        if: success() || failure()
         working-directory: .
         run: node scripts/audit-check.mjs
