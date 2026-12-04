@@ -129,3 +129,5 @@ Brief 003 onwards: page briefs inside the new shell (to be issued by the Product
 - Open:
   - `/docs/` files are not in the repository, so these links return 404: `AWSP_Development_Framework.pdf` (footer, Home, About, Knowledge), `2025_04_30_Vol_A_Diagnostic_Study_Summary_Report_and_Roadmap_Arabic_Final.pdf` and `AWSP_Website_Specification_v1_2.pdf` (Knowledge, from `src/data/documents.json`). The Product Owner supplies the Framework PDF (D2).
   - With `investEnabled` on, the header Partner with Us button shows from 1024 px; between 768 and 1023 px it has no room. Settled in the Invest brief (D6).
+  - English-page toggle name: kept as the existing string "التبديل إلى العربية" with `lang="ar"`. D4 says it "stays English"; the Product Owner to confirm whether new English wording is wanted.
+  - Install banner (`InstallPromptBanner`) shows the mark with the English name on Arabic pages and no `lang` attribute. Outside the shell scope; follow-up.

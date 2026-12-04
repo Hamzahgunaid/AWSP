@@ -405,7 +405,7 @@ html { scroll-padding-top: var(--header-h); }
   transform: translateY(-200%);
 }
 .skip-link:focus, .skip-link:focus-visible { transform: none; }
-main:focus { outline: none; }
+main:focus, main:focus-visible { outline: none; box-shadow: none; }
 
 .lang-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;

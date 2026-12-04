@@ -99,6 +99,8 @@ export default function SiteFooter({ locale }: { locale: string }) {
             style={{ fontFamily: otherLang.lang === 'ar' ? 'var(--font-ar)' : 'var(--font-en)' }}
             onMouseEnter={e => { e.currentTarget.href = otherLocaleUrl(pathname, locale); }}
             onFocus={e => { e.currentTarget.href = otherLocaleUrl(pathname, locale); }}
+            onPointerDown={e => { e.currentTarget.href = otherLocaleUrl(pathname, locale); }}
+            onContextMenu={e => { e.currentTarget.href = otherLocaleUrl(pathname, locale); }}
             onClick={e => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
