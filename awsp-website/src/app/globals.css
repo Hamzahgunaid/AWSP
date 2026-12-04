@@ -364,6 +364,8 @@ html { scroll-padding-top: var(--header-h); }
 }
 .site-header__nav li { display: flex; }
 .site-header__link:hover { color: var(--blue-700); }
+/* Links fill the header height: draw the focus ring inside them. */
+.site-header__link:focus-visible { outline-offset: -4px; box-shadow: none; border-radius: var(--radius-sm); }
 .site-header__link[data-active] { color: var(--blue-700); font-weight: 600; }
 .site-header__link[data-active]::after {
   content: ''; position: absolute; bottom: 0; inset-inline: 12px;
@@ -440,7 +442,6 @@ html { scroll-padding-top: var(--header-h); }
 @media (min-width: 768px) {
   .site-header__bar { gap: 16px; }
   .site-header__nav { display: block; }
-  .site-header__cta--block { display: flex; }
   .site-header__menu-btn { display: none; }
   .site-menu-panel { display: none !important; }
 }
@@ -486,7 +487,6 @@ html { scroll-padding-top: var(--header-h); }
   font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--text);
 }
 .site-footer__col ul { margin: 0; padding: 0; list-style: none; }
-.site-footer__col li + li { margin-top: 0; }
 .site-footer__link {
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--blue-700); font-weight: 500;

@@ -27,7 +27,8 @@ export default function AboutSubNav({ locale }: { locale: string }) {
     setSelected(id);
     const el = document.getElementById(id);
     if (el) {
-      const offset = (window.matchMedia('(min-width: 768px)').matches ? 82 : 64) + 52;
+      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
+      const offset = headerH + 52;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     }

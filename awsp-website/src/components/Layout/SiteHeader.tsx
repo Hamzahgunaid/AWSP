@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import LanguageToggle from './LanguageToggle';
@@ -20,14 +20,18 @@ export default function SiteHeader({ locale }: { locale: string }) {
   const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   // The panel is open only for the page it was opened on, so it closes on navigation.
+  // The stored page is cleared as soon as the page changes, so coming back to it
+  // (language toggle, browser Back) does not reopen the panel.
   const [openOn, setOpenOn] = useState<string | null>(null);
+  if (openOn !== null && openOn !== pathname) setOpenOn(null);
   const open = openOn === pathname;
 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Focus moves into the panel on open and back to the button on close.
-  useEffect(() => {
+  // Layout effect: runs before the browser drops focus from the hidden panel.
+  useLayoutEffect(() => {
     if (open) {
       panelRef.current?.querySelector<HTMLElement>('a')?.focus();
     } else if (panelRef.current?.contains(document.activeElement)) {
