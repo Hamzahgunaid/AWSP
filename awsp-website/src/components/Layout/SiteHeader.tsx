@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import LanguageToggle from './LanguageToggle';
+import BrandLockup from '@/components/Shared/BrandLockup';
 
 const NAV = [
   { ar: 'الرئيسية',          en: 'Home',      href: '' },
@@ -26,7 +27,7 @@ export default function SiteHeader({ locale }: { locale: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 
   const scrolledOnDark = useSyncExternalStore(subscribeScroll, getScrolledOnDark, getServerOnDark);
@@ -39,14 +40,13 @@ export default function SiteHeader({ locale }: { locale: string }) {
       : pathname.startsWith(full);
   };
 
-  const headerBg    = onDark ? 'rgba(10,31,56,0.6)' : 'rgba(250,247,240,0.92)';
-  const headerBorder= onDark ? 'rgba(255,255,255,0.1)' : 'var(--line)';
-  const linkColor   = onDark ? 'rgba(255,255,255,0.85)' : 'var(--gray-700)';
-  const linkActive  = onDark ? '#fff' : 'var(--ink-800)';
-  const activeLine  = onDark ? 'var(--sand-400)' : 'var(--teal-500)';
-  const brandStrong = onDark ? '#fff' : 'var(--ink-800)';
-  const brandSpan   = onDark ? 'rgba(255,255,255,0.6)' : 'var(--gray-500)';
-  const hamColor    = onDark ? 'rgba(255,255,255,0.25)' : 'var(--line-2)';
+  // On the Home hero (blue) the header is see-through blue; elsewhere light.
+  const headerBg    = onDark ? 'color-mix(in srgb, var(--blue-700) 88%, transparent)' : 'color-mix(in srgb, var(--page) 92%, transparent)';
+  const headerBorder= onDark ? 'color-mix(in srgb, var(--surface) 15%, transparent)' : 'var(--line)';
+  const linkColor   = onDark ? 'var(--blue-100)' : 'var(--text)';
+  const linkActive  = onDark ? 'var(--surface)' : 'var(--blue-700)';
+  const activeLine  = onDark ? 'var(--amber-500)' : 'var(--blue-600)';
+  const hamColor    = onDark ? 'color-mix(in srgb, var(--surface) 35%, transparent)' : 'var(--line)';
 
   return (
     <>
@@ -59,24 +59,15 @@ export default function SiteHeader({ locale }: { locale: string }) {
         borderBottom: `1px solid ${headerBorder}`,
         transition: 'background 300ms ease, border-color 300ms ease',
       }}>
-        <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '74px', gap: '24px' }}>
+        <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '74px', gap: 'clamp(12px, 3vw, 24px)' }}>
 
           {/* Brand */}
           <Link href={`/${locale}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
-            <img
-              src="/images/awsp-logo-mark.png"
-              alt="AWSP"
-              width={44}
-              height={44}
-              style={{ width: '44px', height: '44px', objectFit: 'contain', flexShrink: 0 }}
-            />
-            <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-              <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '18px', fontWeight: '600', color: brandStrong, letterSpacing: '0.02em' }}>
-                AWSP
-              </strong>
-              <span style={{ fontFamily: ff, fontSize: '11px', fontWeight: '500', letterSpacing: '0.16em', textTransform: 'uppercase', color: brandSpan }}>
-                {isAr ? 'خطة قطاع المياه في عدن' : 'Aden · Water Sector Plan'}
-              </span>
+            <span className="inline-flex md:hidden">
+              <BrandLockup locale={locale} size={40} onBlue={onDark} compact />
+            </span>
+            <span className="hidden md:inline-flex">
+              <BrandLockup locale={locale} size={52} onBlue={onDark} />
             </span>
           </Link>
 
@@ -116,7 +107,7 @@ export default function SiteHeader({ locale }: { locale: string }) {
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 background: 'transparent', border: `1px solid ${hamColor}`,
                 borderRadius: '50%', cursor: 'pointer',
-                color: onDark ? '#fff' : 'var(--ink-800)',
+                color: onDark ? 'var(--surface)' : 'var(--blue-700)',
               }}
             >
               {mobileOpen
@@ -131,7 +122,7 @@ export default function SiteHeader({ locale }: { locale: string }) {
       {mobileOpen && (
         <div style={{
           position: 'fixed', top: '74px', insetInlineStart: 0,
-          width: '100%', background: 'rgba(250,247,240,0.98)',
+          width: '100%', background: 'color-mix(in srgb, var(--page) 98%, transparent)',
           backdropFilter: 'blur(16px)', borderBottom: '1px solid var(--line)',
           zIndex: 49, padding: '12px 0 20px',
         }}>
@@ -141,9 +132,9 @@ export default function SiteHeader({ locale }: { locale: string }) {
               style={{
                 display: 'block', padding: '14px 32px', fontFamily: ff,
                 fontSize: '15px', fontWeight: '500', textDecoration: 'none',
-                color: isActive(item.href) ? 'var(--ink-800)' : 'var(--gray-700)',
+                color: isActive(item.href) ? 'var(--blue-700)' : 'var(--text)',
                 borderInlineStart: isActive(item.href)
-                  ? '3px solid var(--teal-500)' : '3px solid transparent',
+                  ? '3px solid var(--blue-600)' : '3px solid transparent',
               }}>
               {isAr ? item.ar : item.en}
             </Link>

@@ -21,7 +21,7 @@ export default function AboutSubNav({ locale }: { locale: string }) {
   const [selected, setSelected] = useState<string | null>(null);
   const active = selected ?? (TABS.some(t => t.id === hash) ? hash : 'framework');
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   const scrollTo = (id: string) => {
     setSelected(id);
@@ -37,10 +37,10 @@ export default function AboutSubNav({ locale }: { locale: string }) {
   return (
     <nav style={{
       position: 'sticky', top: '74px', zIndex: 40,
-      background: 'rgba(250,247,240,0.95)',
+      background: 'color-mix(in srgb, var(--page) 95%, transparent)',
       backdropFilter: 'blur(12px)',
       borderBottom: '1px solid var(--line)',
-      boxShadow: '0 2px 8px rgba(14,42,71,0.06)',
+      boxShadow: '0 2px 8px color-mix(in srgb, var(--text) 6%, transparent)',
     }}>
       <div className="wrap" style={{ display: 'flex', gap: 0, overflowX: 'auto' }}>
         {TABS.map(tab => (
@@ -49,8 +49,8 @@ export default function AboutSubNav({ locale }: { locale: string }) {
               padding: '16px 20px', fontSize: '14px', fontWeight: '500',
               fontFamily: ff, background: 'transparent', border: 'none',
               borderBottom: active === tab.id
-                ? '2px solid var(--teal-500)' : '2px solid transparent',
-              color: active === tab.id ? 'var(--teal-600)' : 'var(--gray-500)',
+                ? '2px solid var(--blue-600)' : '2px solid transparent',
+              color: active === tab.id ? 'var(--blue-700)' : 'var(--text-muted)',
               cursor: 'pointer', whiteSpace: 'nowrap',
               transition: 'all 150ms ease',
             }}

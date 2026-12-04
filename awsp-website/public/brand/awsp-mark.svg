@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 120 120" role="img" aria-label="AWSP — Aden Water Sector Plan">
+  <path d="M50 4 C 64 26 88 50 88 76 A38 38 0 0 1 12 76 C 12 50 36 26 50 4 Z" fill="#1A8FD1"/>
+  <rect x="27" y="66" width="8" height="18" rx="1" fill="#FFFFFF"/>
+  <path d="M36.5 84 V58 L40.5 53 L44.5 58 V84 Z" fill="#FFFFFF"/>
+  <path d="M46 84 V47 A4 4 0 0 1 54 47 V84 Z" fill="#FFFFFF"/>
+  <path d="M55.5 84 V58 L59.5 53 L63.5 58 V84 Z" fill="#FFFFFF"/>
+  <rect x="65" y="66" width="8" height="18" rx="1" fill="#FFFFFF"/>
+  <rect x="48.6" y="56" width="2.8" height="4" rx="0.6" fill="#1A8FD1"/>
+  <rect x="48.6" y="65" width="2.8" height="4" rx="0.6" fill="#1A8FD1"/>
+  <rect x="48.6" y="74" width="2.8" height="4" rx="0.6" fill="#1A8FD1"/>
+  <path d="M22 86 H78" stroke="#FFB703" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="35" cy="86" r="3.2" fill="#FFB703"/>
+  <circle cx="65" cy="86" r="3.2" fill="#FFB703"/>
+  <path d="M32 97 Q 41 92 50 97 T 68 97" fill="none" stroke="#BDEBFF" stroke-width="4" stroke-linecap="round"/>
+</svg>

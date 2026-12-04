@@ -93,3 +93,13 @@ Out:
 ## Report back format
 - Plan summary before building
 - After completion: files changed, tests and checks run with results, each acceptance criterion pass or fail with evidence, review findings, open issues, pull request link, and screenshots of the EN and AR header and home page
+
+## Decisions after the plan report
+Product Owner, 2026-12-04.
+
+- **D1. /admin and acceptance criterion 2.** Option A. Acceptance criterion 2 applies to public app and component source. /admin files (`src/app/admin/`, `src/app/[locale]/admin/`, `src/components/Admin/`) are excluded. Old token names stay in `globals.css` as aliases to the new tokens, with no old hex values left. No /admin file is edited.
+- **D2. Dark navy areas.** Option A. Dark navy areas become `--blue-700` (#136FA8) with white text. Over the Home hero the header uses the reverse mark and the white 55% divider. Dark buttons use `--blue-700`. Later page briefs set the final backgrounds from the Gate 2 boards.
+- **D3. `awsp-website/CLAUDE.md`.** Option A. Replace only the Design Tokens and Typography sections with a pointer to `globals.css` and the Gate 2 tokens and typefaces.
+- **Extra. Taskforce partner card.** Allow-list `src/data/partners.json` for one change only: the Taskforce card image path, from `/images/awsp-logo-emblem.png` to `/brand/awsp-mark.svg`. No other change to that file. The allow-list is emptied before the pull request is opened.
+- **Accepted as planned:** `--lockup-divider` token (#C9E6F7); `sw.js` cache name `awsp-shell-v2`; new radii; Public Sans for English headings; regenerated 192 maskable icon; `src/styles/tokens.css` removed.
+

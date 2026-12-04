@@ -13,8 +13,8 @@ const ENQUIRY_TYPES = [
 
 export default function ContactForm({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   const [form, setForm] = useState({ name: '', org: '', role: '', type: '', email: '', message: '', lang: '' });
   const [status, setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
@@ -44,18 +44,18 @@ export default function ContactForm({ locale }: { locale: string }) {
 
   if (status === 'success') {
     return (
-      <section style={{ background: 'var(--paper)', padding: '96px 0' }}>
+      <section style={{ background: 'var(--page)', padding: '96px 0' }}>
         <div className="wrap-narrow" style={{ textAlign: 'center' }}>
           <div style={{
             width: '64px', height: '64px', borderRadius: '50%',
-            background: 'rgba(42,138,138,0.12)', color: 'var(--teal-600)',
+            background: 'color-mix(in srgb, var(--blue-600) 12%, transparent)', color: 'var(--blue-700)',
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '28px', marginBottom: '24px',
           }}>✓</div>
           <h2 style={{ fontFamily: serif, marginBottom: '16px' }}>
             {isAr ? 'شكراً على رسالتك' : 'Thank you for your message'}
           </h2>
-          <p style={{ color: 'var(--gray-700)', fontFamily: ff, maxWidth: '48ch', margin: '0 auto' }}>
+          <p style={{ color: 'var(--text)', fontFamily: ff, maxWidth: '48ch', margin: '0 auto' }}>
             {isAr
               ? 'سيقوم أحد أعضاء فريق عمل AWSP بمراجعة استفسارك والرد في أقرب وقت ممكن، في غضون خمسة أيام عمل.'
               : 'A member of the AWSP Taskforce will review your enquiry and respond within five working days.'}
@@ -66,7 +66,7 @@ export default function ContactForm({ locale }: { locale: string }) {
   }
 
   return (
-    <section style={{ background: 'var(--paper)', padding: '96px 0' }}>
+    <section style={{ background: 'var(--page)', padding: '96px 0' }}>
       <div className="wrap">
         <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '64px', alignItems: 'start', minWidth: 0 }}>
 
@@ -75,15 +75,15 @@ export default function ContactForm({ locale }: { locale: string }) {
             <span style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',
               fontSize: '12px', fontWeight: '600', letterSpacing: '0.14em',
-              textTransform: 'uppercase', color: 'var(--teal-600)', fontFamily: ff,
+              textTransform: 'uppercase', color: 'var(--blue-700)', fontFamily: ff,
             }}>
-              <span style={{ width: '24px', height: '1.5px', background: 'var(--teal-500)', display: 'inline-block' }} />
+              <span style={{ width: '24px', height: '1.5px', background: 'var(--blue-600)', display: 'inline-block' }} />
               {isAr ? 'نموذج التواصل' : 'Contact Form'}
             </span>
             <h2 style={{ fontFamily: serif, marginTop: '16px', marginBottom: '16px' }}>
               {isAr ? 'أرسل استفساراً' : 'Send an enquiry'}
             </h2>
-            <p style={{ color: 'var(--gray-700)', lineHeight: 1.7, fontFamily: ff, marginBottom: '32px' }}>
+            <p style={{ color: 'var(--text)', lineHeight: 1.7, fontFamily: ff, marginBottom: '32px' }}>
               {isAr
                 ? 'استخدم هذا النموذج للتواصل مع فريق عمل AWSP. يُرجى تضمين أكبر قدر ممكن من التفاصيل حتى نتمكن من الرد بشكل مناسب.'
                 : 'Use this form to reach the AWSP Taskforce. Please include as much detail as possible so we can respond appropriately.'}
@@ -91,16 +91,16 @@ export default function ContactForm({ locale }: { locale: string }) {
 
             {/* Response time card */}
             <div style={{
-              background: 'var(--bone)', border: '1px solid var(--line)',
+              background: 'var(--blue-50)', border: '1px solid var(--line)',
               borderRadius: 'var(--radius-lg)', padding: '20px 24px', marginBottom: '16px',
             }}>
-              <div style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--gray-500)', marginBottom: '8px', fontFamily: ff }}>
+              <div style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px', fontFamily: ff }}>
                 {isAr ? 'وقت الاستجابة' : 'Response time'}
               </div>
-              <div style={{ fontFamily: serif, fontSize: '1.1rem', color: 'var(--ink-800)', marginBottom: '4px' }}>
+              <div style={{ fontFamily: serif, fontSize: '1.1rem', color: 'var(--text)', marginBottom: '4px' }}>
                 {isAr ? 'خمسة أيام عمل' : 'Five working days'}
               </div>
-              <div style={{ fontSize: '13px', color: 'var(--gray-500)', fontFamily: ff }}>
+              <div style={{ fontSize: '13px', color: 'var(--text-muted)', fontFamily: ff }}>
                 {isAr
                   ? 'للاستفسارات العاجلة، تواصل مباشرة عبر البريد الإلكتروني.'
                   : 'For urgent matters, contact us directly by email.'}
@@ -110,12 +110,12 @@ export default function ContactForm({ locale }: { locale: string }) {
             {/* Direct email card */}
             <div style={{
               display: 'flex', alignItems: 'center', gap: '12px',
-              padding: '16px 20px', background: '#fff',
+              padding: '16px 20px', background: 'var(--surface)',
               border: '1px solid var(--line)', borderRadius: 'var(--radius-lg)',
             }}>
               <div style={{
                 width: '40px', height: '40px', borderRadius: '10px',
-                background: 'rgba(42,138,138,0.1)', color: 'var(--teal-600)',
+                background: 'color-mix(in srgb, var(--blue-600) 10%, transparent)', color: 'var(--blue-700)',
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
               }}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} style={{ width: 20, height: 20 }}>
@@ -123,10 +123,10 @@ export default function ContactForm({ locale }: { locale: string }) {
                 </svg>
               </div>
               <div>
-                <div style={{ fontSize: '11px', fontWeight: '600', color: 'var(--gray-400)', letterSpacing: '0.06em', textTransform: 'uppercase', fontFamily: ff }}>
+                <div style={{ fontSize: '11px', fontWeight: '600', color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase', fontFamily: ff }}>
                   {isAr ? 'مراسلة مباشرة' : 'Direct email'}
                 </div>
-                <a href="mailto:taskforce@awsp.gov.ye" style={{ fontSize: '14px', color: 'var(--teal-600)', fontWeight: '600', fontFamily: ff, textDecoration: 'none' }}>
+                <a href="mailto:taskforce@awsp.gov.ye" style={{ fontSize: '14px', color: 'var(--blue-700)', fontWeight: '600', fontFamily: ff, textDecoration: 'none' }}>
                   taskforce@awsp.gov.ye
                 </a>
               </div>
@@ -135,7 +135,7 @@ export default function ContactForm({ locale }: { locale: string }) {
 
           {/* RIGHT — form */}
           <div style={{
-            background: '#fff', border: '1px solid var(--line)',
+            background: 'var(--surface)', border: '1px solid var(--line)',
             borderRadius: 'var(--radius-lg)', padding: '36px',
           }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -214,7 +214,7 @@ export default function ContactForm({ locale }: { locale: string }) {
               </div>
 
               {status === 'error' && (
-                <div style={{ padding:'14px 18px', background:'rgba(194,90,78,0.08)', border:'1px solid rgba(194,90,78,0.3)', borderRadius:'var(--radius)', fontSize:'14px', color:'#B23E33', fontFamily:ff }}>
+                <div style={{ padding:'14px 18px', background:'rgba(194,90,78,0.08)', border:'1px solid rgba(194,90,78,0.3)', borderRadius:'var(--radius-sm)', fontSize:'14px', color:'#B23E33', fontFamily:ff }}>
                   {isAr
                     ? 'تعذّر إرسال رسالتك. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.'
                     : 'We were unable to send your message. Please try again or contact us directly.'}
@@ -225,8 +225,8 @@ export default function ContactForm({ locale }: { locale: string }) {
                 style={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
                   padding: '14px 32px', fontSize: '15px', fontWeight: '600',
-                  background: status === 'sending' ? 'var(--gray-300)' : 'var(--ink-800)',
-                  color: '#fff', border: 'none', borderRadius: 'var(--radius)',
+                  background: status === 'sending' ? 'var(--line)' : 'var(--blue-700)',
+                  color: 'var(--surface)', border: 'none', borderRadius: 'var(--radius-sm)',
                   cursor: status === 'sending' ? 'not-allowed' : 'pointer',
                   fontFamily: ff, width: '100%', transition: 'background 180ms ease',
                 }}>

@@ -2,8 +2,8 @@
 
 import partnersData from '@/data/partners.json';
 
-const ROLE_COLORS = ['var(--teal-600)', 'var(--blue-600)', 'var(--sand-500)'];
-const TOP_COLORS  = ['var(--teal-500)', 'var(--blue-500)', 'var(--sand-400)'];
+const ROLE_COLORS = ['var(--blue-700)', 'var(--blue-600)', 'var(--amber-500)'];
+const TOP_COLORS  = ['var(--blue-600)', 'var(--blue-500)', 'var(--amber-500)'];
 const LINKS = [
   { en: 'Visit MWE',          ar: 'زيارة موقع الوزارة' },
   { en: 'Visit LWSCA',        ar: 'زيارة موقع المؤسسة' },
@@ -12,20 +12,20 @@ const LINKS = [
 
 export default function PartnerCards({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
-    <section style={{ background: 'var(--bone)', padding: '96px 0' }}>
+    <section style={{ background: 'var(--blue-50)', padding: '96px 0' }}>
       <div className="wrap">
         <div className="section-head">
           <div className="heading">
             <span className="eyebrow" style={{ fontFamily: ff }}>
               {isAr ? 'قيادة البرنامج' : 'Programme Leadership'}
             </span>
-            <h2 style={{ fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)', margin: '12px 0 8px' }}>
+            <h2 style={{ fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)', margin: '12px 0 8px' }}>
               {isAr ? 'شركاؤنا الأساسيون' : 'Our Primary Partners'}
             </h2>
-            <p style={{ color: 'var(--gray-500)', maxWidth: '56ch', fontFamily: ff }}>
+            <p style={{ color: 'var(--text-muted)', maxWidth: '56ch', fontFamily: ff }}>
               {isAr
                 ? 'يُقاد AWSP مشتركاً من وزارة المياه والبيئة والمؤسسة المحلية للمياه والصرف الصحي في عدن، بدعم من فريق عمل مشترك مخصص.'
                 : 'The AWSP is jointly led by the Ministry of Water and Environment and the Local Water and Sanitation Corporation – Aden, supported by a dedicated joint Taskforce.'}
@@ -39,7 +39,7 @@ export default function PartnerCards({ locale }: { locale: string }) {
               target={p.href.startsWith('http') ? '_blank' : '_self'}
               rel="noreferrer"
               style={{
-                display: 'block', background: '#fff',
+                display: 'block', background: 'var(--surface)',
                 borderRadius: 'var(--radius-lg)', padding: '36px',
                 position: 'relative', overflow: 'hidden',
                 transition: 'all 220ms ease', border: '1px solid var(--line)',
@@ -48,7 +48,7 @@ export default function PartnerCards({ locale }: { locale: string }) {
               onMouseEnter={e => {
                 const el = e.currentTarget as HTMLElement;
                 el.style.transform = 'translateY(-4px)';
-                el.style.boxShadow = '0 24px 50px -24px rgba(14,42,71,0.2)';
+                el.style.boxShadow = '0 24px 50px -24px color-mix(in srgb, var(--text) 20%, transparent)';
               }}
               onMouseLeave={e => {
                 const el = e.currentTarget as HTMLElement;
@@ -75,17 +75,17 @@ export default function PartnerCards({ locale }: { locale: string }) {
               </div>
 
               {/* Name */}
-              <div style={{ fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)', fontSize: '1.15rem', fontWeight: '500', color: 'var(--ink-800)', marginBottom: '14px', lineHeight: 1.3 }}>
+              <div style={{ fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)', fontSize: '1.15rem', fontWeight: '500', color: 'var(--text)', marginBottom: '14px', lineHeight: 1.3 }}>
                 {isAr ? p.name_ar : p.name_en}
               </div>
 
               {/* Description */}
-              <p style={{ fontSize: '14px', color: 'var(--gray-700)', lineHeight: 1.55, marginBottom: '24px', fontFamily: ff }}>
+              <p style={{ fontSize: '14px', color: 'var(--text)', lineHeight: 1.55, marginBottom: '24px', fontFamily: ff }}>
                 {isAr ? p.description_ar : p.description_en}
               </p>
 
               {/* Link */}
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: '600', color: 'var(--ink-800)', fontFamily: ff }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: '600', color: 'var(--text)', fontFamily: ff }}>
                 {isAr ? LINKS[i]?.ar : LINKS[i]?.en}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                   {p.href.startsWith('http')

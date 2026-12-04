@@ -27,40 +27,17 @@
   - /public/locales/ar/common.json
 
 ## Design Tokens (CSS Custom Properties)
-Define all in /src/styles/tokens.css:
-  --color-navy: #1A3557
-  --color-teal: #0D7A6E
-  --color-gold: #C8922A
-  --color-bg: #F4F6F8
-  --color-surface: #FFFFFF
-  --color-table-fill: #D5E8F0
-  --color-text: #0D0D0D
-  --color-text-muted: #8A9BB0
-  --color-active: #0D7A6E
-  --color-complete: #C8922A
-  --color-future: #C5CDD6
-  --color-danger: #D97706
-  --font-display: 'Cairo', sans-serif
-  --font-body-ar: 'Noto Naskh Arabic', serif
-  --font-display-en: 'Source Serif 4', serif
-  --font-body-en: 'Source Sans 3', sans-serif
-  --header-height: 64px
-  --max-width: 1280px
-  --radius-sm: 4px
-  --radius-md: 8px
-  --radius-lg: 16px
-  --shadow-card: 0 2px 12px rgba(0,0,0,0.08)
-  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.14)
-  --shadow-header: 0 2px 8px rgba(0,0,0,0.08)
-  --transition-fast: 150ms ease
-  --transition-medium: 300ms ease
+Brand tokens are defined in `src/app/globals.css` (`:root`) and mapped into the
+Tailwind v4 theme there (`@theme inline`). They follow the Gate 2 design approval:
+`docs/decisions/2026-12-03-gate2-design-approval.md` (repository root).
+Use the brand tokens (`--blue-*`, `--amber-*`, `--sky`, `--text`, `--text-muted`,
+`--line`, `--surface`, `--page`, `--radius-*`). The legacy names in `globals.css`
+are aliases for screens not yet restyled; do not use them in new code.
 
 ## Typography
-Google Fonts used (load in layout.tsx):
-  - Cairo (Arabic UI + headings): weights 400, 500, 600, 700
-  - Noto Naskh Arabic (Arabic body): weight 400
-  - Source Serif 4 (English display/headings): weights 400, 600, 700
-  - Source Sans 3 (English body/UI): weights 400, 500, 600
+Vazirmatn (Arabic) and Public Sans (English), weights 400 to 700, loaded with
+`next/font/google` in `src/app/fonts.ts` and exposed as `--font-ar` and `--font-en`
+(Gate 2 design approval, Brief 001).
 
 ## Colour Usage Rules
 - Navy (#1A3557): headers, footer bg, primary buttons, KPI band

@@ -7,9 +7,9 @@ interface BadgeProps {
 }
 
 const colorMap: Record<ColorScheme, { bg: string; color: string }> = {
-  navy:  { bg: '#1A3557', color: 'white' },
-  teal:  { bg: '#0D7A6E', color: 'white' },
-  gold:  { bg: '#C8922A', color: 'white' },
+  navy:  { bg: 'var(--blue-700)', color: 'white' },
+  teal:  { bg: 'var(--blue-700)', color: 'white' },
+  gold:  { bg: 'var(--amber-500)', color: 'white' },
   grey:  { bg: '#E5E7EB', color: '#374151' },
   green: { bg: '#059669', color: 'white' },
   red:   { bg: '#DC2626', color: 'white' },

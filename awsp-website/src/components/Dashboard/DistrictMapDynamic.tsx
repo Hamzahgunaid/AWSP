@@ -9,10 +9,10 @@ const DistrictMap = dynamic(
     loading: () => (
       <div style={{
         height: '380px', width: '100%', borderRadius: '12px',
-        background: 'linear-gradient(180deg, #F4F0E3, #E8DDC2)',
+        background: 'linear-gradient(180deg, var(--blue-50), var(--line))',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        color: 'var(--gray-500)', fontSize: '14px',
-        fontFamily: 'Source Sans 3, sans-serif',
+        color: 'var(--text-muted)', fontSize: '14px',
+        fontFamily: 'inherit',
       }}>
         Loading map...
       </div>

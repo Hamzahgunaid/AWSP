@@ -25,20 +25,20 @@ const SNAPSHOTS = [
 
 export default function SnapshotCards({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
-    <section style={{ background: 'var(--paper)' }}>
+    <section style={{ background: 'var(--page)' }}>
       <div className="wrap">
         <div className="section-head">
           <div className="heading">
             <span className="eyebrow" style={{ fontFamily: ff }}>
               {isAr ? 'لقطات البرنامج' : 'Programme Snapshots'}
             </span>
-            <h2 style={{ fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)', margin: '12px 0 8px' }}>
+            <h2 style={{ fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)', margin: '12px 0 8px' }}>
               {isAr ? 'استكشف العمل' : 'Explore the work'}
             </h2>
-            <p style={{ color: 'var(--gray-500)', maxWidth: '56ch', fontFamily: ff }}>
+            <p style={{ color: 'var(--text-muted)', maxWidth: '56ch', fontFamily: ff }}>
               {isAr
                 ? 'من قاعدة بيانات المشاريع الحية إلى مكتبة المعرفة وتحديثات البرنامج الجارية — ثلاثة مداخل إلى AWSP.'
                 : 'From the live project database to the knowledge library and ongoing programme updates — three ways into the AWSP.'}
@@ -52,7 +52,7 @@ export default function SnapshotCards({ locale }: { locale: string }) {
               <Link key={snap.href} href={`/${locale}${snap.href}`}
                 style={{
                   display: 'flex', flexDirection: 'column',
-                  background: '#fff', border: '1px solid var(--line)',
+                  background: 'var(--surface)', border: '1px solid var(--line)',
                   borderRadius: 'var(--radius-lg)', padding: '36px',
                   textDecoration: 'none', transition: 'all 220ms ease',
                   minHeight: '320px',
@@ -60,8 +60,8 @@ export default function SnapshotCards({ locale }: { locale: string }) {
                 onMouseEnter={e => {
                   const el = e.currentTarget as HTMLElement;
                   el.style.transform = 'translateY(-3px)';
-                  el.style.borderColor = 'var(--teal-500)';
-                  el.style.boxShadow = '0 18px 40px -22px rgba(14,42,71,0.2)';
+                  el.style.borderColor = 'var(--blue-600)';
+                  el.style.boxShadow = '0 18px 40px -22px color-mix(in srgb, var(--text) 20%, transparent)';
                 }}
                 onMouseLeave={e => {
                   const el = e.currentTarget as HTMLElement;
@@ -70,16 +70,16 @@ export default function SnapshotCards({ locale }: { locale: string }) {
                   el.style.boxShadow = 'none';
                 }}
               >
-                <span style={{ width: '56px', height: '56px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', background: 'var(--bone)', color: 'var(--teal-600)', marginBottom: '24px' }}>
+                <span style={{ width: '56px', height: '56px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', background: 'var(--blue-50)', color: 'var(--blue-700)', marginBottom: '24px' }}>
                   {snap.icon}
                 </span>
-                <h3 style={{ fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)', marginBottom: '12px', color: 'var(--ink-800)' }}>
+                <h3 style={{ fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)', marginBottom: '12px', color: 'var(--text)' }}>
                   {d.title}
                 </h3>
-                <p style={{ color: 'var(--gray-700)', fontSize: '15px', flex: 1, marginBottom: '20px', fontFamily: ff }}>
+                <p style={{ color: 'var(--text)', fontSize: '15px', flex: 1, marginBottom: '20px', fontFamily: ff }}>
                   {d.body}
                 </p>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: '600', color: 'var(--ink-800)', fontFamily: ff }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: '600', color: 'var(--text)', fontFamily: ff }}>
                   {d.link}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="icon-dir">
                     <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round"/>

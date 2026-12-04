@@ -7,17 +7,17 @@ import { useEffect, useRef, useState } from 'react';
 type Project = Record<string, any>;
 
 const INTERVENTION_COLORS: Record<string, string> = {
-  'Water Networks':              '#2A8A8A',
-  'Well Rehabilitation':         '#0D7A6E',
-  'Pumping Stations':            '#3B8FD4',
-  'Wastewater Networks & Treatment': '#E8B14A',
+  'Water Networks':              'var(--blue-600)',
+  'Well Rehabilitation':         'var(--blue-700)',
+  'Pumping Stations':            'var(--blue-500)',
+  'Wastewater Networks & Treatment': 'var(--amber-500)',
   'Civil & Structural Works':    '#9B59B6',
-  'Vehicles & Equipment':        '#6BC3B6',
+  'Vehicles & Equipment':        'var(--blue-300)',
   'Energy Sources':              '#F39C12',
   'Consultancies & Studies':     '#95A5A6',
-  'Operations Management':       '#BFBFBF',
+  'Operations Management':       'var(--line)',
 };
-const DEFAULT_COLOR = '#6BC3B6';
+const DEFAULT_COLOR = 'var(--blue-300)';
 
 export default function ProjectsMap({
   projects,
@@ -33,7 +33,7 @@ export default function ProjectsMap({
   const markersRef = useRef<any[]>([]);
   const [selected, setSelected] = useState<Project | null>(null);
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   useEffect(() => {
     if (!mapRef.current || mapInstanceRef.current) return;
@@ -84,11 +84,11 @@ export default function ProjectsMap({
         const marker = L.marker([p.lat, p.lng], { icon });
         marker.on('click', () => setSelected(p));
         marker.bindTooltip(`
-          <div style="font-family: Source Sans 3, sans-serif; font-size: 12px; max-width: 220px;">
-            <strong style="color: #0E2A47; font-family: Source Serif 4, serif; font-size: 13px; display: block; margin-bottom: 4px;">
+          <div style="font-family: ${ff}; font-size: 12px; max-width: 220px;">
+            <strong style="color: var(--text); font-family: inherit; font-size: 13px; display: block; margin-bottom: 4px;">
               ${name}
             </strong>
-            <span style="color: #6B6B6B;">${districtLabel} · ${typeLabel}</span>
+            <span style="color: var(--text-muted);">${districtLabel} · ${typeLabel}</span>
           </div>
         `, {
           className: 'awsp-tooltip',
@@ -144,7 +144,7 @@ export default function ProjectsMap({
           background: 'rgba(255,255,255,0.95)', padding: '8px 14px',
           borderRadius: '999px', border: '1px solid var(--line)',
           fontSize: '12px', fontWeight: '600', fontFamily: ff,
-          color: 'var(--ink-800)',
+          color: 'var(--text)',
         }}>
           {projects.length} {isAr ? 'مشروع على الخريطة' : 'projects on map'}
         </div>
@@ -153,23 +153,23 @@ export default function ProjectsMap({
         {selected && (
           <div style={{
             position: 'absolute', top: '16px', insetInlineStart: '16px',
-            background: '#fff', border: '1px solid var(--line)',
+            background: 'var(--surface)', border: '1px solid var(--line)',
             borderRadius: 'var(--radius-lg)', padding: '20px',
             maxWidth: '300px', zIndex: 1000,
-            boxShadow: '0 4px 20px rgba(14,42,71,0.14)',
+            boxShadow: '0 4px 20px color-mix(in srgb, var(--text) 14%, transparent)',
           }}>
             <button onClick={() => setSelected(null)}
               style={{
                 position: 'absolute', top: '12px', insetInlineEnd: '12px',
                 background: 'transparent', border: 'none', cursor: 'pointer',
-                color: 'var(--gray-400)', fontSize: '18px', lineHeight: 1,
+                color: 'var(--text-muted)', fontSize: '18px', lineHeight: 1,
                 padding: '4px',
               }}>×</button>
             <div style={{
               display: 'inline-block', padding: '2px 8px',
               borderRadius: 'var(--radius-pill)', fontSize: '10px',
               fontWeight: '600', fontFamily: ff, marginBottom: '10px',
-              background: 'rgba(42,138,138,0.1)', color: 'var(--teal-700)',
+              background: 'color-mix(in srgb, var(--blue-600) 10%, transparent)', color: 'var(--blue-700)',
               textTransform: 'uppercase', letterSpacing: '0.06em',
             }}>
               {isAr
@@ -177,8 +177,8 @@ export default function ProjectsMap({
                 : (selected.intervention_en || '—')}
             </div>
             <h4 style={{
-              fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
-              fontSize: '14px', color: 'var(--ink-800)',
+              fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
+              fontSize: '14px', color: 'var(--text)',
               lineHeight: 1.4, marginBottom: '12px', paddingInlineEnd: '24px',
             }}>
               {isAr
@@ -193,8 +193,8 @@ export default function ProjectsMap({
               { labelEn: 'Cost',         labelAr: 'التكلفة',   val: selected.cost_usd > 0 ? `$${(selected.cost_usd/1000).toFixed(0)}K` : '—' },
             ].map(row => (
               <div key={row.labelEn} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--line)', fontSize: '12px', gap: '8px' }}>
-                <span style={{ color: 'var(--gray-500)', fontFamily: ff, flexShrink: 0 }}>{isAr ? row.labelAr : row.labelEn}</span>
-                <span style={{ color: 'var(--ink-800)', fontWeight: '500', fontFamily: ff, textAlign: 'end' }}>{row.val}</span>
+                <span style={{ color: 'var(--text-muted)', fontFamily: ff, flexShrink: 0 }}>{isAr ? row.labelAr : row.labelEn}</span>
+                <span style={{ color: 'var(--text)', fontWeight: '500', fontFamily: ff, textAlign: 'end' }}>{row.val}</span>
               </div>
             ))}
           </div>
@@ -203,9 +203,9 @@ export default function ProjectsMap({
 
       <style>{`
         .awsp-tooltip {
-          background: white !important; border: 1px solid #E5DFD0 !important;
+          background: white !important; border: 1px solid var(--line) !important;
           border-radius: 8px !important; padding: 10px 14px !important;
-          box-shadow: 0 4px 16px rgba(14,42,71,0.12) !important;
+          box-shadow: 0 4px 16px color-mix(in srgb, var(--text) 12%, transparent) !important;
         }
         .awsp-tooltip::before { display: none !important; }
       `}</style>

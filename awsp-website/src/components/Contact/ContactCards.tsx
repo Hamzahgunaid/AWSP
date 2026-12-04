@@ -1,7 +1,7 @@
 export default function ContactCards({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   const cards = [
     {
@@ -18,7 +18,7 @@ export default function ContactCards({ locale }: { locale: string }) {
         { labelEn: 'Email', labelAr: 'البريد الإلكتروني', value: 'taskforce@awsp.gov.ye', href: 'mailto:taskforce@awsp.gov.ye' },
         { labelEn: 'Address', labelAr: 'العنوان', value: isAr ? 'وزارة المياه والبيئة، عدن، الجمهورية اليمنية' : 'Ministry of Water and Environment, Aden, Republic of Yemen', href: null },
       ],
-      accentColor: 'var(--teal-500)',
+      accentColor: 'var(--blue-600)',
     },
     {
       icon: (
@@ -51,17 +51,17 @@ export default function ContactCards({ locale }: { locale: string }) {
         { labelEn: 'Location', labelAr: 'الموقع', value: isAr ? 'عدن، الجمهورية اليمنية' : 'Aden, Republic of Yemen', href: null },
         { labelEn: 'Role', labelAr: 'الدور', value: isAr ? 'تشغيل وصيانة البنية التحتية لمياه عدن' : 'Operations and infrastructure maintenance for Aden water services', href: null },
       ],
-      accentColor: 'var(--sand-400)',
+      accentColor: 'var(--amber-500)',
     },
   ];
 
   return (
-    <section style={{ background: 'var(--bone)', padding: '64px 0' }}>
+    <section style={{ background: 'var(--blue-50)', padding: '64px 0' }}>
       <div className="wrap">
         <div className="stack-mobile" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', minWidth: 0 }}>
           {cards.map((card, i) => (
             <div key={i} style={{
-              background: '#fff', border: '1px solid var(--line)',
+              background: 'var(--surface)', border: '1px solid var(--line)',
               borderRadius: 'var(--radius-lg)', padding: '28px',
               position: 'relative', overflow: 'hidden',
             }}>
@@ -69,29 +69,29 @@ export default function ContactCards({ locale }: { locale: string }) {
               <div style={{
                 width: '52px', height: '52px',
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                borderRadius: '12px', background: 'var(--bone)',
+                borderRadius: '12px', background: 'var(--blue-50)',
                 color: card.accentColor, marginBottom: '18px',
               }}>
                 {card.icon}
               </div>
-              <div style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--gray-400)', marginBottom: '6px', fontFamily: ff }}>
+              <div style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '6px', fontFamily: ff }}>
                 {isAr ? card.roleAr : card.roleEn}
               </div>
-              <h3 style={{ fontFamily: serif, fontSize: '1.05rem', marginBottom: '20px', color: 'var(--ink-800)', lineHeight: 1.3 }}>
+              <h3 style={{ fontFamily: serif, fontSize: '1.05rem', marginBottom: '20px', color: 'var(--text)', lineHeight: 1.3 }}>
                 {isAr ? card.titleAr : card.titleEn}
               </h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {card.lines.map((line, j) => (
                   <div key={j} style={{ fontSize: '13px', fontFamily: ff }}>
-                    <span style={{ color: 'var(--gray-400)', fontWeight: '600', display: 'block', fontSize: '11px', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '3px' }}>
+                    <span style={{ color: 'var(--text-muted)', fontWeight: '600', display: 'block', fontSize: '11px', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '3px' }}>
                       {isAr ? line.labelAr : line.labelEn}
                     </span>
                     {line.href ? (
-                      <a href={line.href} target="_blank" rel="noreferrer" style={{ color: 'var(--teal-600)', fontWeight: '500', textDecoration: 'none' }}>
+                      <a href={line.href} target="_blank" rel="noreferrer" style={{ color: 'var(--blue-700)', fontWeight: '500', textDecoration: 'none' }}>
                         {line.value}
                       </a>
                     ) : (
-                      <span style={{ color: 'var(--gray-700)' }}>{line.value}</span>
+                      <span style={{ color: 'var(--text)' }}>{line.value}</span>
                     )}
                   </div>
                 ))}

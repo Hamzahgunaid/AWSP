@@ -39,8 +39,8 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   const filtered = STAKEHOLDERS.filter(s => {
     const matchCat = !activeCategory || s.cat === activeCategory;
@@ -53,7 +53,7 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
   });
 
   return (
-    <section id="stakeholders" style={{ background: 'var(--bone)', padding: '96px 0' }}>
+    <section id="stakeholders" style={{ background: 'var(--blue-50)', padding: '96px 0' }}>
       <div className="wrap">
 
         <div style={{ maxWidth: '720px', marginBottom: '48px' }}>
@@ -81,8 +81,8 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
             style={{
               width: '100%', padding: '12px 16px',
               fontFamily: ff, fontSize: '14px',
-              background: '#fff', border: '1px solid var(--line-2)',
-              borderRadius: 'var(--radius)', color: 'var(--gray-900)',
+              background: 'var(--surface)', border: '1px solid var(--line)',
+              borderRadius: 'var(--radius-sm)', color: 'var(--text)',
               outline: 'none', transition: 'border-color 160ms ease',
             }}
           />
@@ -94,9 +94,9 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
             onClick={() => setActiveCategory(null)}
             style={{
               padding: '6px 16px', borderRadius: 'var(--radius-pill)',
-              border: `2px solid ${!activeCategory ? 'var(--ink-800)' : 'var(--line-2)'}`,
-              background: !activeCategory ? 'var(--ink-800)' : '#fff',
-              color: !activeCategory ? '#fff' : 'var(--gray-500)',
+              border: `2px solid ${!activeCategory ? 'var(--blue-700)' : 'var(--line)'}`,
+              background: !activeCategory ? 'var(--blue-700)' : 'var(--surface)',
+              color: !activeCategory ? 'var(--surface)' : 'var(--text-muted)',
               fontFamily: ff, fontSize: '13px', fontWeight: '600', cursor: 'pointer',
             }}
           >
@@ -110,9 +110,9 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
                 onClick={() => setActiveCategory(isActive ? null : cat.id)}
                 style={{
                   padding: '6px 16px', borderRadius: 'var(--radius-pill)',
-                  border: `2px solid ${isActive ? 'var(--teal-500)' : 'var(--line-2)'}`,
-                  background: isActive ? 'var(--teal-500)' : '#fff',
-                  color: isActive ? '#fff' : 'var(--gray-500)',
+                  border: `2px solid ${isActive ? 'var(--blue-600)' : 'var(--line)'}`,
+                  background: isActive ? 'var(--blue-700)' : 'var(--surface)',
+                  color: isActive ? 'var(--surface)' : 'var(--text-muted)',
                   fontFamily: ff, fontSize: '13px', fontWeight: '600', cursor: 'pointer',
                 }}
               >
@@ -123,7 +123,7 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
         </div>
 
         {/* Results count */}
-        <p style={{ fontFamily: ff, fontSize: '13px', color: 'var(--gray-500)', marginBottom: '24px' }}>
+        <p style={{ fontFamily: ff, fontSize: '13px', color: 'var(--text-muted)', marginBottom: '24px' }}>
           {isAr
             ? `عرض ${filtered.length} من أصل ${STAKEHOLDERS.length} جهة`
             : `Showing ${filtered.length} of ${STAKEHOLDERS.length} stakeholders`}
@@ -137,7 +137,7 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
         }}>
           {filtered.map((s, i) => (
             <div key={i} style={{
-              background: '#fff', border: '1px solid var(--line)',
+              background: 'var(--surface)', border: '1px solid var(--line)',
               borderRadius: 'var(--radius-lg)', padding: '20px',
               transition: 'all 220ms ease',
             }}>
@@ -145,14 +145,14 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
                 {s.abbr && (
                   <span style={{
                     fontFamily: ff, fontWeight: '700', fontSize: '12px',
-                    color: 'var(--teal-600)', background: 'rgba(42,138,138,0.1)',
+                    color: 'var(--blue-700)', background: 'color-mix(in srgb, var(--blue-600) 10%, transparent)',
                     padding: '2px 8px', borderRadius: 'var(--radius-sm)',
                   }}>
                     {s.abbr}
                   </span>
                 )}
                 <span style={{
-                  fontFamily: ff, fontSize: '11px', color: 'var(--gray-400)',
+                  fontFamily: ff, fontSize: '11px', color: 'var(--text-muted)',
                   marginInlineStart: 'auto',
                 }}>
                   {s.level === 'international' ? (isAr ? 'دولي' : 'International')
@@ -162,7 +162,7 @@ export default function StakeholdersSection({ locale }: { locale: string }) {
               </div>
               <h4 style={{
                 fontFamily: ff, fontWeight: '600', fontSize: '13px',
-                color: 'var(--ink-800)', lineHeight: 1.5,
+                color: 'var(--text)', lineHeight: 1.5,
               }}>
                 {isAr ? s.ar : s.en}
               </h4>

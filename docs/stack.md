@@ -11,7 +11,7 @@ Project security level: **L2 Sensitive** (Taskforce member profiles).
 | Vercel | Hosting and deployment of the Next.js app (region fra1) | to confirm | to confirm | to confirm | L2 (hosts the site, CMS data and admin) |
 | GitHub | Source code, pull requests, GitHub Actions CI | to confirm | to confirm | to confirm | L2 (holds code and CMS data) |
 | GitHub Actions | CI on pull requests to main (`.github/workflows/ci.yml`) | to confirm | to confirm | to confirm | L2 |
-| Google Fonts | Web fonts loaded by CSS `@import` in `globals.css` (Cairo, Noto Naskh Arabic, Source Serif 4, Source Sans 3) | Free public service | to confirm | to confirm | to confirm |
+| Google Fonts (via `next/font/google`) | Vazirmatn and Public Sans. Downloaded at build time and served by the site; no request to Google from visitors | Free public service | to confirm | to confirm | to confirm |
 | npm registry | Package installs during build and CI | Free public registry | to confirm | to confirm | to confirm |
 | CARTO basemaps (`basemaps.cartocdn.com`, light_all) | Base map tiles for the Projects and Dashboard maps | to confirm | to confirm | to confirm | to confirm |
 | Unsplash (`images.unsplash.com`) | Hot-linked photos in the home hero, news strip and `news.json` | to confirm | to confirm | to confirm | to confirm |
@@ -22,7 +22,7 @@ Project security level: **L2 Sensitive** (Taskforce member profiles).
 | Library | Purpose | Notes |
 |---|---|---|
 | Next.js 16.4.5, React 19.2.4 | App framework | App Router, TypeScript |
-| Tailwind CSS v4 | Styling | Tokens as CSS custom properties in `globals.css` |
+| Tailwind CSS v4 | Styling | Gate 2 brand tokens as CSS custom properties in `globals.css`, mapped with `@theme inline` |
 | Leaflet 1.9.4, React-Leaflet | Maps | Dynamic import. CSS imported from the leaflet package (unpkg.com no longer used, Brief 000c) |
 | Recharts | Charts | Installed, not used by any file |
 | next-auth v4 | /admin login (credentials provider) | Uses `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` |

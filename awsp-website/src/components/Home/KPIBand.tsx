@@ -41,16 +41,16 @@ function Counter({ target }: { target: number }) {
 
 export default function KPIBand({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
     <section style={{
-      background: 'var(--ink-800)', color: '#fff',
+      background: 'var(--blue-700)', color: 'var(--surface)',
       padding: '70px 0', position: 'relative', overflow: 'hidden',
     }}>
       <div style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: '1px',
-        background: 'linear-gradient(90deg, transparent, var(--teal-400), var(--sand-400), transparent)',
+        background: 'linear-gradient(90deg, transparent, var(--blue-600), var(--amber-500), transparent)',
         opacity: 0.5,
       }} />
       <div className="wrap">
@@ -61,20 +61,20 @@ export default function KPIBand({ locale }: { locale: string }) {
               borderInlineEnd: i < 4 ? '1px solid rgba(255,255,255,0.1)' : 'none',
             }}>
               <div style={{
-                fontFamily: 'var(--font-serif)',
+                fontFamily: 'var(--font-en)',
                 fontSize: 'clamp(2.6rem, 4.5vw, 4rem)',
-                fontWeight: '400', lineHeight: 1, color: '#fff',
+                fontWeight: '400', lineHeight: 1, color: 'var(--surface)',
                 letterSpacing: '-0.02em',
                 display: 'flex', alignItems: 'baseline', gap: '4px',
               }}>
-                {k.prefix && <span style={{ fontSize: '0.55em', color: 'var(--sand-400)', fontWeight: '500' }}>{k.prefix}</span>}
+                {k.prefix && <span style={{ fontSize: '0.55em', color: 'var(--amber-100)', fontWeight: '500' }}>{k.prefix}</span>}
                 <Counter target={k.target} />
-                {k.suffix && <span style={{ fontSize: '0.55em', color: 'var(--sand-400)', fontWeight: '500' }}>{k.suffix}</span>}
+                {k.suffix && <span style={{ fontSize: '0.55em', color: 'var(--amber-100)', fontWeight: '500' }}>{k.suffix}</span>}
               </div>
-              <div style={{ marginTop: '14px', fontSize: '13px', fontWeight: '500', color: 'rgba(255,255,255,0.65)', letterSpacing: '0.04em', lineHeight: 1.4, fontFamily: ff }}>
+              <div style={{ marginTop: '14px', fontSize: '13px', fontWeight: '500', color: 'var(--blue-100)', letterSpacing: '0.04em', lineHeight: 1.4, fontFamily: ff }}>
                 {isAr ? k.labelAr : k.labelEn}
               </div>
-              <div style={{ marginTop: '6px', fontSize: '11px', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em', textTransform: 'uppercase', fontFamily: ff }}>
+              <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--blue-100)', letterSpacing: '0.08em', textTransform: 'uppercase', fontFamily: ff }}>
                 {isAr ? k.metaAr : k.metaEn}
               </div>
             </div>

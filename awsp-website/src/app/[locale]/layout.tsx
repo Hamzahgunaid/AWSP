@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import '../globals.css';
+import { fontVariables } from '../fonts';
 import SiteHeader from '@/components/Layout/SiteHeader';
 import SiteFooter from '@/components/Layout/SiteFooter';
 import ServiceWorkerRegister from '@/components/PWA/ServiceWorkerRegister';
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
       { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
@@ -27,7 +29,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0E2A47',
+  // <meta name="theme-color"> needs a literal colour (CSS variables do not apply).
+  // Value of --blue-600, as the manifest's theme_color (Brief 001).
+  themeColor: '#1A8FD1',
 };
 
 export function generateStaticParams() {
@@ -45,7 +49,7 @@ export default async function LocaleLayout({
   const isAr = locale === 'ar';
 
   return (
-    <html lang={locale} dir={isAr ? 'rtl' : 'ltr'} suppressHydrationWarning>
+    <html lang={locale} dir={isAr ? 'rtl' : 'ltr'} className={fontVariables} suppressHydrationWarning>
       <body>
         <SiteHeader locale={locale} />
         <main style={{ paddingTop: 'var(--header-h)', minHeight: '100vh' }}>

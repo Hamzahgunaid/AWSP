@@ -1,19 +1,19 @@
 export default function ProjectsHero({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
-  const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
-  const serif = isAr ? 'var(--font-arabic)' : 'var(--font-serif)';
+  const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const serif = isAr ? 'var(--font-ar)' : 'var(--font-en)';
 
   return (
     <div style={{
-      background: 'var(--ink-800)', color: '#fff',
+      background: 'var(--blue-700)', color: 'var(--surface)',
       padding: 'calc(74px + 64px) 0 80px',
       position: 'relative', overflow: 'hidden',
     }}>
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background: `
-          radial-gradient(circle at 85% 30%, rgba(63,168,154,0.18), transparent 50%),
-          radial-gradient(circle at 15% 80%, rgba(91,177,227,0.12), transparent 50%)
+          radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--blue-500) 18%, transparent), transparent 50%),
+          radial-gradient(circle at 15% 80%, color-mix(in srgb, var(--sky) 12%, transparent), transparent 50%)
         `,
       }} />
       <div style={{
@@ -25,13 +25,13 @@ export default function ProjectsHero({ locale }: { locale: string }) {
         <span style={{
           display: 'inline-flex', alignItems: 'center', gap: '10px',
           fontSize: '12px', fontWeight: '600', letterSpacing: '0.14em',
-          textTransform: 'uppercase', color: 'var(--sand-400)', fontFamily: ff,
+          textTransform: 'uppercase', color: 'var(--amber-100)', fontFamily: ff,
         }}>
-          <span style={{ width: '24px', height: '1.5px', background: 'var(--sand-400)', display: 'inline-block' }} />
+          <span style={{ width: '24px', height: '1.5px', background: 'var(--amber-500)', display: 'inline-block' }} />
           {isAr ? 'قاعدة بيانات المشاريع' : 'Project Database'}
         </span>
         <h1 style={{
-          fontFamily: serif, color: '#fff',
+          fontFamily: serif, color: 'var(--surface)',
           marginTop: '16px', marginBottom: '24px',
           fontSize: 'clamp(2.4rem, 4.2vw, 4.4rem)',
           lineHeight: 1.04, letterSpacing: '-0.022em', fontWeight: 400,
@@ -39,9 +39,9 @@ export default function ProjectsHero({ locale }: { locale: string }) {
           {isAr ? 'مشاريعنا' : 'Our Projects'}
         </h1>
         <p style={{
-          fontFamily: isAr ? 'var(--font-arabic)' : 'var(--font-serif)',
+          fontFamily: isAr ? 'var(--font-ar)' : 'var(--font-en)',
           fontSize: 'clamp(1.1rem, 1.4vw, 1.35rem)',
-          color: 'rgba(255,255,255,0.78)',
+          color: 'var(--blue-100)',
           maxWidth: '60ch', lineHeight: 1.45, marginBottom: '32px',
         }}>
           {isAr
@@ -57,8 +57,8 @@ export default function ProjectsHero({ locale }: { locale: string }) {
             { val: '22+',   labelEn: 'Donors',            labelAr: 'الجهات المانحة' },
           ].map((k, i) => (
             <div key={i}>
-              <div style={{ fontFamily: serif, fontSize: '2rem', fontWeight: '400', color: '#fff', lineHeight: 1 }}>{k.val}</div>
-              <div style={{ fontFamily: ff, fontSize: '12px', color: 'rgba(255,255,255,0.6)', marginTop: '4px', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              <div style={{ fontFamily: serif, fontSize: '2rem', fontWeight: '400', color: 'var(--surface)', lineHeight: 1 }}>{k.val}</div>
+              <div style={{ fontFamily: ff, fontSize: '12px', color: 'var(--blue-100)', marginTop: '4px', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                 {isAr ? k.labelAr : k.labelEn}
               </div>
             </div>

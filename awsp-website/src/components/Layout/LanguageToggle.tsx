@@ -26,20 +26,20 @@ export default function LanguageToggle({
         padding: '8px 14px', fontSize: '13px', fontWeight: '600',
         letterSpacing: '0.06em', cursor: 'pointer',
         transition: 'all 160ms ease',
-        color: onDark ? '#fff' : 'var(--ink-800)',
-        border: `1px solid ${onDark ? 'rgba(255,255,255,0.3)' : 'var(--line-2)'}`,
+        color: onDark ? 'var(--surface)' : 'var(--blue-700)',
+        border: `1px solid ${onDark ? 'color-mix(in srgb, var(--surface) 40%, transparent)' : 'var(--line)'}`,
         borderRadius: 'var(--radius-pill)', background: 'transparent',
         fontFamily: 'inherit',
       }}
       onMouseEnter={e => (e.currentTarget as HTMLElement).style.background =
-        onDark ? 'rgba(255,255,255,0.1)' : 'var(--bone)'}
+        onDark ? 'color-mix(in srgb, var(--surface) 12%, transparent)' : 'var(--blue-50)'}
       onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}
     >
       <span style={{ color: locale === 'ar'
-        ? (onDark ? 'var(--teal-300)' : 'var(--teal-600)') : 'inherit' }}>AR</span>
+        ? (onDark ? 'var(--amber-100)' : 'var(--blue-700)') : 'inherit' }}>AR</span>
       <span style={{ opacity: 0.4 }}>|</span>
       <span style={{ color: locale === 'en'
-        ? (onDark ? 'var(--teal-300)' : 'var(--teal-600)') : 'inherit' }}>EN</span>
+        ? (onDark ? 'var(--amber-100)' : 'var(--blue-700)') : 'inherit' }}>EN</span>
     </button>
   );
 }

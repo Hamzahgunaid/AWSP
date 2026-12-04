@@ -51,7 +51,8 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 - CMS: JSON files in `src/data/`, edited through /admin and the `/api/admin/*` routes, which write to those files.
 - Contact: `mailto:` link. No email service (Resend is not in use on this branch).
 - PWA: hand-written `public/sw.js` and `public/manifest.json`. No next-pwa.
-- Fonts: Google Fonts via `@import` in `globals.css` (Cairo, Noto Naskh Arabic, Source Serif 4, Source Sans 3).
+- Fonts: Vazirmatn (Arabic) and Public Sans (English) through `next/font/google` (`src/app/fonts.ts`), exposed as `--font-ar` and `--font-en`. Files are downloaded at build time and served by the site.
+- Brand: Gate 2 tokens in `globals.css`. Logo files in `public/brand/`; the mark and lockup are drawn by `src/components/Shared/BrandMark.tsx` and `BrandLockup.tsx`.
 - Text: most visible text is inline in components (`isAr ? '…' : '…'`). The locale files exist but no source file imports them.
 - Hosting: Vercel (`vercel.json` at the root and in `awsp-website/`).
 - Package manager: npm (`awsp-website/package-lock.json`). Node 22 in CI.
@@ -93,7 +94,6 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
         ├── data/          CMS JSON: projects, phases, news, documents,
         │                  partners, stakeholders, taskforce
         ├── lib/           auth.ts, utils.ts
-        ├── styles/        tokens.css (older token set, not imported)
         ├── types/         index.ts
         └── proxy.ts       next-auth middleware for /admin
 ```

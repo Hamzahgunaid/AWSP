@@ -6,14 +6,15 @@ Last updated: 2026-12-04 (Brief 000c)
 
 ### Stack
 - Next.js 16.4.5 (App Router, TypeScript), React 19.2.4. next-auth 4.24.15, zod 4.6.6, eslint-config-next 16.4.5 (Brief 000c).
-- Tailwind CSS v4 with CSS custom properties. Live tokens in `awsp-website/src/app/globals.css`. `src/styles/tokens.css` holds an older token set and is not imported.
+- Tailwind CSS v4 with CSS custom properties. Gate 2 brand tokens in `awsp-website/src/app/globals.css`, mapped into the Tailwind theme. Legacy token names remain as aliases for the /admin screens (Brief 001, D1). `src/styles/tokens.css` removed.
 - Leaflet 1.9.4 and React-Leaflet (dynamic import). Leaflet CSS imported from the leaflet package (Brief 000c).
 - Recharts installed, not used by any file.
 - next-auth v4 (credentials) protecting /admin through `src/proxy.ts`.
 - JSON file-based CMS in `src/data/`, written by `/api/admin/*`.
 - Contact by `mailto:` link. No email service on this branch.
 - PWA: hand-written `public/sw.js`, `public/manifest.json`, install banner. No next-pwa.
-- Google Fonts by CSS `@import`.
+- Vazirmatn (Arabic) and Public Sans (English) through `next/font/google`, as `--font-ar` and `--font-en` (Brief 001).
+- Logo: Urban Drop mark and lockup (`public/brand/`, `BrandMark`, `BrandLockup`). Favicon, app icons and manifest colours from the new mark.
 - External assets at runtime: CARTO basemap tiles, Unsplash photos (hot-linked).
 - Hosting: Vercel (region fra1 in `awsp-website/vercel.json`).
 
@@ -84,10 +85,10 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 - **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 000c: Baseline fixes. Branch `brief-000c-baseline-fixes`, stacked on Brief 000b. Pull request to `main` opened, awaiting Technical Reviewer merge after Brief 000b (PR #30). Brief 000 merged (PR #29).
+Brief 001: Brand foundation. Branch `brief-001-brand-foundation`, stacked on Brief 000c (PR #31), which is stacked on Brief 000b (PR #30). Pull request to `main` opened, awaiting Technical Reviewer merge after #30 and #31. Brief 000 merged (PR #29).
 
 ## Next task
-Brief 001: Brand foundation (approved), after Briefs 000b and 000c are merged.
+To be set by the Product Owner (page restyling briefs on the Brief 001 foundation).
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -106,3 +107,16 @@ Brief 001: Brand foundation (approved), after Briefs 000b and 000c are merged.
 - Built, pull request open. Done: 4 lint errors fixed with no visual change; next, next-auth, zod and transitive high and critical packages upgraded within their major versions; Leaflet CSS from the leaflet package; full lint and audit blocking in CI; smoke check on a production build passed (Arabic and English).
 - Product Owner decisions (2026-12-04): xlsx removed (option A); uuid and sharp transitive changes accepted; eslint-config-next aligned to 16.4.5.
 - Later brief: method for the Projects "Export to Excel" feature.
+
+### Brief 001: brand foundation (built, pull request open)
+- Done: Gate 2 tokens in `globals.css` and the Tailwind theme; Vazirmatn and Public Sans through `next/font`; Urban Drop mark (colour and reverse) and header lockup; favicon, app icons and manifest colours; offline page and install banner use the new mark; Taskforce partner card uses `/brand/awsp-mark.svg` (one-line change in `partners.json`, Product Owner Extra); service worker cache `awsp-shell-v2`; `src/styles/tokens.css` removed.
+- Product Owner decisions D1 to D3 and the Extra are recorded in the brief.
+- Interim: dark navy areas use `--blue-700` (D2). Page briefs set the final backgrounds from the Gate 2 boards.
+- Open (to later briefs):
+  - /admin keeps its own hard-coded old colours and font names (`Source Serif 4`, `Source Sans 3`, `Cairo`). Old token names stay as aliases for it (D1).
+  - `awsp-website/CLAUDE.md` "Colour Usage Rules" still names navy, teal and gold (D3 limited the change to two sections).
+  - Map category colours keep three non-brand hex values (purple, orange, grey). Contact form error red and Badge green, red and blue have no brand token.
+  - Home hero text has no side padding at 375 px (inline padding overrides `.wrap`), and the phase tracker markers sit 6 px outside the viewport on mobile. Both were already there before Brief 001.
+  - The header menu button shows on desktop as well as mobile. This was already there before Brief 001.
+  - The reverse mark puts the windows in the same blue as the buildings, as the brief specifies, so they do not show.
+
