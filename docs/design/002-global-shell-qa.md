@@ -106,3 +106,45 @@ Not seen: keyboard focus on panel links and desktop nav links (no screenshot). H
 
 ## 4. Files written
 - /home/user/AWSP/docs/design/002-global-shell-qa.md
+
+## Re-check (2026-12-05)
+
+Reviewer: ui-design-qa
+Scope: Product Owner decisions D4, D5, D7 and the footer language link (commit 2eb991c). Findings F2, F3 and F4.
+Method: code read of `[locale]/layout.tsx`, `globals.css` (.skip-link, lockup query at 1024 px), `SiteHeader.tsx`, `LanguageToggle.tsx`, `SiteFooter.tsx`, plus the new screenshots `final/header768-en.png` and `final/desktop-ar-skiplink.png`. The Playwright figures (tab order, accessible names, 40 and 52 px lockup, overflow, console) are the ones supplied with the request. I did not re-run them. I did not open `header768-ar`, `header1024-*` or `desktop-en-skiplink`.
+
+### Result: PASS
+
+F3 and F4 are resolved. F2 is resolved, with one low residual. F1, F5 to F9 are outside this re-check and keep their earlier status.
+
+### Status of the three findings
+
+| Finding | Status | Evidence |
+|---|---|---|
+| F4 Skip link | Resolved | `layout.tsx:55-57`: first element in `<body>`, `href="#main-content"`, text "الانتقال إلى المحتوى الرئيسي" / "Skip to main content" (D5 wording). `<main id="main-content" tabIndex={-1}>` at `:59`, so focus lands on it. `globals.css:398-408`: hidden by `translateY(-200%)`, shown on `:focus` and `:focus-visible`, `inset-inline-start` (logical), 44 px min height, Blue 700 background, token colours only, 15 px semibold. White on Blue 700 is 5.4:1, which passes at this size. `main:focus { outline: none }` is acceptable because `main` is a programmatic target, not a control. Screenshot `desktop-ar-skiplink.png` shows the link fully visible with a visible focus ring, at the inline start (right) in Arabic. |
+| F3 Accessible names and `lang` | Resolved | Menu button: `SiteHeader.tsx:113` gives "فتح القائمة" / "إغلاق القائمة" on Arabic pages (D4 wording). Toggle: `LanguageToggle.tsx:31-32` gives "التبديل إلى الإنجليزية" with `lang="ar"` on Arabic pages, and the visible EN label has `lang="en"`. Footer link: `SiteFooter.tsx:97` sets `lang={otherLang.lang}`. Lockup names match the page language per the measured facts, so no extra `lang` is needed. |
+| F2 Label wrapping at 768 to 1023 px | Resolved, low residual | `header768-en.png`: the compact lockup now leaves room. "About the Plan" and "Knowledge & Media Centre" wrap to two lines (previously three and two). The row is aligned, the active amber underline sits under the stacked label, nothing overflows. Per the measured facts the labels are one line from 900 px, and in Arabic at 768 px. Residual (low): English wraps at 768 to about 899 px. This is a readability point, not a defect, and it is not blocking. |
+
+### New observations (all low, none blocking)
+- L1. The English-page toggle name is the existing Arabic string "التبديل إلى العربية" with `lang="ar"`. This is correct for screen readers. D4 says "On English pages the toggle name stays English", which can be read as "keep what is there" or as "use English wording". The Product Owner should confirm which was meant. I did not invent wording.
+- L2. When the skip link is focused it overlaps the start of the lockup (`desktop-ar-skiplink.png`, `top: 8px`). This is normal skip link behaviour. It disappears on blur. No action.
+- L3. Still outstanding from the first report and not part of this commit: F5 keyboard focus on panel links, F8 `scroll-padding-top` and unnamed header navs. F8 is now more relevant because the skip link and any `#` anchor land under the fixed header. `main` has no scroll offset issue for the skip link itself, since `main` starts below the header padding.
+
+### Checks after the commit
+
+| Check | Result | Notes |
+|---|---|---|
+| Arabic and English both work | PASS | Skip link, menu label, toggle and footer link all localised. |
+| Logical CSS only | PASS | `.skip-link` uses `inset-inline-start`. No left or right. |
+| No horizontal overflow at 375 px | PASS | Supplied: none at 360 and 375 on five pages in both languages, 0 console errors. |
+| Colours from tokens, no new hex | PASS | `.skip-link` uses `var(--blue-700)`, `var(--surface)`, `var(--radius-sm)`. No hex. |
+| WCAG 2.1 AA contrast | PASS | Skip link white on Blue 700, 5.4:1. |
+| White on #1A8FD1 only at 24 px or larger | PASS | None added. |
+| Keyboard access | PASS | Skip link is the first Tab stop, Enter moves focus to `main#main-content` (supplied). WCAG 2.4.1 now met. |
+| Directional icons flip in RTL | PASS (n/a) | No new icons. |
+| Alt text and language of parts | PASS | WCAG 3.1.2 now met for the shell. |
+
+Brief 002 acceptance criteria are unchanged except for the points above. F1 stays an open item for the Invest brief (D6, option A).
+
+### Files written
+- /home/user/AWSP/docs/design/002-global-shell-qa.md
