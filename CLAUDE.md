@@ -64,7 +64,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 | Typecheck | `npx tsc --noEmit` (no script in package.json) |
 | Build | `npm run build` |
 | Unit tests | none yet (no test script) |
-| Dependency audit | `node scripts/audit-check.mjs` (from the root; high and critical block, listed exceptions only) |
+| Dependency audit | `node scripts/audit-check.mjs` (from the root; any high or critical advisory blocks) |
 | All session checks | `scripts/run-tests.sh` (from the root) |
 
 ### Folder map

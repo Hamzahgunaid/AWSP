@@ -5,7 +5,7 @@ Last updated: 2026-12-04 (Brief 000c)
 ## Current state
 
 ### Stack
-- Next.js 16.4.5 (App Router, TypeScript), React 19.2.4. next-auth 4.24.15, zod 4.6.6 (Brief 000c).
+- Next.js 16.4.5 (App Router, TypeScript), React 19.2.4. next-auth 4.24.15, zod 4.6.6, eslint-config-next 16.4.5 (Brief 000c).
 - Tailwind CSS v4 with CSS custom properties. Live tokens in `awsp-website/src/app/globals.css`. `src/styles/tokens.css` holds an older token set and is not imported.
 - Leaflet 1.9.4 and React-Leaflet (dynamic import). Leaflet CSS imported from the leaflet package (Brief 000c).
 - Recharts installed, not used by any file.
@@ -58,13 +58,13 @@ API:
 | Typecheck `npx tsc --noEmit` | Pass | Pass | Yes (CI, Stop hook) |
 | Build `npm run build` | Pass | Pass | Yes (CI) |
 | Full lint `npm run lint` | 4 errors, 10 warnings | 0 errors, 6 warnings | Yes (CI). Stop hook lints changed files only. |
-| Audit, high and above (`scripts/audit-check.mjs`) | 3 critical, 9 high, 10 moderate, 1 low | 0 critical, 1 high (xlsx, allowed), 8 moderate, 1 low | Yes (CI), with the xlsx exception only |
+| Audit, high and above (`scripts/audit-check.mjs`) | 3 critical, 9 high, 10 moderate, 1 low | 0 critical, 0 high, 8 moderate, 1 low | Yes (CI), no exceptions |
 
 Remaining lint warnings: 6 x `@next/next/no-img-element` (offline page, PartnerCards, SiteFooter, SiteHeader, InstallPromptBanner, LogoImage). Left as they are: moving to `next/image` risks a visual change.
 
-Audit exceptions (`scripts/audit-check.mjs`): xlsx advisories 1108110 (GHSA-4r6h-8v6p-xvw6) and 1108111 (GHSA-5pgg-2g8v-p4x9). xlsx 0.18.5 is installed but not imported by any file. Product Owner decision open (Brief 000c, scope item 3).
+xlsx removed (Product Owner decision, option A, 2026-12-04). It was installed but not imported by any file. The audit gate has no exceptions. The Projects "Export to Excel" feature will choose its method (library or CSV) in a later brief. No export feature exists in the current code.
 
-Transitive major changes required by the minimum fixing versions: `uuid` 8.3.2 to 11.1.1 (required by next-auth 4.24.15; not imported in src) and `sharp` 0.34.5 to 0.35.6 (required by next 16.4.5; 0.x line). Product Owner acceptance pending (Brief 000c, acceptance criterion 3).
+Transitive major changes required by the minimum fixing versions: `uuid` 8.3.2 to 11.1.1 (required by next-auth 4.24.15; not imported in src) and `sharp` 0.34.5 to 0.35.6 (required by next 16.4.5; 0.x line). Accepted by the Product Owner (2026-12-04).
 
 Remaining moderate and low advisories are out of Brief 000c scope (for example i18next, the @typescript-eslint chain, @babel/core).
 
@@ -75,7 +75,9 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 
 ### Known risks and open issues
 - **Admin credential fallback removed (Brief 000b).** `auth.ts` now refuses admin login when `ADMIN_USERNAME`, `ADMIN_PASSWORD` or `NEXTAUTH_SECRET` is missing or blank, and logs the missing names only. The old fallback values remain in public git history: treat them as known. If any environment ever ran on them, rotate `NEXTAUTH_SECRET` and the admin password.
-- **Critical advisories in `next` and `next-auth` (fixed in Brief 000c).** Upgraded within the current major versions. xlsx remains (decision open).
+- **Critical advisories in `next` and `next-auth` (fixed in Brief 000c).** Upgraded within the current major versions. xlsx removed.
+- **SiteHeader colour on resize (open, low):** the header reads the window height but updates on scroll only, not on resize.
+- **InstallPromptBanner localStorage (open, low, existing):** reads localStorage during render. `awsp-website/CLAUDE.md` asks for no localStorage in components.
 - **Authentication design (out of scope, open):** plain string comparison (not constant-time, username checked before password), password kept in plain text in an environment variable, no hashing, no rate limiting or lockout.
 - **Middleware matcher (open):** `src/proxy.ts` excludes any `/admin/login*` path, not only `/admin/login`. `/api/admin/*` routes are outside the matcher and rely on a session check in each route.
 - **Login page placeholder (open, low):** the admin username field shows a generic placeholder that hints at a conventional username. Use a non-obvious username in every environment.
@@ -85,7 +87,7 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 Brief 000c: Baseline fixes. Branch `brief-000c-baseline-fixes`, stacked on Brief 000b. Pull request to `main` opened, awaiting Technical Reviewer merge after Brief 000b (PR #30). Brief 000 merged (PR #29).
 
 ## Next task
-Product Owner decisions for Brief 000c: xlsx option, and acceptance of the uuid and sharp transitive changes. Then Brief 001: Brand foundation (approved).
+Brief 001: Brand foundation (approved), after Briefs 000b and 000c are merged.
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -102,4 +104,5 @@ Product Owner decisions for Brief 000c: xlsx option, and acceptance of the uuid 
 
 ### Brief 000c: baseline lint and audit fixes
 - Built, pull request open. Done: 4 lint errors fixed with no visual change; next, next-auth, zod and transitive high and critical packages upgraded within their major versions; Leaflet CSS from the leaflet package; full lint and audit blocking in CI; smoke check on a production build passed (Arabic and English).
-- Open: xlsx decision (options A to D in the brief report); acceptance of uuid 8 to 11 and sharp 0.34 to 0.35 (transitive).
+- Product Owner decisions (2026-12-04): xlsx removed (option A); uuid and sharp transitive changes accepted; eslint-config-next aligned to 16.4.5.
+- Later brief: method for the Projects "Export to Excel" feature.

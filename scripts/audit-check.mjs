@@ -11,15 +11,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-// Temporary exceptions. Each entry needs the brief that allows it.
-// Brief 000c: xlsx 0.18.5 has no fixed release on npm. The Product Owner
-// decides its replacement or removal (docs/briefs/000c-baseline-fixes.md,
-// scope item 3). Remove these entries when that decision is built.
-// Each exception names the advisory ID and the only package it may apply to.
-const ALLOWED = new Map([
-  [1108110, { pkg: 'xlsx', note: 'xlsx: GHSA-4r6h-8v6p-xvw6 prototype pollution (Brief 000c, decision open)' }],
-  [1108111, { pkg: 'xlsx', note: 'xlsx: GHSA-5pgg-2g8v-p4x9 ReDoS (Brief 000c, decision open)' }],
-]);
+// Temporary exceptions: none. An entry needs an approved brief that allows it,
+// the advisory ID and the only package it may apply to, for example:
+//   [1234567, { pkg: 'name', note: 'name: GHSA-xxxx-xxxx-xxxx (Brief NNN)' }],
+// Brief 000c removed xlsx and its two exceptions (Product Owner, 2026-12-04).
+const ALLOWED = new Map([]);
 
 const SEVERE = new Set(['high', 'critical']);
 const appDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'awsp-website');

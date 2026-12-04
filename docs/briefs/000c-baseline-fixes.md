@@ -60,3 +60,12 @@ Clear the known baseline failures so full lint and the dependency audit can bloc
 ## Report back format
 - Plan summary before building, including the xlsx usage and options
 - After completion: files changed, package versions before and after, lint and audit results, smoke check results, CI result, review findings, open issues, pull request link
+
+## Decisions after the plan report
+Product Owner, 2026-12-04.
+
+- **D1. xlsx.** Option A. Remove xlsx from package.json and the lockfile. Remove both xlsx exceptions from `scripts/audit-check.mjs`, so the gate allows no advisories. The Projects "Export to Excel" feature chooses its method in a later brief.
+- **D2. Acceptance criterion 3.** Accepted. uuid 8 to 11 and sharp 0.34 to 0.35 are approved as transitive changes required by the fixing versions.
+- **D3. Transitive versions.** Accepted. npm chose the latest version within each parent's range, not always the lowest fixing version.
+- **D4. PR template.** Update the CI line in this pull request. Lint and audit are now blocking.
+- **D5. eslint-config-next.** Align to 16.4.5, the same as next. The SiteHeader resize and InstallPromptBanner localStorage findings stay as recorded open issues.
