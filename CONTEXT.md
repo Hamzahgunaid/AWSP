@@ -72,21 +72,20 @@ High and critical audit findings:
 - Critical, transitive: `cross-spawn`
 - High, transitive: `brace-expansion`, `browserslist`, `js-yaml`, `nanoid`, `postcss`, `sharp`, `source-map-js`
 
-A follow-up brief will fix both and make full lint and audit blocking (Product Owner, 2026-12-04).
+Brief 000c will fix both and make full lint and audit blocking (Product Owner, 2026-12-04).
 
 ### Repository and workflow
 - Agent team, rules and hooks: see root `CLAUDE.md`.
-- `main` has no branch protection yet. The GitHub default branch is `claude/awsp-programme-website-2bmXP`. The Product Owner is bringing `main` up to date with it (including the PR #27 PWA merge).
+- `main` has no branch protection yet. The GitHub default branch is `claude/awsp-programme-website-2bmXP`. `main` was synced with it on 2026-12-04 (PR #28, including the PR #27 PWA merge).
 - Resend email integration exists only on the unmerged branch `claude/upbeat-fermi-X9YvM`. It is not part of the current site.
 
 ### Known risks (pre-existing, out of scope for Brief 000)
 - **Hard-coded fallback admin credentials.** `awsp-website/src/lib/auth.ts` uses fallback values for the admin username and password when `ADMIN_USERNAME` or `ADMIN_PASSWORD` is not set. The repository is public, so these values are visible to anyone. Confirm the variables are set in every Vercel environment. Removing the fallback needs a brief that allows editing auth configuration. Priority: high.
 - **Critical advisories in `next` and `next-auth`.** next-auth guards /admin. The follow-up fix brief should treat these as high priority.
 - **No root `.gitignore`.** Only `awsp-website/.env*` is ignored. A root `.env` or a `secrets/` folder would not be ignored.
-- **Stop hook before the `main` sync.** Until `main` includes the PR #27 merge, the Stop hook lints the PR #27 files and fails on the baseline error in `InstallPromptBanner.tsx`. It blocks once, then reports.
 
 ## Last completed task
-Brief 000: Repository setup (agent team, rules, hooks, docs). Branch `brief-000-repository-setup`. Pull request pending until `main` is updated.
+Brief 000: Repository setup (agent team, rules, hooks, docs). Branch `brief-000-repository-setup`. Pull request to `main` opened, awaiting Technical Reviewer merge.
 
 ## Next task
 Brief 001: Brand foundation (approved). Runs after Brief 000 is merged.
@@ -94,10 +93,10 @@ Brief 001: Brand foundation (approved). Runs after Brief 000 is merged.
 ## Next steps (Product Owner decisions, 2026-12-04)
 
 ### Brief 000 (open items)
-- The Product Owner syncs `main` with `claude/awsp-programme-website-2bmXP` and confirms.
-- Then open the pull request with the template and report the CI result (acceptance criteria 10 and 11).
+- `main` synced (PR #28, 2026-12-04). Pull request to `main` opened with the template.
+- The Technical Reviewer reviews and merges.
 
-### Brief 000b: repository hardening (approved, follow-up brief)
+### Brief 000b: security hardening (scope agreed, brief to be written)
 - Remove the hard-coded admin credential fallback in `awsp-website/src/lib/auth.ts`. Do not change it before 000b. The Product Owner is checking the Vercel environment variables.
 - CI step that fails if `.claude/rule-check-allow` has entries on a pull request to `main` (completion report item 6).
 - Root `.gitignore` with `.env*` and `secrets/` (item 7).
@@ -112,5 +111,5 @@ Brief 001: Brand foundation (approved). Runs after Brief 000 is merged.
 - PreToolUse Bash hook or Claude Code sandboxing to block Bash access to `.env*` and `secrets/` (item 8).
 - Extend the rule 6 check to `rgb()`, `hsl()` and named colours (item 11).
 
-### Follow-up brief: baseline fixes
+### Brief 000c: baseline lint and audit fixes
 - Fix the 4 baseline lint errors and the audit findings, then make full lint and audit blocking in CI.

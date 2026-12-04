@@ -1,7 +1,7 @@
 # Decision note: Gate 2 Design approved
 
 - Date: 2026-12-03, revised 2026-12-04 (full page set approved 2026-12-04)
-- Approved by: Product Owner (Hamzah ALGUNAID)
+- Approved by: Product Owner
 - Gate: Gate 2, Design
 - Reference: Design canvas "AWSP Website Style" (page "Website v1.3") and "AWSP Style Options", in the AWSP claude.ai Project
 

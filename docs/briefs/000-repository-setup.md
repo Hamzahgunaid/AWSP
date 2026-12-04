@@ -100,9 +100,9 @@ Set up the AWSP repository the way the Adaa Product Development Playbook require
 ## Decisions after the inspection report
 Product Owner, 2026-12-04.
 
-- **Q1. Branch and base.** Create and push branch `brief-000-repository-setup`. The pull request will target `main`, but is not opened yet. The Product Owner first brings `main` up to date with `claude/awsp-programme-website-2bmXP` (including the PR #27 PWA merge) and confirms. Until then, the branch is pushed only.
-- **Q2. Conflicting `awsp-website/CLAUDE.md`.** Option (a). Exception to acceptance criterion 9: in `awsp-website/CLAUDE.md`, replace the Git Workflow section with a pointer to the root CLAUDE.md, and correct the framework version to Next.js 16. Change nothing else in that file.
-- **Q3. Baseline failures.** Option (a). Stop hook: full typecheck plus lint on files changed on the branch. CI: typecheck and build blocking; full lint and `npm audit --audit-level=high` reported but not blocking. Both baseline failures are recorded in CONTEXT.md. A follow-up brief will fix them and make them blocking.
-- **Q4. Gate 2 decision note.** Save the note supplied by the Product Owner as `docs/decisions/2026-12-03-gate2-design-approval.md`, exactly as given.
+- **D1. Branch and base.** Create and push branch `brief-000-repository-setup`. The pull request will target `main`, but is not opened yet. The Product Owner first brings `main` up to date with `claude/awsp-programme-website-2bmXP` (including the PR #27 PWA merge) and confirms. Until then, the branch is pushed only.
+- **D2. Conflicting `awsp-website/CLAUDE.md`.** Option (a). Exception to acceptance criterion 9: in `awsp-website/CLAUDE.md`, replace the Git Workflow section with a pointer to the root CLAUDE.md, and correct the framework version to Next.js 16. Change nothing else in that file.
+- **D3. Baseline failures.** Option (a). Stop hook: full typecheck plus lint on files changed on the branch. CI: typecheck and build blocking; full lint and `npm audit --audit-level=high` reported but not blocking. Both baseline failures are recorded in CONTEXT.md. A follow-up brief will fix them and make them blocking.
+- **D4. Gate 2 decision note.** Save the note supplied by the Product Owner as `docs/decisions/2026-12-03-gate2-design-approval.md`, exactly as given.
 - **Actual stack.** Record the stack found in step 1 in CLAUDE.md, CONTEXT.md and docs/stack.md: Next.js 16.2.6, React 19, `mailto:` contact, hand-written PWA, Recharts unused, Leaflet CSS from unpkg.
 - **Other plan points accepted:** per-agent folder limits stated as instructions checked by code-reviewer; rule-check also blocks locale-file edits; no typecheck script added to package.json.
