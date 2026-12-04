@@ -40,9 +40,14 @@ Vazirmatn (Arabic) and Public Sans (English), weights 400 to 700, loaded with
 (Gate 2 design approval, Brief 001).
 
 ## Colour Usage Rules
-- Navy (#1A3557): headers, footer bg, primary buttons, KPI band
-- Teal (#0D7A6E): sub-headings, active states, hover accents, links
-- Gold (#C8922A): KPI decorators, completed milestones, accent borders
+Gate 2 design approval (`docs/decisions/2026-12-03-gate2-design-approval.md`):
+- Light backgrounds only (`--surface`, `--page`, `--blue-50`, `--blue-100`). No dark brand colours.
+- Water Blue 600 (`--blue-600`, #1A8FD1): primary colour for the logo and large areas.
+- Water Blue 700 (`--blue-700`, #136FA8): buttons, links, active states and small text on blue.
+- Contrast: white text on Blue 600 only at 24 px and above (or bold 19 px and above). Below that, use Blue 700.
+- Amber (`--amber-500`, `--amber-100`): accent colours, such as the active menu underline.
+- Body text `--text`, secondary text `--text-muted`, borders `--line`.
+- Colours come from the tokens in `src/app/globals.css`. No new hard-coded colour values in components.
 - Never use directional CSS (left/right) — always logical properties
 
 ## Component Rules

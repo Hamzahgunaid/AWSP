@@ -1,146 +1,157 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import LanguageToggle from './LanguageToggle';
 import BrandLockup from '@/components/Shared/BrandLockup';
+import { MAIN_NAV, PARTNER_CTA, isNavActive } from '@/config/navigation';
 
-const NAV = [
-  { ar: 'الرئيسية',          en: 'Home',      href: '' },
-  { ar: 'عن البرنامج',        en: 'About',     href: '/about' },
-  { ar: 'مشاريعنا',           en: 'Projects',  href: '/projects' },
-  { ar: 'لوحة التحكم',        en: 'Dashboard', href: '/dashboard' },
-  { ar: 'المنتجات المعرفية',  en: 'Knowledge', href: '/knowledge' },
-  { ar: 'الأخبار',            en: 'News',      href: '/news' },
-  { ar: 'التواصل',            en: 'Contact',   href: '/contact' },
-];
+// Global shell header (Gate 2, Brief 002). White at all times.
+// Desktop (768 px and above): 82 px, lockup, menu, language toggle.
+// Mobile (below 768 px): 64 px, compact lockup, toggle and a menu button that
+// opens a full-width panel under the header. Layout rules: globals.css (.site-header).
 
-function subscribeScroll(onChange: () => void) {
-  window.addEventListener('scroll', onChange, { passive: true });
-  return () => window.removeEventListener('scroll', onChange);
-}
-const getScrolledOnDark = () => window.scrollY < window.innerHeight * 0.7;
-const getServerOnDark = () => true;
+const PANEL_ID = 'site-menu-panel';
 
 export default function SiteHeader({ locale }: { locale: string }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const isAr = locale === 'ar';
   const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
-  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 
-  const scrolledOnDark = useSyncExternalStore(subscribeScroll, getScrolledOnDark, getServerOnDark);
-  const onDark = isHome && scrolledOnDark;
+  // The panel is open only for the page it was opened on, so it closes on navigation.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
-  const isActive = (href: string) => {
-    const full = `/${locale}${href}`;
-    return href === ''
-      ? pathname === `/${locale}` || pathname === `/${locale}/`
-      : pathname.startsWith(full);
-  };
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  // On the Home hero (blue) the header is see-through blue; elsewhere light.
-  const headerBg    = onDark ? 'color-mix(in srgb, var(--blue-700) 88%, transparent)' : 'color-mix(in srgb, var(--page) 92%, transparent)';
-  const headerBorder= onDark ? 'color-mix(in srgb, var(--surface) 15%, transparent)' : 'var(--line)';
-  const linkColor   = onDark ? 'var(--blue-100)' : 'var(--text)';
-  const linkActive  = onDark ? 'var(--surface)' : 'var(--blue-700)';
-  const activeLine  = onDark ? 'var(--amber-500)' : 'var(--blue-600)';
-  const hamColor    = onDark ? 'color-mix(in srgb, var(--surface) 35%, transparent)' : 'var(--line)';
+  // Focus moves into the panel on open and back to the button on close.
+  useEffect(() => {
+    if (open) {
+      panelRef.current?.querySelector<HTMLElement>('a')?.focus();
+    } else if (panelRef.current?.contains(document.activeElement)) {
+      buttonRef.current?.focus();
+    }
+  }, [open]);
+
+  // Escape closes the panel.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenOn(null);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const close = () => setOpenOn(null);
+  const label = (item: { ar: string; en: string }) => (isAr ? item.ar : item.en);
 
   return (
     <>
-      <header style={{
-        position: 'fixed', top: 0, insetInlineStart: 0,
-        width: '100%', zIndex: 50,
-        background: headerBg,
-        backdropFilter: 'saturate(180%) blur(16px)',
-        WebkitBackdropFilter: 'saturate(180%) blur(16px)',
-        borderBottom: `1px solid ${headerBorder}`,
-        transition: 'background 300ms ease, border-color 300ms ease',
-      }}>
-        <div className="wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '74px', gap: 'clamp(12px, 3vw, 24px)' }}>
-
-          {/* Brand */}
-          <Link href={`/${locale}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
-            <span className="inline-flex md:hidden">
-              <BrandLockup locale={locale} size={40} onBlue={onDark} compact />
+      <header className="site-header">
+        <div className="wrap site-header__bar">
+          {/* Brand: links to Home */}
+          <Link href={`/${locale}`} className="site-header__brand" onClick={close}>
+            <span className="site-header__lockup-sm">
+              <BrandLockup locale={locale} size={40} compact />
             </span>
-            <span className="hidden md:inline-flex">
-              <BrandLockup locale={locale} size={52} onBlue={onDark} />
+            <span className="site-header__lockup-lg">
+              <BrandLockup locale={locale} size={52} />
             </span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex" style={{ alignItems: 'center', gap: '4px' }}>
-            {NAV.map(item => {
-              const active = isActive(item.href);
-              return (
-                <Link key={item.href} href={`/${locale}${item.href}`} style={{
-                  position: 'relative', padding: '22px 14px',
-                  fontSize: '14px', fontWeight: '500', fontFamily: ff,
-                  color: active ? linkActive : linkColor,
-                  textDecoration: 'none', transition: 'color 160ms ease',
-                }}>
-                  {isAr ? item.ar : item.en}
-                  {active && (
-                    <span style={{
-                      position: 'absolute', bottom: 0,
-                      insetInlineStart: '14px', insetInlineEnd: '14px',
-                      height: '2px', background: activeLine, borderRadius: '1px',
-                    }} />
-                  )}
-                </Link>
-              );
-            })}
+          {/* Desktop menu */}
+          <nav className="site-header__nav">
+            <ul>
+              {MAIN_NAV.map(item => {
+                const active = isNavActive(pathname, locale, item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={`/${locale}${item.href}`}
+                      aria-current={active ? 'page' : undefined}
+                      className="site-header__link"
+                      data-active={active || undefined}
+                      style={{ fontFamily: ff }}
+                    >
+                      {label(item)}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
-          {/* Right: lang + hamburger */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <LanguageToggle locale={locale} onDark={onDark} />
+          {/* End: language toggle, Partner with Us (setting), menu button (mobile) */}
+          <div className="site-header__end">
+            <LanguageToggle locale={locale} />
+            {PARTNER_CTA && (
+              <Link
+                href={`/${locale}${PARTNER_CTA.href}`}
+                className="site-header__cta"
+                style={{ fontFamily: ff }}
+              >
+                {label(PARTNER_CTA)}
+              </Link>
+            )}
             <button
-              className="md:hidden"
-              onClick={() => setMobileOpen(o => !o)}
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              style={{
-                width: '40px', height: '40px',
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                background: 'transparent', border: `1px solid ${hamColor}`,
-                borderRadius: '50%', cursor: 'pointer',
-                color: onDark ? 'var(--surface)' : 'var(--blue-700)',
-              }}
+              ref={buttonRef}
+              type="button"
+              className="site-header__menu-btn"
+              aria-expanded={open}
+              aria-controls={PANEL_ID}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpenOn(open ? null : pathname)}
             >
-              {mobileOpen
-                ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M18 6 6 18M6 6l12 12" strokeLinecap="round"/></svg>
-                : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}><path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round"/></svg>}
+              {open
+                ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" strokeLinecap="round"/></svg>
+                : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round"/></svg>}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div style={{
-          position: 'fixed', top: '74px', insetInlineStart: 0,
-          width: '100%', background: 'color-mix(in srgb, var(--page) 98%, transparent)',
-          backdropFilter: 'blur(16px)', borderBottom: '1px solid var(--line)',
-          zIndex: 49, padding: '12px 0 20px',
-        }}>
-          {NAV.map(item => (
-            <Link key={item.href} href={`/${locale}${item.href}`}
-              onClick={() => setMobileOpen(false)}
-              style={{
-                display: 'block', padding: '14px 32px', fontFamily: ff,
-                fontSize: '15px', fontWeight: '500', textDecoration: 'none',
-                color: isActive(item.href) ? 'var(--blue-700)' : 'var(--text)',
-                borderInlineStart: isActive(item.href)
-                  ? '3px solid var(--blue-600)' : '3px solid transparent',
-              }}>
-              {isAr ? item.ar : item.en}
-            </Link>
-          ))}
-        </div>
-      )}
+      {/* Mobile menu panel: full width under the header */}
+      <div id={PANEL_ID} ref={panelRef} className="site-menu-panel" hidden={!open}>
+        <nav>
+          <ul>
+            {MAIN_NAV.map(item => {
+              const active = isNavActive(pathname, locale, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={`/${locale}${item.href}`}
+                    aria-current={active ? 'page' : undefined}
+                    className="site-menu-panel__link"
+                    data-active={active || undefined}
+                    onClick={close}
+                    style={{ fontFamily: ff }}
+                  >
+                    {label(item)}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {PARTNER_CTA && (
+            <div className="wrap site-menu-panel__cta-row">
+              <Link
+                href={`/${locale}${PARTNER_CTA.href}`}
+                className="site-header__cta site-header__cta--block"
+                onClick={close}
+                style={{ fontFamily: ff }}
+              >
+                {label(PARTNER_CTA)}
+              </Link>
+            </div>
+          )}
+        </nav>
+      </div>
     </>
   );
 }

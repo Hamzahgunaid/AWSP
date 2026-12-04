@@ -1,6 +1,6 @@
 # CONTEXT.md: AWSP website, current state
 
-Last updated: 2026-12-04 (Brief 001)
+Last updated: 2026-12-04 (Brief 002)
 
 ## Current state
 
@@ -77,7 +77,7 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 ### Known risks and open issues
 - **Admin credential fallback removed (Brief 000b).** `auth.ts` now refuses admin login when `ADMIN_USERNAME`, `ADMIN_PASSWORD` or `NEXTAUTH_SECRET` is missing or blank, and logs the missing names only. The old fallback values remain in public git history: treat them as known. If any environment ever ran on them, rotate `NEXTAUTH_SECRET` and the admin password.
 - **Critical advisories in `next` and `next-auth` (fixed in Brief 000c).** Upgraded within the current major versions. xlsx removed.
-- **SiteHeader colour on resize (open, low):** the header reads the window height but updates on scroll only, not on resize.
+- **SiteHeader colour on resize (closed, Brief 002):** the header is white at all times; the scroll logic is removed.
 - **InstallPromptBanner localStorage (open, low, existing):** reads localStorage during render. `awsp-website/CLAUDE.md` asks for no localStorage in components.
 - **Authentication design (out of scope, open):** plain string comparison (not constant-time, username checked before password), password kept in plain text in an environment variable, no hashing, no rate limiting or lockout.
 - **Middleware matcher (open):** `src/proxy.ts` excludes any `/admin/login*` path, not only `/admin/login`. `/api/admin/*` routes are outside the matcher and rely on a session check in each route.
@@ -85,10 +85,10 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 - **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 001: Brand foundation. Branch `brief-001-brand-foundation`, stacked on Brief 000c (PR #31), which is stacked on Brief 000b (PR #30). Pull request to `main` opened, awaiting Technical Reviewer merge after #30 and #31. Brief 000 merged (PR #29).
+Brief 002: Global shell and navigation. Branch `brief-002-global-shell`, stacked on Brief 001 (PR #32, open). Pull request to `main` opened, awaiting Technical Reviewer merge after #32. Briefs 000b and 000c merged (PR #30, PR #31).
 
 ## Next task
-To be set by the Product Owner (page restyling briefs on the Brief 001 foundation).
+Brief 003 onwards: page briefs inside the new shell (to be issued by the Product Owner).
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -114,9 +114,18 @@ To be set by the Product Owner (page restyling briefs on the Brief 001 foundatio
 - Interim: dark navy areas use `--blue-700` (D2). Page briefs set the final backgrounds from the Gate 2 boards.
 - Open (to later briefs):
   - /admin keeps its own hard-coded old colours and font names (`Source Serif 4`, `Source Sans 3`, `Cairo`). Old token names stay as aliases for it (D1).
-  - `awsp-website/CLAUDE.md` "Colour Usage Rules" still names navy, teal and gold (D3 limited the change to two sections).
+  - `awsp-website/CLAUDE.md` "Colour Usage Rules": replaced with the Gate 2 rules in Brief 002.
   - Map category colours keep three non-brand hex values (purple, orange, grey). Contact form error red and Badge green, red and blue have no brand token.
   - Home hero text has no side padding at 375 px (inline padding overrides `.wrap`), and the phase tracker markers sit 6 px outside the viewport on mobile. Both were already there before Brief 001.
-  - The header menu button shows on desktop as well as mobile. This was already there before Brief 001.
+  - The header menu button shows on desktop as well as mobile: fixed in Brief 002.
   - The reverse mark puts the windows in the same blue as the buildings, as the brief specifies, so they do not show.
 
+### Brief 002: global shell and navigation (built, pull request open)
+- Done: white header (82 px desktop, 64 px mobile) with the colour lockup; five-item menu in Arabic and English (Home, About the Plan, Projects, Knowledge & Media Centre, Contact); accessible mobile menu panel; language toggle keeps page, query string and hash; light footer (`--blue-50`) with mission line, Quick Links, Resources, Programme Info, copyright and language link; focus ring follows each control's shape; `awsp-website/CLAUDE.md` Colour Usage Rules replaced with the Gate 2 rules.
+- Menu and setting: `src/config/navigation.ts` (one list for header, panel and footer) and `src/config/features.ts` (`investEnabled`, default false).
+- Dashboard and News are out of the menu but still reachable at their addresses. Redirects come with Briefs 004 and 006.
+- `--header-h` is 64 px on mobile and 82 px from 768 px. `AboutSubNav` follows it. Page hero paddings still use a fixed 74 px (page briefs).
+- Open:
+  - `/docs/AWSP_Development_Framework.pdf` is linked from the footer, Home and About, but the file is not in the repository (404).
+  - With `investEnabled` on, the header Partner with Us button shows from 1024 px; between 768 and 1023 px it has no room. The Invest brief should settle this.
+  - The menu button label is English in both languages ("Open menu" / "Close menu"); an Arabic label needs approved wording.

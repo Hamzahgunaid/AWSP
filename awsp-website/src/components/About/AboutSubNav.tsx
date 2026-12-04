@@ -27,7 +27,7 @@ export default function AboutSubNav({ locale }: { locale: string }) {
     setSelected(id);
     const el = document.getElementById(id);
     if (el) {
-      const offset = 74 + 52;
+      const offset = (window.matchMedia('(min-width: 768px)').matches ? 82 : 64) + 52;
       const top = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     }
@@ -36,7 +36,7 @@ export default function AboutSubNav({ locale }: { locale: string }) {
 
   return (
     <nav style={{
-      position: 'sticky', top: '74px', zIndex: 40,
+      position: 'sticky', top: 'var(--header-h)', zIndex: 40,
       background: 'color-mix(in srgb, var(--page) 95%, transparent)',
       backdropFilter: 'blur(12px)',
       borderBottom: '1px solid var(--line)',

@@ -1,93 +1,102 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import BrandLockup from '@/components/Shared/BrandLockup';
+import { MAIN_NAV } from '@/config/navigation';
+import { otherLocalePath } from './LanguageToggle';
 
-const NAV = [
-  { ar: 'الرئيسية',          en: 'Home',      href: '' },
-  { ar: 'عن البرنامج',        en: 'About',     href: '/about' },
-  { ar: 'مشاريعنا',           en: 'Projects',  href: '/projects' },
-  { ar: 'لوحة التحكم',        en: 'Dashboard', href: '/dashboard' },
-  { ar: 'المنتجات المعرفية',  en: 'Knowledge', href: '/knowledge' },
-  { ar: 'الأخبار',            en: 'News',      href: '/news' },
-  { ar: 'التواصل',            en: 'Contact',   href: '/contact' },
-];
+// Global shell footer (Gate 2, Brief 002). Light background, content already
+// on the live site only. Layout rules: globals.css (.site-footer).
+
+const FRAMEWORK_PDF = '/docs/AWSP_Development_Framework.pdf';
+const TASKFORCE_EMAIL = 'taskforce@awsp.gov.ye';
 
 export default function SiteFooter({ locale }: { locale: string }) {
+  const pathname = usePathname();
   const isAr = locale === 'ar';
   const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
+  const otherLang = isAr
+    ? { label: 'English', lang: 'en' }
+    : { label: 'العربية', lang: 'ar' };
 
   return (
-    <footer style={{
-      background: 'var(--blue-700)',
-      color: 'var(--blue-100)',
-      padding: '48px 0 28px',
-      position: 'relative',
-    }}>
-      {/* Gradient top line */}
-      <div style={{
-        position: 'absolute', top: 0, left: 0, right: 0, height: '2px',
-        background: 'linear-gradient(90deg, var(--blue-600), var(--blue-500), var(--amber-500))',
-      }} />
-
+    <footer className="site-footer" style={{ fontFamily: ff }}>
       <div className="wrap">
-        {/* Top row */}
-        <div style={{
-          display: 'flex', justifyContent: 'space-between',
-          alignItems: 'center', paddingBottom: '28px',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
-          gap: '32px', flexWrap: 'wrap',
-        }}>
-          <Link href={`/${locale}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
-            <BrandLockup locale={locale} size={44} onBlue />
-          </Link>
+        <div className="site-footer__grid">
+          {/* Column 1: lockup and mission line */}
+          <div className="site-footer__brand">
+            <Link href={`/${locale}`} className="site-footer__brand-link">
+              <BrandLockup locale={locale} size={52} />
+            </Link>
+            <p className="site-footer__mission">
+              {isAr
+                ? 'الانتقال من الاستجابة الإنسانية إلى نظام مياه وصرف صحي مستقر ومرن وتحت قيادة محلية في عدن.'
+                : "Transitioning Aden's water and sanitation sector from emergency response to a stable, resilient, and locally governed system."}
+            </p>
+          </div>
 
-          <nav style={{ display: 'flex', gap: '28px', flexWrap: 'wrap' }}>
-            {NAV.map(l => (
-              <Link key={l.href} href={`/${locale}${l.href}`}
-                style={{
-                  fontFamily: ff, fontSize: '13.5px', fontWeight: '500',
-                  color: 'var(--blue-100)', textDecoration: 'none',
-                  transition: 'color 160ms ease',
-                }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--surface)'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--blue-100)'}
-              >
-                {isAr ? l.ar : l.en}
-              </Link>
-            ))}
+          {/* Quick Links: the main menu */}
+          <nav className="site-footer__col" aria-labelledby="footer-quicklinks">
+            <h2 id="footer-quicklinks" className="site-footer__heading">
+              {isAr ? 'روابط سريعة' : 'Quick Links'}
+            </h2>
+            <ul>
+              {MAIN_NAV.map(item => (
+                <li key={item.href}>
+                  <Link href={`/${locale}${item.href}`} className="site-footer__link">
+                    {isAr ? item.ar : item.en}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
+
+          {/* Resources */}
+          <div className="site-footer__col">
+            <h2 className="site-footer__heading">{isAr ? 'الموارد' : 'Resources'}</h2>
+            <ul>
+              <li>
+                <a href={FRAMEWORK_PDF} download className="site-footer__link">
+                  {isAr ? 'تحميل إطار AWSP (PDF)' : 'Download AWSP Framework (PDF)'}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Programme Info: contact details already on the live site */}
+          <div className="site-footer__col">
+            <h2 className="site-footer__heading">{isAr ? 'عن البرنامج' : 'Programme Info'}</h2>
+            <address className="site-footer__address">
+              <span className="site-footer__strong">{isAr ? 'فريق عمل AWSP' : 'AWSP Taskforce'}</span>
+              <a href={`mailto:${TASKFORCE_EMAIL}`} className="site-footer__link" dir="ltr">
+                {TASKFORCE_EMAIL}
+              </a>
+              <span>
+                {isAr
+                  ? 'وزارة المياه والبيئة، عدن، الجمهورية اليمنية'
+                  : 'Ministry of Water and Environment, Aden, Republic of Yemen'}
+              </span>
+            </address>
+          </div>
         </div>
 
-        {/* Bottom row */}
-        <div style={{
-          paddingTop: '24px',
-          display: 'flex', justifyContent: 'space-between',
-          alignItems: 'center', fontSize: '12.5px',
-          color: 'var(--blue-100)',
-          flexWrap: 'wrap', gap: '14px',
-        }}>
-          <span style={{ fontFamily: ff }}>
+        {/* Bottom row: copyright and language link */}
+        <div className="site-footer__bottom">
+          <span>
             {isAr
               ? '© ٢٠٢٥ وزارة المياه والبيئة، الجمهورية اليمنية'
               : '© 2025 Ministry of Water and Environment, Republic of Yemen'}
           </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <a href="mailto:taskforce@awsp.gov.ye"
-              style={{ fontFamily: ff, color: 'var(--blue-100)', textDecoration: 'none' }}>
-              taskforce@awsp.gov.ye
-            </a>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <a href="/docs/AWSP_Development_Framework.pdf" download
-              style={{ fontFamily: ff, color: 'var(--blue-100)', textDecoration: 'none' }}>
-              Framework PDF
-            </a>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <Link href={`/${locale}/news`}
-              style={{ fontFamily: ff, color: 'var(--blue-100)', textDecoration: 'none' }}>
-              Press Kit
-            </Link>
-          </span>
+          <Link
+            href={otherLocalePath(pathname, locale)}
+            hrefLang={otherLang.lang}
+            lang={otherLang.lang}
+            className="site-footer__link"
+            style={{ fontFamily: otherLang.lang === 'ar' ? 'var(--font-ar)' : 'var(--font-en)' }}
+          >
+            {otherLang.label}
+          </Link>
         </div>
       </div>
     </footer>
