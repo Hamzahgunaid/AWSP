@@ -324,6 +324,8 @@ html[dir='rtl'] .lead { font-family: var(--font-ar); }
 @media (min-width: 768px) {
   :root { --header-h: 82px; }
 }
+/* In-page anchors stop below the fixed header. */
+html { scroll-padding-top: var(--header-h); }
 
 /* Header: white at all times, 1 px bottom line. */
 .site-header {
@@ -426,6 +428,8 @@ html[dir='rtl'] .lead { font-family: var(--font-ar); }
   color: var(--text); text-decoration: none;
 }
 .site-menu-panel__link:hover { background: var(--blue-50); }
+/* The panel scrolls, so draw the focus ring inside the row where it cannot be clipped. */
+.site-menu-panel__link:focus-visible { outline-offset: -3px; box-shadow: none; }
 .site-menu-panel__link[data-active] {
   color: var(--blue-700); font-weight: 600;
   border-inline-start-color: var(--amber-500);
