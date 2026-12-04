@@ -50,8 +50,8 @@ export default function SiteFooter({ locale }: { locale: string }) {
                   color: 'var(--blue-100)', textDecoration: 'none',
                   transition: 'color 160ms ease',
                 }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--blue-300)'}
-                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.7)'}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--surface)'}
+                onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'var(--blue-100)'}
               >
                 {isAr ? l.ar : l.en}
               </Link>

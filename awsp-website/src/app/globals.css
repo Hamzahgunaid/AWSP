@@ -275,6 +275,8 @@ html[dir='rtl'] .lead { font-family: var(--font-ar); }
 :focus-visible {
   outline: 2px solid var(--blue-700);
   outline-offset: 2px; border-radius: 4px;
+  /* White halo keeps the ring visible on blue areas as well as light ones. */
+  box-shadow: 0 0 0 4px var(--surface);
 }
 
 /* Dashboard grid spans */
