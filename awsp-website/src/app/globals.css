@@ -92,7 +92,7 @@
   --maxw-narrow: 980px;
   --container-padding: clamp(1rem, 4vw, 2rem);
   --gutter: var(--container-padding);
-  --header-h: 74px;
+  --header-h: 64px; /* 82px from 768px: see the media query after :root */
 
   /* Fluid type scale */
   --fs-hero: clamp(1.75rem, 5vw + 1rem, 3.25rem);
@@ -276,8 +276,10 @@ html[dir='rtl'] .lead { font-family: var(--font-ar); }
 [dir='rtl'] .icon-dir { transform: scaleX(-1); }
 
 :focus-visible {
+  /* No border-radius here: the outline follows each control's own shape
+     (rounded on pills and buttons, square on plain links). */
   outline: 2px solid var(--blue-700);
-  outline-offset: 2px; border-radius: 4px;
+  outline-offset: 2px;
   /* White halo keeps the ring visible on blue areas as well as light ones. */
   box-shadow: 0 0 0 4px var(--surface);
 }
@@ -316,4 +318,211 @@ html[dir='rtl'] .lead { font-family: var(--font-ar); }
 }
 @media (max-width: 480px) {
   .stack-mobile-sm { grid-template-columns: 1fr !important; }
+}
+
+/* ── Global shell (Gate 2, Brief 002) ─────────────────────────── */
+@media (min-width: 768px) {
+  :root { --header-h: 82px; }
+}
+/* In-page anchors stop below the fixed header. */
+html { scroll-padding-top: var(--header-h); }
+
+/* Header: white at all times, 1 px bottom line. */
+.site-header {
+  position: fixed; top: 0; inset-inline: 0; z-index: 50;
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.site-header__bar {
+  height: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+}
+.site-header__brand {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  text-decoration: none; border-radius: var(--radius-sm);
+}
+.site-header__lockup-sm { display: inline-flex; }
+.site-header__lockup-lg { display: none; }
+
+.site-header__nav { display: none; height: 100%; min-width: 0; }
+.site-header__nav ul {
+  display: flex; align-items: stretch; height: 100%; min-width: 0;
+  margin: 0; padding: 0; list-style: none;
+}
+.site-header__link {
+  position: relative;
+  display: flex; align-items: center; height: 100%;
+  padding: 0 12px;
+  font-size: 15px; font-weight: 500; line-height: 1.25;
+  color: var(--text); text-decoration: none; text-align: center;
+  /* Labels stay on one line while there is room; at the narrowest desktop
+     widths a long label wraps onto two lines instead of overflowing. */
+  text-wrap: balance;
+  transition: color 160ms ease;
+}
+.site-header__nav li { display: flex; }
+.site-header__link:hover { color: var(--blue-700); }
+/* Links fill the header height: draw the focus ring inside them. */
+.site-header__link:focus-visible { outline-offset: -4px; box-shadow: none; border-radius: var(--radius-sm); }
+.site-header__link[data-active] { color: var(--blue-700); font-weight: 600; }
+.site-header__link[data-active]::after {
+  content: ''; position: absolute; bottom: 0; inset-inline: 12px;
+  height: 3px; background: var(--amber-500); border-radius: 2px 2px 0 0;
+}
+
+.site-header__end { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* Partner with Us (investEnabled): Blue 700 button, white text. */
+.site-header__cta {
+  display: none; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 18px;
+  background: var(--blue-700); color: var(--surface);
+  border-radius: var(--radius-pill);
+  font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.site-header__cta:hover { background: color-mix(in srgb, var(--blue-700) 88%, var(--text)); }
+.site-header__cta--block { display: flex; width: 100%; min-height: 48px; }
+
+.site-header__menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--surface); color: var(--blue-700);
+  border: 1px solid var(--line); border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+.site-header__menu-btn:hover { background: var(--blue-50); }
+
+/* Skip link: off screen until focused, then shown above the header (D5). */
+.skip-link {
+  position: absolute; top: 8px; inset-inline-start: 8px; z-index: 100;
+  display: inline-flex; align-items: center;
+  padding: 0 18px; min-height: 44px;
+  background: var(--blue-700); color: var(--surface);
+  border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus, .skip-link:focus-visible { transform: none; }
+main:focus, main:focus-visible { outline: none; box-shadow: none; }
+
+.lang-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; min-width: 44px; padding: 0 14px; flex-shrink: 0;
+  font-family: var(--font-en); font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-pill);
+  cursor: pointer; transition: background 160ms ease;
+}
+.lang-toggle:hover { background: var(--blue-50); }
+
+/* Narrow phones (360 px): tighter spacing so the compact lockup, toggle and
+   menu button fit inside the page margins in both languages. */
+@media (max-width: 399px) {
+  .site-header__bar { gap: 8px; }
+  .site-header__end { gap: 6px; }
+  .lang-toggle { padding: 0 9px; gap: 4px; letter-spacing: 0.02em; }
+}
+
+/* Mobile menu panel: full width under the header, one item per row. */
+.site-menu-panel {
+  position: fixed; top: var(--header-h); inset-inline: 0; z-index: 49;
+  max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 10%, transparent);
+  padding: 8px 0 16px;
+}
+.site-menu-panel ul { margin: 0; padding: 0; list-style: none; }
+.site-menu-panel__link {
+  display: flex; align-items: center; min-height: 48px;
+  padding: 0 var(--gutter);
+  border-inline-start: 3px solid transparent;
+  font-size: 16px; font-weight: 500;
+  color: var(--text); text-decoration: none;
+}
+.site-menu-panel__link:hover { background: var(--blue-50); }
+/* The panel scrolls, so draw the focus ring inside the row where it cannot be clipped. */
+.site-menu-panel__link:focus-visible { outline-offset: -3px; box-shadow: none; }
+.site-menu-panel__link[data-active] {
+  color: var(--blue-700); font-weight: 600;
+  border-inline-start-color: var(--amber-500);
+  background: var(--blue-50);
+}
+.site-menu-panel__cta-row { padding-top: 12px; }
+
+@media (min-width: 768px) {
+  .site-header__bar { gap: 16px; }
+  .site-header__nav { display: block; }
+  .site-header__menu-btn { display: none; }
+  .site-menu-panel { display: none !important; }
+}
+/* Tablet widths: tighter items so the menu stays on one row. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .site-header__link { padding: 0 8px; font-size: 14px; }
+  .site-header__link[data-active]::after { inset-inline: 8px; }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .site-header__link { padding: 0 6px; font-size: 13px; }
+  .site-header__link[data-active]::after { inset-inline: 6px; }
+}
+/* Partner with Us in the header from 1024 px (below 768 px it is in the menu
+   panel). Between 768 and 1023 px the header has no room for it. */
+@media (min-width: 1024px) {
+  .site-header__cta { display: inline-flex; }
+  .site-header__cta--block { display: flex; }
+}
+/* Lockup: compact 40 px below 1024 px, full 52 px from 1024 px (Product Owner, D7). */
+@media (min-width: 1024px) {
+  .site-header__lockup-sm { display: none; }
+  .site-header__lockup-lg { display: inline-flex; }
+}
+
+
+/* Footer: Blue 50 background, Text, Blue 700 links. Columns stack on mobile. */
+.site-footer {
+  background: var(--blue-50);
+  color: var(--text);
+  border-top: 1px solid var(--line);
+  padding: 56px 0 24px;
+  font-size: 15px; line-height: 1.6;
+}
+.site-footer__grid {
+  display: grid; grid-template-columns: 1fr; gap: 32px;
+  padding-bottom: 32px;
+}
+.site-footer__brand-link {
+  display: inline-flex; text-decoration: none; border-radius: var(--radius-sm);
+}
+.site-footer__mission { margin: 16px 0 0; max-width: 38ch; color: var(--text); }
+.site-footer__heading {
+  margin: 0 0 12px;
+  font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--text);
+}
+.site-footer__col ul { margin: 0; padding: 0; list-style: none; }
+.site-footer__link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--blue-700); font-weight: 500;
+  text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 160ms ease;
+}
+.site-footer__link:hover { text-decoration-color: currentColor; }
+.site-footer__address {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  font-style: normal;
+}
+.site-footer__strong { font-weight: 600; }
+.site-footer__bottom {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: 14px; color: var(--text-muted);
+}
+@media (min-width: 768px) {
+  .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+}
+@media (min-width: 1100px) {
+  .site-footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 48px; }
 }

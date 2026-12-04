@@ -2,44 +2,41 @@
 
 import { useRouter, usePathname } from 'next/navigation';
 
-export default function LanguageToggle({
-  locale,
-  onDark = false,
-}: {
-  locale: string;
-  onDark?: boolean;
-}) {
+/** Path of the same page in the other language: swaps only the leading locale segment. */
+export function otherLocalePath(pathname: string, locale: string): string {
+  const next = locale === 'ar' ? 'en' : 'ar';
+  const swapped = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${next}`);
+  return swapped === pathname ? `/${next}` : swapped;
+}
+
+/** Same page in the other language with the current query string and hash (browser only). */
+export function otherLocaleUrl(pathname: string, locale: string): string {
+  const { search, hash } = window.location;
+  return `${otherLocalePath(pathname, locale)}${search}${hash}`;
+}
+
+export default function LanguageToggle({ locale }: { locale: string }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const toggle = () => {
-    const next = locale === 'ar' ? 'en' : 'ar';
-    router.push(pathname.replace(`/${locale}`, `/${next}`));
-  };
+  // Keeps the current page, its query string and hash (Brief 002, scope item 1).
+  const toggle = () => router.push(otherLocaleUrl(pathname, locale));
 
   return (
     <button
+      type="button"
       onClick={toggle}
-      aria-label={locale === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: '6px',
-        padding: '8px 14px', fontSize: '13px', fontWeight: '600',
-        letterSpacing: '0.06em', cursor: 'pointer',
-        transition: 'all 160ms ease',
-        color: onDark ? 'var(--surface)' : 'var(--blue-700)',
-        border: `1px solid ${onDark ? 'color-mix(in srgb, var(--surface) 40%, transparent)' : 'var(--line)'}`,
-        borderRadius: 'var(--radius-pill)', background: 'transparent',
-        fontFamily: 'inherit',
-      }}
-      onMouseEnter={e => (e.currentTarget as HTMLElement).style.background =
-        onDark ? 'color-mix(in srgb, var(--surface) 12%, transparent)' : 'var(--blue-50)'}
-      onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = 'transparent'}
+      // Arabic pages: Arabic name (Product Owner, D4). English pages: name unchanged
+      // from Brief 001; it is Arabic, so it carries lang="ar".
+      aria-label={locale === 'ar' ? 'التبديل إلى الإنجليزية' : 'التبديل إلى العربية'}
+      lang="ar"
+      className="lang-toggle"
     >
-      <span style={{ color: locale === 'ar'
-        ? (onDark ? 'var(--amber-100)' : 'var(--blue-700)') : 'inherit' }}>AR</span>
-      <span style={{ opacity: 0.4 }}>|</span>
-      <span style={{ color: locale === 'en'
-        ? (onDark ? 'var(--amber-100)' : 'var(--blue-700)') : 'inherit' }}>EN</span>
+      <span lang="en" style={{ display: 'contents' }}>
+        <span style={{ color: locale === 'ar' ? 'var(--blue-700)' : 'var(--text-muted)' }}>AR</span>
+        <span aria-hidden="true" style={{ color: 'var(--line)' }}>|</span>
+        <span style={{ color: locale === 'en' ? 'var(--blue-700)' : 'var(--text-muted)' }}>EN</span>
+      </span>
     </button>
   );
 }

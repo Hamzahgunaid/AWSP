@@ -1,5 +1,7 @@
 import BrandMark, { BRAND_ALT } from './BrandMark';
 
+const BRAND_ALT_AR = 'خطة قطاع المياه في عدن — AWSP';
+
 // Logo lockup (Gate 2, Brief 001): mark, 1 px vertical divider, then the name.
 // Divider: 70% of the mark height, spacing 27% of the mark height each side
 // (14 px at 52 px). EN: mark on the left. AR: mark on the right (follows the
@@ -29,7 +31,8 @@ export default function BrandLockup({ locale, size = 52, onBlue = false, compact
   return (
     <span
       role="img"
-      aria-label={BRAND_ALT}
+      // Arabic pages: Arabic name (Product Owner, Brief 002 D4).
+      aria-label={isAr ? BRAND_ALT_AR : BRAND_ALT}
       style={{ display: 'inline-flex', alignItems: 'center', gap, flexShrink: 0 }}
     >
       <BrandMark size={size} variant={onBlue ? 'reverse' : 'colour'} decorative />
