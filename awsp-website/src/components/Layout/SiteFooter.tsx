@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import BrandLockup from '@/components/Shared/BrandLockup';
 import { MAIN_NAV } from '@/config/navigation';
-import { otherLocalePath } from './LanguageToggle';
+import { otherLocalePath, otherLocaleUrl } from './LanguageToggle';
 
 // Global shell footer (Gate 2, Brief 002). Light background, content already
 // on the live site only. Layout rules: globals.css (.site-footer).
@@ -14,6 +14,7 @@ const TASKFORCE_EMAIL = 'taskforce@awsp.gov.ye';
 
 export default function SiteFooter({ locale }: { locale: string }) {
   const pathname = usePathname();
+  const router = useRouter();
   const isAr = locale === 'ar';
   const ff = isAr ? 'var(--font-ar)' : 'var(--font-en)';
   const otherLang = isAr
@@ -88,15 +89,24 @@ export default function SiteFooter({ locale }: { locale: string }) {
               ? '© ٢٠٢٥ وزارة المياه والبيئة، الجمهورية اليمنية'
               : '© 2025 Ministry of Water and Environment, Republic of Yemen'}
           </span>
-          <Link
+          {/* Keeps the query string and hash, like the header toggle. The href is
+              refreshed on hover and focus so "open in new tab" keeps them too. */}
+          <a
             href={otherLocalePath(pathname, locale)}
             hrefLang={otherLang.lang}
             lang={otherLang.lang}
             className="site-footer__link"
             style={{ fontFamily: otherLang.lang === 'ar' ? 'var(--font-ar)' : 'var(--font-en)' }}
+            onMouseEnter={e => { e.currentTarget.href = otherLocaleUrl(pathname, locale); }}
+            onFocus={e => { e.currentTarget.href = otherLocaleUrl(pathname, locale); }}
+            onClick={e => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              router.push(otherLocaleUrl(pathname, locale));
+            }}
           >
             {otherLang.label}
-          </Link>
+          </a>
         </div>
       </div>
     </footer>

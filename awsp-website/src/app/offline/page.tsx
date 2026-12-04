@@ -23,7 +23,7 @@ export default function OfflinePage() {
           Please check your connection and try again.
         </p>
       </div>
-      <div dir="rtl" style={{ borderTop: '1px solid var(--line)', paddingTop: '20px', marginTop: '4px' }}>
+      <div dir="rtl" lang="ar" style={{ borderTop: '1px solid var(--line)', paddingTop: '20px', marginTop: '4px' }}>
         <h2 style={{
           fontFamily: 'var(--font-ar)', fontSize: 'clamp(1.2rem, 3.5vw, 1.5rem)',
           fontWeight: 600, color: 'var(--text)', margin: '0 0 8px',

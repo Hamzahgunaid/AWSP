@@ -109,7 +109,9 @@ export default function SiteHeader({ locale }: { locale: string }) {
               className="site-header__menu-btn"
               aria-expanded={open}
               aria-controls={PANEL_ID}
-              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-label={isAr
+                ? (open ? 'إغلاق القائمة' : 'فتح القائمة')
+                : (open ? 'Close menu' : 'Open menu')}
               onClick={() => setOpenOn(open ? null : pathname)}
             >
               {open

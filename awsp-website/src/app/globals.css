@@ -394,6 +394,19 @@ html { scroll-padding-top: var(--header-h); }
 }
 .site-header__menu-btn:hover { background: var(--blue-50); }
 
+/* Skip link: off screen until focused, then shown above the header (D5). */
+.skip-link {
+  position: absolute; top: 8px; inset-inline-start: 8px; z-index: 100;
+  display: inline-flex; align-items: center;
+  padding: 0 18px; min-height: 44px;
+  background: var(--blue-700); color: var(--surface);
+  border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus, .skip-link:focus-visible { transform: none; }
+main:focus { outline: none; }
+
 .lang-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 44px; min-width: 44px; padding: 0 14px; flex-shrink: 0;
@@ -460,7 +473,8 @@ html { scroll-padding-top: var(--header-h); }
   .site-header__cta { display: inline-flex; }
   .site-header__cta--block { display: flex; }
 }
-@media (min-width: 768px) {
+/* Lockup: compact 40 px below 1024 px, full 52 px from 1024 px (Product Owner, D7). */
+@media (min-width: 1024px) {
   .site-header__lockup-sm { display: none; }
   .site-header__lockup-lg { display: inline-flex; }
 }

@@ -125,7 +125,7 @@ Brief 003 onwards: page briefs inside the new shell (to be issued by the Product
 - Menu and setting: `src/config/navigation.ts` (one list for header, panel and footer) and `src/config/features.ts` (`investEnabled`, default false).
 - Dashboard and News are out of the menu but still reachable at their addresses. Redirects come with Briefs 004 and 006.
 - `--header-h` is 64 px on mobile and 82 px from 768 px. `AboutSubNav` follows it. Page hero paddings still use a fixed 74 px (page briefs).
+- Product Owner decisions D1 to D7 (2026-12-05) are recorded in the brief: Arabic accessible names on Arabic pages with `lang` attributes; skip link on every page; compact 40 px lockup from 768 to 1023 px, 52 px from 1024 px; footer language link keeps the query string and hash.
 - Open:
-  - `/docs/AWSP_Development_Framework.pdf` is linked from the footer, Home and About, but the file is not in the repository (404).
-  - With `investEnabled` on, the header Partner with Us button shows from 1024 px; between 768 and 1023 px it has no room. The Invest brief should settle this.
-  - The menu button label is English in both languages ("Open menu" / "Close menu"); an Arabic label needs approved wording.
+  - `/docs/` files are not in the repository, so these links return 404: `AWSP_Development_Framework.pdf` (footer, Home, About, Knowledge), `2025_04_30_Vol_A_Diagnostic_Study_Summary_Report_and_Roadmap_Arabic_Final.pdf` and `AWSP_Website_Specification_v1_2.pdf` (Knowledge, from `src/data/documents.json`). The Product Owner supplies the Framework PDF (D2).
+  - With `investEnabled` on, the header Partner with Us button shows from 1024 px; between 768 and 1023 px it has no room. Settled in the Invest brief (D6).

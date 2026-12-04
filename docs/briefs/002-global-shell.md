@@ -78,3 +78,15 @@ Out:
 ## Report back format
 - Plan summary before building
 - After completion: files changed, checks with results, each acceptance criterion with evidence, review findings, open issues, pull request link, screenshots as listed in AC 10, and the Vercel preview link
+
+## Decisions after the report
+Product Owner, 2026-12-05.
+
+- **D1. Mission line.** Accepted: the footer uses the Home hero line already on the site, in both languages.
+- **D2. Framework PDF.** Option A: the Product Owner supplies `awsp-website/public/docs/AWSP_Development_Framework.pdf` on this branch. Check that the footer, Home and About links return 200. Check every other `/docs/` link on the site and list any that still return 404, without fixing them.
+- **D3. New labels.** Approved: "الموارد" (Resources heading), "English" and "العربية" (footer language link).
+- **D4. Accessible names on Arabic pages.** Approved: menu button "فتح القائمة" / "إغلاق القائمة"; language toggle "التبديل إلى الإنجليزية"; lockup "خطة قطاع المياه في عدن — AWSP". On English pages the toggle name stays English. Add `lang` attributes wherever a name or label is in the other language.
+- **D5. Skip link.** Approved: a skip link as the first focusable element on every page, "Skip to main content" / "الانتقال إلى المحتوى الرئيسي", visible on focus, targeting the main element.
+- **D6. Partner with Us at 768 to 1023 px.** Option A: settled in the Invest brief.
+- **D7. Tablet lockup.** Option B: the compact 40 px lockup from 768 to 1023 px; the full 52 px lockup from 1024 px.
+- **Also.** The footer language link keeps the query string and hash, like the header toggle.

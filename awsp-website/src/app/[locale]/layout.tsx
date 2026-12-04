@@ -51,8 +51,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={isAr ? 'rtl' : 'ltr'} className={fontVariables} suppressHydrationWarning>
       <body>
+        {/* Skip link: first focusable element, visible on focus (Brief 002, D5). */}
+        <a href="#main-content" className="skip-link">
+          {isAr ? 'الانتقال إلى المحتوى الرئيسي' : 'Skip to main content'}
+        </a>
         <SiteHeader locale={locale} />
-        <main style={{ paddingTop: 'var(--header-h)', minHeight: '100vh' }}>
+        <main id="main-content" tabIndex={-1} style={{ paddingTop: 'var(--header-h)', minHeight: '100vh' }}>
           {children}
         </main>
         <SiteFooter locale={locale} />
