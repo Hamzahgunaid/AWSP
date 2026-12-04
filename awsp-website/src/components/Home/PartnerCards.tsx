@@ -2,7 +2,7 @@
 
 import partnersData from '@/data/partners.json';
 
-const ROLE_COLORS = ['var(--blue-700)', 'var(--blue-600)', 'var(--amber-500)'];
+const ROLE_COLORS = ['var(--blue-700)', 'var(--blue-700)', 'var(--amber-text)'];
 const TOP_COLORS  = ['var(--blue-600)', 'var(--blue-500)', 'var(--amber-500)'];
 const LINKS = [
   { en: 'Visit MWE',          ar: 'زيارة موقع الوزارة' },

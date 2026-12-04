@@ -77,7 +77,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 ├── scripts/               rule-check.sh, run-tests.sh, check-allowlist.sh,
 │                          audit-check.mjs
 └── awsp-website/          Next.js app
-    ├── public/            icons/, images/, data/aden-districts.geojson,
+    ├── public/            brand/, icons/, images/, data/aden-districts.geojson,
     │                      locales/{ar,en}/common.json, manifest.json, sw.js
     └── src/
         ├── app/
@@ -87,7 +87,8 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
         │   │              knowledge, partners
         │   ├── api/       admin/ (news, knowledge, phases), auth/[...nextauth]
         │   ├── offline/   PWA offline page
-        │   ├── globals.css   live design tokens and global styles
+        │   ├── globals.css   brand tokens and global styles
+        │   ├── fonts.ts   Vazirmatn and Public Sans (next/font)
         │   └── page.tsx   redirects / to /ar
         ├── components/    About, Admin, Contact, Dashboard, Home, Layout,
         │                  Projects, PWA, Shared
@@ -132,7 +133,7 @@ Agent files: `.claude/agents/<name>.md`. Keep this table and the files identical
 
 ### Brand
 - Brand tokens come from the Gate 2 design approval (`docs/decisions/`), applied through `globals.css`.
-- Brief 001 (Brand foundation) introduces the Gate 2 tokens. Until then, existing colours stay as they are. Do not add new ones.
+- Brief 001 (Brand foundation) introduced the Gate 2 tokens. Use them in new code. The legacy token names in `globals.css` are aliases for /admin only. Do not add new colours.
 
 ## 7. Security
 - **Level: L2 Sensitive.** The site shows Taskforce member profiles.

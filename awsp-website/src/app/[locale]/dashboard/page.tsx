@@ -389,12 +389,12 @@ export default function DashboardPage() {
                   <span style={{ color: 'var(--line)' }}>·</span>
                   {[
                     { color: 'var(--blue-700)', label: isAr ? '٣٠+' : '30+' },
-                    { color: 'var(--blue-600)', label: isAr ? '٢٥–٢٩' : '25–29' },
+                    { color: 'var(--blue-300)', label: isAr ? '٢٥–٢٩' : '25–29' },
                     { color: 'var(--amber-500)', label: isAr ? '٢٠–٢٤' : '20–24' },
-                    { color: 'var(--blue-500)', label: isAr ? 'أقل من ٢٠' : 'Under 20' },
+                    { color: 'var(--blue-100)', label: isAr ? 'أقل من ٢٠' : 'Under 20' },
                   ].map(s => (
                     <span key={s.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: s.color, display: 'inline-block' }} />
+                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: s.color, border: '1px solid var(--blue-700)', display: 'inline-block' }} />
                       {s.label}
                     </span>
                   ))}

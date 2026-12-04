@@ -11,9 +11,9 @@ const CATEGORIES = [
 ];
 
 const CAT_COLORS: Record<string, string> = {
-  milestone: 'var(--amber-500)',
+  milestone: 'var(--amber-text)',
   event:     'var(--blue-700)',
-  update:    'var(--blue-600)',
+  update:    'var(--blue-700)',
 };
 
 export default function NewsPage({

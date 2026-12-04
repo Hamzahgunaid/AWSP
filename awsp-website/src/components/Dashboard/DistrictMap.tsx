@@ -81,18 +81,19 @@ export default function DistrictMap({
       // Bubble colour — teal for water/high, sand for sanitation/medium, blue for infra/low
       const bubbleColor =
         d.count >= 30 ? 'var(--blue-700)' :
-        d.count >= 25 ? 'var(--blue-600)' :
+        d.count >= 25 ? 'var(--blue-300)' :
         d.count >= 20 ? 'var(--amber-500)' :
-        'var(--blue-500)';
+        'var(--blue-100)';
 
-      const textColor = d.count >= 20 && d.count < 25 ? 'var(--text)' : 'var(--surface)';
+      // White labels only on solid --blue-700; dark text on the lighter fills (WCAG AA).
+      const textColor = d.count >= 30 ? 'var(--surface)' : 'var(--text)';
 
       // Create circle marker
       const circle = L.circleMarker([d.lat, d.lng], {
         radius,
         fillColor: cssVar(bubbleColor),
-        fillOpacity: 0.78,
-        color: cssVar('var(--surface)'),
+        fillOpacity: 1,
+        color: cssVar('var(--blue-700)'),
         weight: 1.5,
       });
 
@@ -250,9 +251,9 @@ export default function DistrictMap({
       if (typeof circle.setStyle !== 'function') return;
       const isHovered = hoveredDistrict === name;
       circle.setStyle({
-        fillOpacity: isHovered ? 0.9 : 0.75,
+        fillOpacity: 1,
         weight: isHovered ? 3 : 1.5,
-        color: cssVar(isHovered ? 'var(--text)' : 'var(--surface)'),
+        color: cssVar(isHovered ? 'var(--text)' : 'var(--blue-700)'),
       });
       if (isHovered && typeof circle.bringToFront === 'function') {
         circle.bringToFront();

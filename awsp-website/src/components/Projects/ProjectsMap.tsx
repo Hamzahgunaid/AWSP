@@ -15,7 +15,7 @@ const INTERVENTION_COLORS: Record<string, string> = {
   'Vehicles & Equipment':        'var(--blue-300)',
   'Energy Sources':              '#F39C12',
   'Consultancies & Studies':     '#95A5A6',
-  'Operations Management':       'var(--line)',
+  'Operations Management':       'var(--text-muted)',
 };
 const DEFAULT_COLOR = 'var(--blue-300)';
 

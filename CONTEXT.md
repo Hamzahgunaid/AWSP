@@ -1,6 +1,6 @@
 # CONTEXT.md: AWSP website, current state
 
-Last updated: 2026-12-04 (Brief 000c)
+Last updated: 2026-12-04 (Brief 001)
 
 ## Current state
 
@@ -61,7 +61,7 @@ API:
 | Full lint `npm run lint` | 4 errors, 10 warnings | 0 errors, 6 warnings | Yes (CI). Stop hook lints changed files only. |
 | Audit, high and above (`scripts/audit-check.mjs`) | 3 critical, 9 high, 10 moderate, 1 low | 0 critical, 0 high, 8 moderate, 1 low | Yes (CI), no exceptions |
 
-Remaining lint warnings: 6 x `@next/next/no-img-element` (offline page, PartnerCards, SiteFooter, SiteHeader, InstallPromptBanner, LogoImage). Left as they are: moving to `next/image` risks a visual change.
+Remaining lint warnings: 2 x `@next/next/no-img-element` (PartnerCards, LogoImage: partner logos). Brief 000c left 6; Brief 001 removed 4 by drawing the new mark inline (header, footer, offline page, install banner).
 
 xlsx removed (Product Owner decision, option A, 2026-12-04). It was installed but not imported by any file. The audit gate has no exceptions. The Projects "Export to Excel" feature will choose its method (library or CSV) in a later brief. No export feature exists in the current code.
 

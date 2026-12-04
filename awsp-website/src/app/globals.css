@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Exposes the :root brand tokens to Tailwind utilities. Entries that share a
+     name with a :root token (radii, fonts) resolve to the unlayered :root value
+     or the next/font class on <html>, which take precedence over the theme layer. */
   --color-blue-700: var(--blue-700);
   --color-blue-600: var(--blue-600);
   --color-blue-500: var(--blue-500);
