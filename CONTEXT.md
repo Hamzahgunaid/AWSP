@@ -1,20 +1,20 @@
 # CONTEXT.md: AWSP website, current state
 
-Last updated: 2026-12-04 (Brief 000b)
+Last updated: 2026-12-04 (Brief 000c)
 
 ## Current state
 
 ### Stack
-- Next.js 16.2.6 (App Router, TypeScript), React 19.2.4.
+- Next.js 16.4.5 (App Router, TypeScript), React 19.2.4. next-auth 4.24.15, zod 4.6.6, eslint-config-next 16.4.5 (Brief 000c).
 - Tailwind CSS v4 with CSS custom properties. Live tokens in `awsp-website/src/app/globals.css`. `src/styles/tokens.css` holds an older token set and is not imported.
-- Leaflet 1.9.4 and React-Leaflet (dynamic import). Leaflet CSS loaded from unpkg.com.
+- Leaflet 1.9.4 and React-Leaflet (dynamic import). Leaflet CSS imported from the leaflet package (Brief 000c).
 - Recharts installed, not used by any file.
 - next-auth v4 (credentials) protecting /admin through `src/proxy.ts`.
 - JSON file-based CMS in `src/data/`, written by `/api/admin/*`.
 - Contact by `mailto:` link. No email service on this branch.
 - PWA: hand-written `public/sw.js`, `public/manifest.json`, install banner. No next-pwa.
 - Google Fonts by CSS `@import`.
-- External assets at runtime: CARTO basemap tiles, Unsplash photos (hot-linked), Leaflet CSS from unpkg.com.
+- External assets at runtime: CARTO basemap tiles, Unsplash photos (hot-linked).
 - Hosting: Vercel (region fra1 in `awsp-website/vercel.json`).
 
 ### Routes found
@@ -52,27 +52,21 @@ API:
 - `ADMIN_USERNAME`
 - `ADMIN_PASSWORD`
 
-### Baseline check results (2026-12-04, before any change)
-| Check | Result | Blocking |
-|---|---|---|
-| Typecheck `npx tsc --noEmit` | Pass | Yes (CI, Stop hook) |
-| Build `npm run build` | Pass | Yes (CI) |
-| Full lint `npm run lint` | **Fail: 4 errors, 10 warnings** | Not yet (CI reports only). Stop hook lints changed files only. |
-| `npm audit --audit-level=high` | **Fail: 3 critical, 9 high, 10 moderate, 1 low** | Not yet (CI reports only) |
+### Check results (Brief 000c, 2026-12-04)
+| Check | Before (baseline) | After Brief 000c | Blocking |
+|---|---|---|---|
+| Typecheck `npx tsc --noEmit` | Pass | Pass | Yes (CI, Stop hook) |
+| Build `npm run build` | Pass | Pass | Yes (CI) |
+| Full lint `npm run lint` | 4 errors, 10 warnings | 0 errors, 6 warnings | Yes (CI). Stop hook lints changed files only. |
+| Audit, high and above (`scripts/audit-check.mjs`) | 3 critical, 9 high, 10 moderate, 1 low | 0 critical, 0 high, 8 moderate, 1 low | Yes (CI), no exceptions |
 
-Lint errors:
-- `src/components/About/AboutSubNav.tsx:19` setState called synchronously in an effect
-- `src/components/Dashboard/DistrictMap.tsx:107` variable accessed before it is declared
-- `src/components/Layout/SiteHeader.tsx:27` setState called synchronously in an effect
-- `src/components/PWA/InstallPromptBanner.tsx:48` setState called synchronously in an effect
+Remaining lint warnings: 6 x `@next/next/no-img-element` (offline page, PartnerCards, SiteFooter, SiteHeader, InstallPromptBanner, LogoImage). Left as they are: moving to `next/image` risks a visual change.
 
-High and critical audit findings:
-- Critical, direct: `next`, `next-auth` (fix available)
-- High, direct: `zod` (fix available), `xlsx` (no fix available)
-- Critical, transitive: `cross-spawn`
-- High, transitive: `brace-expansion`, `browserslist`, `js-yaml`, `nanoid`, `postcss`, `sharp`, `source-map-js`
+xlsx removed (Product Owner decision, option A, 2026-12-04). It was installed but not imported by any file. The audit gate has no exceptions. The Projects "Export to Excel" feature will choose its method (library or CSV) in a later brief. No export feature exists in the current code.
 
-Brief 000c will fix both and make full lint and audit blocking (Product Owner, 2026-12-04).
+Transitive major changes required by the minimum fixing versions: `uuid` 8.3.2 to 11.1.1 (required by next-auth 4.24.15; not imported in src) and `sharp` 0.34.5 to 0.35.6 (required by next 16.4.5; 0.x line). Accepted by the Product Owner (2026-12-04).
+
+Remaining moderate and low advisories are out of Brief 000c scope (for example i18next, the @typescript-eslint chain, @babel/core).
 
 ### Repository and workflow
 - Agent team, rules and hooks: see root `CLAUDE.md`.
@@ -81,17 +75,19 @@ Brief 000c will fix both and make full lint and audit blocking (Product Owner, 2
 
 ### Known risks and open issues
 - **Admin credential fallback removed (Brief 000b).** `auth.ts` now refuses admin login when `ADMIN_USERNAME`, `ADMIN_PASSWORD` or `NEXTAUTH_SECRET` is missing or blank, and logs the missing names only. The old fallback values remain in public git history: treat them as known. If any environment ever ran on them, rotate `NEXTAUTH_SECRET` and the admin password.
-- **Critical advisories in `next` and `next-auth`.** next-auth guards /admin. Brief 000c should treat these as high priority.
+- **Critical advisories in `next` and `next-auth` (fixed in Brief 000c).** Upgraded within the current major versions. xlsx removed.
+- **SiteHeader colour on resize (open, low):** the header reads the window height but updates on scroll only, not on resize.
+- **InstallPromptBanner localStorage (open, low, existing):** reads localStorage during render. `awsp-website/CLAUDE.md` asks for no localStorage in components.
 - **Authentication design (out of scope, open):** plain string comparison (not constant-time, username checked before password), password kept in plain text in an environment variable, no hashing, no rate limiting or lockout.
 - **Middleware matcher (open):** `src/proxy.ts` excludes any `/admin/login*` path, not only `/admin/login`. `/api/admin/*` routes are outside the matcher and rely on a session check in each route.
 - **Login page placeholder (open, low):** the admin username field shows a generic placeholder that hints at a conventional username. Use a non-obvious username in every environment.
 - **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 000b: Security hardening. Branch `brief-000b-security-hardening`. Pull request to `main` opened, awaiting Technical Reviewer merge. Brief 000 merged (PR #29).
+Brief 000c: Baseline fixes. Branch `brief-000c-baseline-fixes`, stacked on Brief 000b. Pull request to `main` opened, awaiting Technical Reviewer merge after Brief 000b (PR #30). Brief 000 merged (PR #29).
 
 ## Next task
-Brief 001: Brand foundation (approved). Brief 000c (baseline lint and audit fixes) to be scheduled by the Product Owner.
+Brief 001: Brand foundation (approved), after Briefs 000b and 000c are merged.
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -107,4 +103,6 @@ Brief 001: Brand foundation (approved). Brief 000c (baseline lint and audit fixe
 - Extend the rule 6 check to `rgb()`, `hsl()` and named colours (item 11).
 
 ### Brief 000c: baseline lint and audit fixes
-- Fix the 4 baseline lint errors and the audit findings, then make full lint and audit blocking in CI.
+- Built, pull request open. Done: 4 lint errors fixed with no visual change; next, next-auth, zod and transitive high and critical packages upgraded within their major versions; Leaflet CSS from the leaflet package; full lint and audit blocking in CI; smoke check on a production build passed (Arabic and English).
+- Product Owner decisions (2026-12-04): xlsx removed (option A); uuid and sharp transitive changes accepted; eslint-config-next aligned to 16.4.5.
+- Later brief: method for the Projects "Export to Excel" feature.

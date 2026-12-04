@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import LanguageToggle from './LanguageToggle';
@@ -15,21 +15,22 @@ const NAV = [
   { ar: 'التواصل',            en: 'Contact',   href: '/contact' },
 ];
 
+function subscribeScroll(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+}
+const getScrolledOnDark = () => window.scrollY < window.innerHeight * 0.7;
+const getServerOnDark = () => true;
+
 export default function SiteHeader({ locale }: { locale: string }) {
-  const [onDark, setOnDark] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const isAr = locale === 'ar';
   const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 
-  useEffect(() => {
-    if (!isHome) { setOnDark(false); return; }
-    const update = () => setOnDark(window.scrollY < window.innerHeight * 0.7);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, [isHome]);
+  const scrolledOnDark = useSyncExternalStore(subscribeScroll, getScrolledOnDark, getServerOnDark);
+  const onDark = isHome && scrolledOnDark;
 
   const isActive = (href: string) => {
     const full = `/${locale}${href}`;

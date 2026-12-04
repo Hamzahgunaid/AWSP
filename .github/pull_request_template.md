@@ -13,7 +13,7 @@ Brief NNN: <title> (`docs/briefs/NNN-<slug>.md`)
 <!-- Commands and results. -->
 - [ ] `scripts/run-tests.sh` (typecheck + lint on changed files):
 - [ ] `npm run build` in `awsp-website/`:
-- [ ] CI (typecheck, build; lint and audit reported):
+- [ ] CI (allow-list, typecheck, build, full lint, audit; all blocking):
 
 ## Review results
 <!-- High or critical findings block the merge (L2). -->

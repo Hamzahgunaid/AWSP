@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -35,22 +35,21 @@ function wasRecentlyDismissed(): boolean {
   }
 }
 
+const noopSubscribe = () => () => {};
+
 export default function InstallPromptBanner({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
   const ff = isAr ? 'var(--font-arabic)' : 'var(--font-sans)';
 
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [showIos, setShowIos] = useState(false);
-  const [dismissed, setDismissed] = useState(true);
+  const [userDismissed, setUserDismissed] = useState(false);
+  // false during server render and hydration, true on the client afterwards
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const eligible = isClient && !userDismissed && !isStandalone() && !wasRecentlyDismissed();
+  const showIos = eligible && isIOS();
 
   useEffect(() => {
-    if (isStandalone() || wasRecentlyDismissed()) return;
-    setDismissed(false);
-
-    if (isIOS()) {
-      setShowIos(true);
-      return;
-    }
+    if (!eligible || showIos) return;
 
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
@@ -58,7 +57,7 @@ export default function InstallPromptBanner({ locale }: { locale: string }) {
     };
     const onInstalled = () => {
       setDeferredPrompt(null);
-      setDismissed(true);
+      setUserDismissed(true);
     };
 
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
@@ -67,12 +66,11 @@ export default function InstallPromptBanner({ locale }: { locale: string }) {
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
       window.removeEventListener('appinstalled', onInstalled);
     };
-  }, []);
+  }, [eligible, showIos]);
 
   const dismiss = () => {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch {}
-    setDismissed(true);
-    setShowIos(false);
+    setUserDismissed(true);
     setDeferredPrompt(null);
   };
 
@@ -84,7 +82,7 @@ export default function InstallPromptBanner({ locale }: { locale: string }) {
     dismiss();
   };
 
-  const visible = !dismissed && (showIos || !!deferredPrompt);
+  const visible = eligible && (showIos || !!deferredPrompt);
   if (!visible) return null;
 
   return (

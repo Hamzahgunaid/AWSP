@@ -13,8 +13,8 @@
 #
 # "Changed on this branch" means files under awsp-website/ that differ from
 # the merge base with $RUN_TESTS_BASE (default: origin/main), plus uncommitted
-# and untracked files. Full lint is reported in CI but is not blocking yet:
-# the app has known baseline lint errors (see CONTEXT.md).
+# and untracked files. Full lint and the dependency audit run as blocking
+# steps in CI (Brief 000c).
 
 set -u
 
