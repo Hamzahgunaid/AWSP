@@ -85,7 +85,7 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 - **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 003: Home. Branch `brief-003-home`, stacked on Brief 002 (PR #33, open). Pull request to `main` opened, awaiting Technical Reviewer merge after #32 and #33.
+Brief 003: Home. Merged to `main` in PR #34 (Briefs 001 and 002 merged in PR #32 and PR #33). The Product Owner decisions of 2026-12-05 are in a follow-up pull request from branch `brief-003-home-decisions` (PR #35), awaiting Technical Reviewer merge.
 
 ## Next task
 Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Brief 003 decisions are recorded in its brief.
@@ -132,7 +132,7 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
   - English-page toggle name: closed in Brief 003 ("Switch to Arabic").
   - Install banner name on Arabic pages: closed in Brief 003 ("خطة قطاع المياه في عدن", `lang="ar"`).
 
-### Brief 003: Home (built, pull request open)
+### Brief 003: Home (merged in PR #34; decisions in PR #35)
 - Done: Home rebuilt with nine sections in board order (hero, key figures, why invest now, plan progress, priority areas, where we work, partners, latest news, call to action). Ticker, scroll indicator, snapshot cards and old news section removed (`KPIBand`, `NewsStrip`, `SnapshotCards` deleted). Styles in `src/app/[locale]/home.css`; live figures in `src/components/Home/homeData.ts`.
 - Carried over from Brief 002: English toggle "Switch to Arabic"; header and mobile panel menus named "Main navigation" / "التنقل الرئيسي"; footer menu named "Footer navigation" / "روابط التذييل"; install banner mark named in Arabic with `lang="ar"` on Arabic pages (`BrandMark` takes `label` and `lang`).
 - Product Owner decisions D1 to D4 and follow-ups (2026-12-05) are recorded in the brief:
