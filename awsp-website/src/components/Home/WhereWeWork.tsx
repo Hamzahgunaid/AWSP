@@ -35,8 +35,8 @@ export default function WhereWeWork({ locale }: { locale: string }) {
                     <Link href={`/${locale}/projects`} className="home-card home-project">
                       <span className="home-project__title">{projectTitle(p, isAr)}</span>
                       <span className="home-project__meta">
-                        <span>{district}</span>
-                        {donor && <span>{donor}</span>}
+                        <bdi>{district}</bdi>
+                        {donor && <bdi>{donor}</bdi>}
                       </span>
                       <span className="home-project__figures">
                         <span dir="ltr">{p.cost_usd > 0 ? usdCompact(p.cost_usd) : '—'}</span>

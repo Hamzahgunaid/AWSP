@@ -43,14 +43,15 @@ export default function PartnerCards({ locale }: { locale: string }) {
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
                   <span className="home-partner__logo">
-                    <LogoImage src={p.logo_src} alt={isAr ? p.name_ar : p.name_en} />
+                    {/* The name is the next line of the card, so the logo is decorative here. */}
+                    <LogoImage src={p.logo_src} alt="" />
                   </span>
                   <span className="home-partner__role">{isAr ? p.role_ar : p.role_en}</span>
                   <span className="home-partner__name">{isAr ? p.name_ar : p.name_en}</span>
                   <span className="home-partner__text">{isAr ? p.description_ar : p.description_en}</span>
                   <span className="home-link">
                     {isAr ? LINKS[i]?.ar : LINKS[i]?.en}
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className={external ? undefined : 'icon-dir'}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true" className="icon-dir">
                       {external
                         ? <path d="M7 17L17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />
                         : <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />}

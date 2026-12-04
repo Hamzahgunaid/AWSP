@@ -243,21 +243,28 @@
   .home-cta .home-actions { margin-top: 0; }
 }
 
+/* RTL: no letter-spacing on Arabic text. */
+html[dir='rtl'] .home-hero__eyebrow,
+html[dir='rtl'] .home-head .eyebrow { letter-spacing: 0; }
+.home-nowrap { white-space: nowrap; }
+
 /* ---------- Desktop: 1024 px and up ---------- */
 @media (min-width: 1024px) {
   .home-section { padding: 88px 0; }
   .home-hero { padding: 72px 0 80px; }
   .home-hero__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 
-  .home-phases__nodes { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
   .home-phase { align-items: center; text-align: center; }
-  .home-phase__name { font-size: 13px; }
-  .home-phase__status { font-size: 12px; }
-  .home-phase .home-badge { font-size: 11px; padding: 3px 8px; white-space: normal; }
 
   .home-priorities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .home-where { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
   .home-map .leaflet-container,
   .home-map__placeholder { height: 460px !important; }
+}
+
+/* ---------- Wide: 1280 px and up: all twelve phases on one row ---------- */
+@media (min-width: 1280px) {
+  .home-phases__nodes { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+  .home-phase__status { font-size: 12px; }
 }

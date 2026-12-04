@@ -77,7 +77,7 @@ export default function PhaseTracker({ locale }: { locale: string }) {
             {summary.nextMilestone && (
               <div>
                 <dt>{isAr ? 'المعلم القادم' : 'Next milestone'}</dt>
-                <dd>{`${name(summary.nextMilestone)} · ${monthYear(summary.nextMilestone.date, isAr)}`}</dd>
+                <dd>{name(summary.nextMilestone)} <span className="home-nowrap">{`· ${monthYear(summary.nextMilestone.date, isAr)}`}</span></dd>
               </div>
             )}
           </dl>
