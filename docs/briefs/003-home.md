@@ -91,3 +91,21 @@ Out:
 ## Report back format
 - Plan summary before building
 - After completion: files changed, checks with results, each acceptance criterion with evidence, the fact check with page numbers, review findings, open issues, pull request link, screenshots as listed in AC 10
+
+## Decisions after the report
+Product Owner, 2026-12-05.
+
+- **D1. Key figures.** Total investment and donors use the figures already published on the live site and in Content Document v1.0: ">$51M" and "20+". Both sit in one config file (`awsp-website/src/config/publishedFigures.ts`) with a comment naming the source and "replace with calculated values in Stage 2". Projects (194), districts (8) and phases (12) stay calculated from the data.
+- **D2. Next milestone.** Shown only when its date is in the future; otherwise the line is hidden. Phase statuses will be updated through /admin as content work.
+- **D3. Fact check (AC3).** The PDFs are postponed. AC3 is closed by the Product Lead's check against the Diagnostic Study Vol. A. All four figures match:
+  - 1.8 million: Table 1, p.2.
+  - 42.4%: Table 1, p.2.
+  - 88 of 112 wells: section 2.5, p.8.
+  - 36%: Table 1, p.2.
+- **D3b. Framework PDF setting.** One setting, `frameworkPdfAvailable` in `awsp-website/src/config/features.ts`, default false. While false, every "Download the Framework" button and link is hidden: Home hero, Home call-to-action band, footer Resources and About. When true, they show as built. While the footer Resources column is empty, it is hidden.
+- **D4. English project titles.** Accepted: intervention, district and year, as the live site does.
+- **Partner link.** `src/data/partners.json` allow-listed for one change only: the LWSCA card link "#contact" becomes the locale-aware Contact page link. The allow-list is emptied before the pull request is updated.
+- **Home map.** Accessible name "Map of project locations in Aden" / "خريطة مواقع المشاريع في عدن". Scroll-wheel zoom only after the user clicks or focuses the map.
+- **News dates.** Formatted with the page locale (Arabic month names on Arabic pages). No stored data changes.
+- **"At a glance" digits.** Eastern Arabic digits stay as they are.
+- **Brief 004 notes (CONTEXT.md).** Map tooltip HTML escaping (security), map tiles failing (they also fail on the live site), keyboard access to markers.

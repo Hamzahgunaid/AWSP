@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { keyFigures, usdCompact } from './homeData';
+import { keyFigures } from './homeData';
+import { PUBLISHED_FIGURES } from '@/config/publishedFigures';
 
 // Key figures band (Brief 003 section 2). Blue 700, white text.
-// Values are computed from the live project and phase data; labels are the
-// existing live labels.
+// Projects, districts and phases are calculated from the live data; total
+// investment and donors are the published figures (D1). Labels are the existing live labels.
 
 export default function KeyFigures({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
@@ -12,9 +13,9 @@ export default function KeyFigures({ locale }: { locale: string }) {
 
   const items = [
     { value: nf.format(f.projects),        labelEn: 'Projects Delivered',     labelAr: 'مشروع منجز',      href: '/projects' },
-    { value: usdCompact(f.totalInvestment), labelEn: 'Total Investment (USD)', labelAr: 'إجمالي الاستثمار', href: '/dashboard' },
+    { value: PUBLISHED_FIGURES.totalInvestment, labelEn: 'Total Investment (USD)', labelAr: 'إجمالي الاستثمار', href: '/dashboard' },
     { value: nf.format(f.districts),       labelEn: 'Districts Covered',      labelAr: 'مديريات مشمولة',  href: '/projects' },
-    { value: nf.format(f.donors),          labelEn: 'Donors & Partners',      labelAr: 'شريك ومانح',       href: '/dashboard' },
+    { value: PUBLISHED_FIGURES.donors,        labelEn: 'Donors & Partners',      labelAr: 'شريك ومانح',       href: '/dashboard' },
     { value: nf.format(f.phases),          labelEn: 'AWSP Planning Phases',   labelAr: 'مرحلة تخطيطية',   href: '/about#phases' },
   ];
 

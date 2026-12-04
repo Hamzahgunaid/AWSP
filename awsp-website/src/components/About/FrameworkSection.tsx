@@ -1,3 +1,5 @@
+import { FRAMEWORK_PDF, frameworkPdfAvailable } from '@/config/features';
+
 const OBJECTIVES = [
   {
     num: '01',
@@ -160,7 +162,8 @@ export default function FrameworkSection({ locale }: { locale: string }) {
           ))}
         </div>
 
-        {/* Download CTA */}
+        {/* Download CTA: shown only when the Framework PDF is available (D3b). */}
+        {frameworkPdfAvailable && (
         <div style={{
           background: 'var(--blue-50)', border: '1px solid var(--line)',
           borderRadius: 'var(--radius-lg)', padding: '36px 40px',
@@ -177,7 +180,7 @@ export default function FrameworkSection({ locale }: { locale: string }) {
                 : 'Version 1.0 — June 2025 — 28 pages — PDF'}
             </p>
           </div>
-          <a href="/docs/AWSP_Development_Framework.pdf" download
+          <a href={FRAMEWORK_PDF} download
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',
               padding: '14px 24px', fontSize: '15px', fontWeight: '600',
@@ -192,6 +195,7 @@ export default function FrameworkSection({ locale }: { locale: string }) {
             </svg>
           </a>
         </div>
+        )}
 
       </div>
     </section>

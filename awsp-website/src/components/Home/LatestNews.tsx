@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { latestNews } from './homeData';
+import { latestNews, newsDate } from './homeData';
 
 // Latest from the Knowledge & Media Centre (Brief 003 section 8). The three
-// latest live news items. Category, title and date are live data, unchanged.
+// latest live news items. Category and title are live data; the date is
+// formatted in the page language (Product Owner, 2026-12-05).
 
 export default function LatestNews({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
@@ -30,8 +31,7 @@ export default function LatestNews({ locale }: { locale: string }) {
                 <h3 className="home-news__title">
                   <Link href={`/${locale}/news/${n.slug}`} className="home-news__link">{title}</Link>
                 </h3>
-                {/* The data holds the date in English only; isolated so it reads correctly on Arabic pages. */}
-                <span className="home-news__date" dir="ltr" lang="en">{n.published_at}</span>
+                <span className="home-news__date">{newsDate(n.published_at, isAr)}</span>
                 <span className="home-link home-news__more" aria-hidden="true">
                   {isAr ? 'اقرأ المزيد ←' : 'Read more →'}
                 </span>

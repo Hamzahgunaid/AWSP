@@ -11,17 +11,14 @@ type Phase = (typeof phases)[number];
 /** District values in the project data that are not districts (D1 counting rule). */
 const NON_DISTRICT_VALUES = new Set(['Water Sources', 'Multi-district']);
 
+/** Figures calculated from the data. Total investment and donors are published figures (src/config/publishedFigures.ts, D1). */
 export function keyFigures() {
-  const totalInvestment = projects.reduce((sum, p) => sum + (p.cost_usd || 0), 0);
   const districts = new Set(
     projects.map(p => p.district_en).filter(d => d && !NON_DISTRICT_VALUES.has(d)),
   );
-  const donors = new Set(projects.map(p => p.donor_en).filter(Boolean));
   return {
     projects: projects.length,
-    totalInvestment,
     districts: districts.size,
-    donors: donors.size,
     phases: phases.length,
   };
 }
@@ -40,16 +37,18 @@ export function phaseList() {
 }
 
 /**
- * Summary card: phases completed, and the next milestone (D2 rule). The data
- * has no milestone field, so the next milestone is the end of the phase in
- * progress that ends first.
+ * Summary card: phases completed, and the next milestone. The data has no
+ * milestone field, so the next milestone is the end of the phase in progress
+ * that ends first. It is shown only when that date is still in the future
+ * (Product Owner, D2); otherwise the line is hidden.
  */
-export function phaseSummary() {
+export function phaseSummary(now: Date = new Date()) {
   const completed = phases.filter(p => p.status === 'completed').length;
   const active = phases
     .filter(p => p.status === 'active')
     .sort((a, b) => a.end_date.localeCompare(b.end_date));
-  const next: Phase | undefined = active[0];
+  const today = now.toISOString().slice(0, 10);
+  const next: Phase | undefined = active[0] && active[0].end_date > today ? active[0] : undefined;
   return {
     completed,
     total: phases.length,
@@ -59,10 +58,10 @@ export function phaseSummary() {
   };
 }
 
-/** English title fallback already used on the Projects page (name_en is empty in the data). */
+/** Title as the Projects page shows it: English falls back to intervention, district and year (name_en is empty in the data; D4). */
 export function projectTitle(p: Project, isAr: boolean): string {
-  if (isAr) return p.name_ar || p.name_en || `${p.intervention_ar} — ${p.district_ar}`;
-  return p.name_en || `${p.intervention_en} — ${p.district_en}`;
+  if (isAr) return p.name_ar || '';
+  return p.name_en || `${p.intervention_en} — ${p.district_en} (${p.year})`;
 }
 
 /** The three highest-cost projects. */
@@ -96,6 +95,19 @@ export function monthYear(iso: string, isAr: boolean): string {
   return new Intl.DateTimeFormat(isAr ? 'ar-u-nu-latn' : 'en-GB', {
     month: 'long', year: 'numeric', timeZone: 'UTC',
   }).format(new Date(iso));
+}
+
+/**
+ * News date in the page language (Arabic month names on Arabic pages, Western
+ * digits as elsewhere on Home). The data stores dates as "28 April 2026"; an
+ * unreadable value is shown as stored.
+ */
+export function newsDate(raw: string, isAr: boolean): string {
+  const t = Date.parse(raw);
+  if (Number.isNaN(t)) return raw;
+  return new Intl.DateTimeFormat(isAr ? 'ar-u-nu-latn' : 'en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric',
+  }).format(new Date(t));
 }
 
 /** Compact US dollar amount, for example $78.4M or $4M. */

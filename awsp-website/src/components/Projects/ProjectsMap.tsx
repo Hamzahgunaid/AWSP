@@ -22,9 +22,15 @@ const DEFAULT_COLOR = 'var(--blue-300)';
 export default function ProjectsMap({
   projects,
   locale,
+  label,
+  wheelZoomOnFocus = false,
 }: {
   projects: Project[];
   locale: string;
+  /** Accessible name for the map (Home, Brief 003). */
+  label?: string;
+  /** Scroll-wheel zoom only after the user clicks or focuses the map (Home, Brief 003). */
+  wheelZoomOnFocus?: boolean;
 }) {
   const mapRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -46,11 +52,19 @@ export default function ProjectsMap({
         center: [12.815, 45.015],
         zoom: 12,
         zoomControl: true,
-        scrollWheelZoom: true,
+        scrollWheelZoom: !wheelZoomOnFocus,
         attributionControl: true,
       });
 
       mapInstanceRef.current = map;
+
+      if (wheelZoomOnFocus) {
+        // The page keeps scrolling past the map until the user engages with it.
+        const enable = () => map.scrollWheelZoom.enable();
+        const disable = () => map.scrollWheelZoom.disable();
+        map.on('click focus', enable);
+        map.on('blur mouseout', disable);
+      }
 
       L.tileLayer(
         'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
@@ -113,7 +127,7 @@ export default function ProjectsMap({
   return (
     <>
       <div style={{ position: 'relative' }}>
-        <div ref={mapRef} style={{
+        <div ref={mapRef} {...(label ? { role: 'region', 'aria-label': label } : {})} style={{
           height: '520px', width: '100%',
           borderRadius: 'var(--radius-lg)',
           border: '1px solid var(--line)',

@@ -194,7 +194,7 @@
 .home-news__link { color: var(--text); text-decoration: none; }
 .home-news__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .home-news__link:focus-visible { outline: none; }
-.home-news__date { font-size: 14px; color: var(--text-muted); align-self: flex-start; }
+.home-news__date { font-size: 14px; color: var(--text-muted); }
 .home-news__more { margin-top: auto; }
 
 /* ---------- 9. CTA band ---------- */

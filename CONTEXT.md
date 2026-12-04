@@ -88,7 +88,7 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 Brief 003: Home. Branch `brief-003-home`, stacked on Brief 002 (PR #33, open). Pull request to `main` opened, awaiting Technical Reviewer merge after #32 and #33.
 
 ## Next task
-Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Product Owner decisions D1 to D4 of Brief 003 are pending.
+Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Brief 003 decisions are recorded in its brief.
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -135,13 +135,20 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
 ### Brief 003: Home (built, pull request open)
 - Done: Home rebuilt with nine sections in board order (hero, key figures, why invest now, plan progress, priority areas, where we work, partners, latest news, call to action). Ticker, scroll indicator, snapshot cards and old news section removed (`KPIBand`, `NewsStrip`, `SnapshotCards` deleted). Styles in `src/app/[locale]/home.css`; live figures in `src/components/Home/homeData.ts`.
 - Carried over from Brief 002: English toggle "Switch to Arabic"; header and mobile panel menus named "Main navigation" / "التنقل الرئيسي"; footer menu named "Footer navigation" / "روابط التذييل"; install banner mark named in Arabic with `lang="ar"` on Arabic pages (`BrandMark` takes `label` and `lang`).
-- Defaults built, awaiting the Product Owner: D1 key figures computed from data (194, $78.4M, 8 districts, 40 donors, 12 phases); D2 summary "1 of 12" and next milestone from the earliest-ending phase in progress (December 2025, in the past because statuses in `phases.json` are stale); D3 fact check of the four Diagnostic Study figures blocked (no PDF in `public/docs/`); D4 English project titles use the intervention and district fallback (`name_en` is empty).
+- Product Owner decisions D1 to D4 and follow-ups (2026-12-05) are recorded in the brief:
+  - Total investment ">$51M" and donors "20+" come from `src/config/publishedFigures.ts` (published figures; replace with calculated values in Stage 2). Projects, districts and phases are calculated.
+  - The next milestone shows only while its date is in the future. Home is generated at build time, so the date is compared at build.
+  - AC3 closed by the Product Lead's check against the Diagnostic Study Vol. A (all four figures match).
+  - `frameworkPdfAvailable` in `src/config/features.ts` (default false) hides every Framework download: Home hero, Home call-to-action band, footer Resources (column hidden), About hero and About framework section.
+  - LWSCA partner link changed in `partners.json` to `/contact`; Home adds the page language.
+  - Home map has an accessible name, and scroll-wheel zoom starts only after a click or focus.
+  - News dates on Home are formatted in the page language.
 - Open:
-  - Framework PDF still 404 (Brief 002 D2).
-  - LWSCA partner link is `#contact` in `partners.json` (protected data); it points to no anchor on Home.
-  - Map tiles show "API KEY REQUIRED" in the test environment; confirm on the Vercel preview.
-  - Map has no accessible name and its markers are not keyboard reachable (wording needs approval). The reused map also catches the mouse wheel on Home.
-  - Map tooltips build HTML from project text without escaping (`ProjectsMap.tsx`, existing); fix before any project-write API exists.
-  - "At a glance" uses Eastern Arabic digits while the rest of Home uses Western digits (locked wording).
-  - News dates are stored in English only, so Arabic pages show them in English.
+  - Framework PDF not yet supplied (set `frameworkPdfAvailable` to true once it is in `public/docs/`).
+  - The Knowledge page still lists the Framework and other PDFs from `documents.json` (protected data); those links return 404.
+  - "At a glance" keeps Eastern Arabic digits (Product Owner decision).
 
+### For Brief 004 (Product Owner, 2026-12-05)
+- **Security:** map tooltips build HTML from project text without escaping (`src/components/Projects/ProjectsMap.tsx`). Escape the values or pass a DOM node.
+- **Map tiles failing:** CARTO tiles show "API KEY REQUIRED". They also fail on the live site.
+- **Keyboard access to markers:** map markers cannot be reached or opened by keyboard.
