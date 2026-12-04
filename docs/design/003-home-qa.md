@@ -77,3 +77,71 @@ L9. Mobile phase bar is `aria-hidden` (PhaseTracker.tsx:55) and the list shows o
 
 ## 4. Files written
 - /home/user/AWSP/docs/design/003-home-qa.md
+
+---
+
+## Re-check after Product Owner decisions (2026-12-04)
+
+Reviewer: ui-design-qa. Scope: the Product Owner decisions of 2026-12-05 in docs/briefs/003-home.md (D1, D2, D3b, map, news dates).
+
+### Verdict: PASS (no critical or high findings; 1 new medium, 2 new low)
+
+Method: code read for every changed component; screenshots read for Home 1440 EN and AR and About 1440 AR. Not read by eye: Home and About 375 px, and the 1024 and 768 QA shots. Those were judged from code and from the automated results given (no overflow, no control under 44 px). The 375 px footer and hero are single-column in CSS, so the removal of items cannot create overflow.
+
+### Screens checked
+| Route | AR | EN | Widths |
+|---|---|---|---|
+| /ar and /en (Home) | yes | yes | 1440 (screenshot), 375 / 360 / 768 / 1024 (code and automated) |
+| /ar and /en/about (hero, framework box) | AR 1440 seen; EN by code | EN by code | 1440 (screenshot), 375 (code and automated) |
+
+### What was checked and the result
+
+| Item | Result | Evidence |
+|---|---|---|
+| Hero with one button | PASS | HeroSection.tsx:36-51. One primary "Explore the Plan" (Blue 700, 48 px, arrow uses `icon-dir`). `.home-actions` is a flex column on mobile (full width) and a row from 768 px; one button sits at the start edge in EN and AR with no gap or stray margin. Looks balanced against the At a glance card at 1440 |
+| CTA band with one button | PASS | HomeCTA.tsx:22-31. Only "Contact Us" (light button on Blue 700). On desktop the title block and button stay on one row (home.css:243). On mobile the button is full width. No empty gap |
+| Footer balance | PASS with note L11 | SiteFooter.tsx:27 and globals.css:526-529. From 1100 px the grid is 1.6fr 1fr 1.2fr (brand, Quick Links, Programme Info). At 1440 EN and AR the three columns look even and aligned with the bottom row. Mobile is one column |
+| Summary card with one item | PASS with note L10 | PhaseTracker.tsx:72-83. "Completed 1 of 12" shows, no next-milestone row, no empty label or orphan dot. This also closes earlier L5 |
+| Key figures ">$51M" and "20+" | PASS with note M4 | KeyFigures.tsx:29 keeps `dir="ltr"` on the value, so ">$51M" and "20+" keep their order in Arabic (confirmed in home-ar-1440). Five figures still fit one row at 1440 in both languages. Values are no wider than "$78.4M" was, so no overflow risk at 375 (two-column grid, fifth spans) |
+| Arabic news dates | PASS | homeData.ts:105-111 uses `ar-u-nu-latn`, giving "15 مايو 2026", "28 أبريل 2026", "12 مايو 2026". Date is now inline RTL text, correctly ordered day, month, year in the AR screenshot, and sits at the start edge. No direction override left (the earlier `dir="ltr" lang="en"` is gone). Earlier L8 is closed |
+| Home map name and wheel zoom | PASS | HomeMap.tsx:21-22 passes `label` and `wheelZoomOnFocus`. ProjectsMap.tsx:130 puts `role="region"` and `aria-label` on the Leaflet container, so the focusable container now has a name in both languages. Wheel zoom is off until click or focus (lines 55-64). Earlier M2 is resolved for the name. Marker keyboard access is still open (recorded for Brief 004 by the Product Owner) |
+| Logical properties | PASS | No `left`, `right`, `margin-left` or `padding-left` in Home/*.tsx, home.css, SiteFooter.tsx, config files, AboutHero.tsx or FrameworkSection.tsx (grep) |
+| No new hex | PASS | No hex values in the changed files (grep). Remaining colours are tokens. AboutHero.tsx uses `rgba(255,255,255,...)` in inline styles. This is existing code, not added this round, so not a new violation |
+| Contrast and white-on-blue | PASS | Hero button and CTA unchanged in colour (white on Blue 700; Contact Us is Blue 700 text on white). The remaining footer and summary text colours are unchanged |
+| About hero and framework box | PASS | AboutHero.tsx:61-78 and FrameworkSection.tsx:165-166. The download buttons are gone; "Contact" remains as the single hero button, and no empty box or leftover gap in the AR screenshot. The hero flex row wraps cleanly |
+| Earlier passes | PASS | Section order, RTL mirroring, 44 px targets, focus rings, number isolation, tokens and mobile rules unchanged in code and visible in the 1440 shots. Earlier M1 (tile watermark) and M3 (small phase text) are unchanged and still open |
+
+### New findings
+
+M4. Source line now covers figures that do not come from the database. Medium (content, not layout).
+- File: awsp-website/src/components/Home/KeyFigures.tsx (source line "Source: AWSP project database" / "المصدر: قاعدة بيانات مشاريع خطة قطاع المياه") beside ">$51M" and "20+" from config/publishedFigures.ts.
+- Issue: the line says all five figures come from the project database. Two are published figures from Content Document v1.0 (D1). A reader will assume they are calculated.
+- Fix: Product Owner to decide the wording (it is approved text, so not changed here), for example a second source line for the two published figures, or an accepted note until Stage 2.
+
+L10. One-item summary card is two columns wide at 768 px and up.
+- File: home.css:225 (`.home-phases__summary { grid-template-columns: repeat(2, ...) }`), PhaseTracker.tsx:72.
+- Issue: the card spans the full width but holds one short item, so half the card is empty (visible in both 1440 shots). Not broken, only unbalanced.
+- Fix: make the card one column, or auto-fit its width, while only one item shows.
+
+L11. Footer at 768 to 1099 px: three items in a two-column grid.
+- File: globals.css:523-525 (`.site-footer__grid` two columns), SiteFooter.tsx:27.
+- Issue: with Resources hidden, the third item (Programme Info) sits alone in the second row, leaving an empty cell on the right (or left in RTL). Previously four items filled the 2 by 2 grid. Only the 1100 px and up layout was changed to three columns. Not checked by eye (1024 and 768 shots show the Home page body, and the footer is only seen at 1440).
+- Fix: let the brand column span both columns at 768 to 1099 px so Quick Links and Programme Info sit side by side below it.
+
+### Pass or fail per check (this round)
+
+| Check | Result |
+|---|---|
+| AR and EN both work | PASS |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (automated results given; code gives no cause) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA, white on Blue 600 rule | PASS |
+| Keyboard access and map name | PASS (marker access remains open, Brief 004) |
+| Directional icons flip, alt text | PASS (earlier L2 and L3 unchanged) |
+
+### Still open from the first report
+M1 (tile watermark, may be sandbox only), M3 (small phase text), L1 to L4, L6, L9. L5, L8 and M2 (name) are closed. L7 (digits) is accepted by the Product Owner.
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)

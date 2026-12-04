@@ -127,7 +127,7 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
 - `--header-h` is 64 px on mobile and 82 px from 768 px. `AboutSubNav` follows it. Page hero paddings still use a fixed 74 px (page briefs).
 - Product Owner decisions D1 to D7 (2026-12-05) are recorded in the brief: Arabic accessible names on Arabic pages with `lang` attributes; skip link on every page; compact 40 px lockup from 768 to 1023 px, 52 px from 1024 px; footer language link keeps the query string and hash.
 - Open:
-  - `/docs/` files are not in the repository, so these links return 404: `AWSP_Development_Framework.pdf` (footer, Home, About, Knowledge), `2025_04_30_Vol_A_Diagnostic_Study_Summary_Report_and_Roadmap_Arabic_Final.pdf` and `AWSP_Website_Specification_v1_2.pdf` (Knowledge, from `src/data/documents.json`). The Product Owner supplies the Framework PDF (D2).
+  - `/docs/` files are not in the repository, so these links return 404: `AWSP_Development_Framework.pdf` (Knowledge; footer, Home and About hide it while `frameworkPdfAvailable` is false, Brief 003), `2025_04_30_Vol_A_Diagnostic_Study_Summary_Report_and_Roadmap_Arabic_Final.pdf` and `AWSP_Website_Specification_v1_2.pdf` (Knowledge, from `src/data/documents.json`). The Product Owner supplies the Framework PDF (D2).
   - With `investEnabled` on, the header Partner with Us button shows from 1024 px; between 768 and 1023 px it has no room. Settled in the Invest brief (D6).
   - English-page toggle name: closed in Brief 003 ("Switch to Arabic").
   - Install banner name on Arabic pages: closed in Brief 003 ("خطة قطاع المياه في عدن", `lang="ar"`).
@@ -137,7 +137,7 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
 - Carried over from Brief 002: English toggle "Switch to Arabic"; header and mobile panel menus named "Main navigation" / "التنقل الرئيسي"; footer menu named "Footer navigation" / "روابط التذييل"; install banner mark named in Arabic with `lang="ar"` on Arabic pages (`BrandMark` takes `label` and `lang`).
 - Product Owner decisions D1 to D4 and follow-ups (2026-12-05) are recorded in the brief:
   - Total investment ">$51M" and donors "20+" come from `src/config/publishedFigures.ts` (published figures; replace with calculated values in Stage 2). Projects, districts and phases are calculated.
-  - The next milestone shows only while its date is in the future. Home is generated at build time, so the date is compared at build.
+  - The next milestone is the earliest future end date among the phases in progress; with none, the line is hidden. Home is generated at build time, so the date is compared at build: a date that passes between deploys stays until the next build.
   - AC3 closed by the Product Lead's check against the Diagnostic Study Vol. A (all four figures match).
   - `frameworkPdfAvailable` in `src/config/features.ts` (default false) hides every Framework download: Home hero, Home call-to-action band, footer Resources (column hidden), About hero and About framework section.
   - LWSCA partner link changed in `partners.json` to `/contact`; Home adds the page language.

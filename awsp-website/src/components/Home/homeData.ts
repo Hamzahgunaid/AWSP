@@ -38,9 +38,9 @@ export function phaseList() {
 
 /**
  * Summary card: phases completed, and the next milestone. The data has no
- * milestone field, so the next milestone is the end of the phase in progress
- * that ends first. It is shown only when that date is still in the future
- * (Product Owner, D2); otherwise the line is hidden.
+ * milestone field, so the next milestone is the earliest end date, still in
+ * the future, among the phases in progress (Product Owner, D2). When there is
+ * none, the line is hidden. Compared at build time (the page is static).
  */
 export function phaseSummary(now: Date = new Date()) {
   const completed = phases.filter(p => p.status === 'completed').length;
@@ -48,7 +48,7 @@ export function phaseSummary(now: Date = new Date()) {
     .filter(p => p.status === 'active')
     .sort((a, b) => a.end_date.localeCompare(b.end_date));
   const today = now.toISOString().slice(0, 10);
-  const next: Phase | undefined = active[0] && active[0].end_date > today ? active[0] : undefined;
+  const next: Phase | undefined = active.find(p => p.end_date > today);
   return {
     completed,
     total: phases.length,
