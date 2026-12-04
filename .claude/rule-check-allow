@@ -10,4 +10,4 @@
 # - Empty this file again before the brief's pull request is merged.
 # - .env files and secrets/ can never be allowed.
 #
-# Brief 000: no protected areas allowed.
+# No protected areas allowed. (Brief 000b used a temporary auth.ts entry; removed before its PR.)

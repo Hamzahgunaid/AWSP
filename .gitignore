@@ -1,0 +1,11 @@
+# Repository-wide ignores (Brief 000b). App-level ignores are in awsp-website/.gitignore.
+
+# Environment files at every level (secrets, CLAUDE.md hard rule 5)
+.env*
+!.env.example
+
+# Secrets folders at every level
+secrets/
+
+# OS files
+.DS_Store

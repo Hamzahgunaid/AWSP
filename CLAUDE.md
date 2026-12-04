@@ -16,7 +16,7 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
    Enforced by: code-reviewer.
 3. **No wording changes in locale files** (`awsp-website/public/locales/`) unless the brief allows them. The same applies to inline Arabic and English text in components (Content pack).
    Enforced by: rule-check hook (locale files), code-reviewer (locale files and inline text).
-4. **Protected areas are not edited** unless the brief allows: CMS JSON content data, Taskforce profile data, /admin logic, auth configuration. Paths are listed in section 7.
+4. **Protected areas are not edited** unless the brief allows: CMS JSON content data, Taskforce profile data, /admin logic, auth configuration, deployment and build configuration (`vercel.json`, `awsp-website/vercel.json`, `awsp-website/next.config.ts` and any other `next.config.*`). Paths are listed in section 7.
    Enforced by: rule-check hook, code-reviewer.
 5. **Secrets are never read, printed or committed.** `.env*` and `secrets/` are denied.
    Enforced by: `.claude/settings.json` permissions (Read and Edit tools, root and nested paths), rule-check hook (Edit and Write tools), security-reviewer. Limit: these do not cover Bash commands (for example `cat .env`). Never use Bash to open these files.
@@ -31,7 +31,7 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
 10. **High or critical review findings block the merge (L2).**
     Enforced by: code-reviewer, security-reviewer, Technical Reviewer.
 
-Allowing a protected area for one brief: add its path prefix to `.claude/rule-check-allow`, only when the approved brief names it. Empty the file before merge. code-reviewer checks it.
+Allowing a protected area for one brief: add its path prefix to `.claude/rule-check-allow`, only when the approved brief names it. Empty the file before the pull request is opened. CI fails any pull request to main while the file has entries (`scripts/check-allowlist.sh`). code-reviewer checks it.
 
 The rule-check hook is a guardrail, not a hard control. It runs after an Edit, Write, MultiEdit or NotebookEdit call and tells the agent to revert. It does not see changes made through Bash. Review and the pull request diff remain the final control.
 
@@ -72,7 +72,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 ├── .claude/               settings.json, agents/, skills/, rule-check-allow
 ├── .github/               pull_request_template.md, workflows/ci.yml
 ├── docs/                  briefs/, decisions/, design/, incidents/, stack.md
-├── scripts/               rule-check.sh, run-tests.sh
+├── scripts/               rule-check.sh, run-tests.sh, check-allowlist.sh
 └── awsp-website/          Next.js app
     ├── public/            icons/, images/, data/aden-districts.geojson,
     │                      locales/{ar,en}/common.json, manifest.json, sw.js
@@ -138,9 +138,10 @@ Agent files: `.claude/agents/<name>.md`. Keep this table and the files identical
   - Personal data (Taskforce profiles) is shown only as approved by the Product Owner.
   - Environment variables are referred to by name only: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
   - New external services or CDNs are added to `docs/stack.md` before use.
-- **Protected areas (rule 4)**, under `awsp-website/`:
+- **Protected areas (rule 4).** At the repository root: `vercel.json` (deployment configuration). Under `awsp-website/`:
   - CMS JSON content data and Taskforce profile data: `src/data/`
   - /admin logic: `src/app/admin/`, `src/app/[locale]/admin/`, `src/app/api/admin/`, `src/components/Admin/`
   - Auth configuration: `src/lib/auth.ts`, `src/app/api/auth/`, `src/proxy.ts`
   - Locale files (rule 3): `public/locales/`
+  - Deployment and build configuration: `vercel.json`, `next.config.*`
   - Always denied: `.env*`, `secrets/`
