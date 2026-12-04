@@ -102,7 +102,7 @@ export default function InstallPromptBanner({ locale }: { locale: string }) {
         borderRadius: 'var(--radius-lg)', boxShadow: '0 12px 32px -12px color-mix(in srgb, var(--text) 35%, transparent)',
         padding: '16px', display: 'flex', alignItems: 'center', gap: '14px',
       }}>
-        <BrandMark size={40} />
+        <BrandMark size={40} {...(isAr ? { label: 'خطة قطاع المياه في عدن', lang: 'ar' } : {})} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
             fontFamily: ff, fontSize: '13px', fontWeight: 600,

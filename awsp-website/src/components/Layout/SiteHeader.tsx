@@ -70,7 +70,7 @@ export default function SiteHeader({ locale }: { locale: string }) {
           </Link>
 
           {/* Desktop menu */}
-          <nav className="site-header__nav">
+          <nav className="site-header__nav" aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
             <ul>
               {MAIN_NAV.map(item => {
                 const active = isNavActive(pathname, locale, item.href);
@@ -124,7 +124,7 @@ export default function SiteHeader({ locale }: { locale: string }) {
 
       {/* Mobile menu panel: full width under the header */}
       <div id={PANEL_ID} ref={panelRef} className="site-menu-panel" hidden={!open}>
-        <nav>
+        <nav aria-label={isAr ? 'التنقل الرئيسي' : 'Main navigation'}>
           <ul>
             {MAIN_NAV.map(item => {
               const active = isNavActive(pathname, locale, item.href);

@@ -26,10 +26,9 @@ export default function LanguageToggle({ locale }: { locale: string }) {
     <button
       type="button"
       onClick={toggle}
-      // Arabic pages: Arabic name (Product Owner, D4). English pages: name unchanged
-      // from Brief 001; it is Arabic, so it carries lang="ar".
-      aria-label={locale === 'ar' ? 'التبديل إلى الإنجليزية' : 'التبديل إلى العربية'}
-      lang="ar"
+      // Arabic pages: Arabic name (Product Owner, D4). English pages: "Switch to
+      // Arabic" (Brief 003, carried over from Brief 002).
+      aria-label={locale === 'ar' ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic'}
       className="lang-toggle"
     >
       <span lang="en" style={{ display: 'contents' }}>
