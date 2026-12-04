@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import HomeMap from './HomeMap';
-import { allProjects, featuredProjects, projectTitle, usdCompact } from './homeData';
+import { featuredProjects, mapProjects, projectTitle, usdCompact } from './homeData';
 
 // Where we work (Brief 003 section 6). Map preview and the three highest-cost
 // live projects. No project detail page exists yet, so each links to /projects.
@@ -22,7 +22,7 @@ export default function WhereWeWork({ locale }: { locale: string }) {
         </div>
 
         <div className="home-where">
-          <HomeMap projects={allProjects()} locale={locale} />
+          <HomeMap projects={mapProjects()} locale={locale} />
 
           <div className="home-featured">
             <h3 className="home-h3">{isAr ? 'مشاريع مميزة' : 'Featured projects'}</h3>

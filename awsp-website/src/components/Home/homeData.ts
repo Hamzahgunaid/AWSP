@@ -70,8 +70,17 @@ export function featuredProjects(count = 3) {
   return [...projects].sort((a, b) => (b.cost_usd || 0) - (a.cost_usd || 0)).slice(0, count);
 }
 
-export function allProjects() {
-  return projects;
+/** Map preview data: only the fields the Projects map reads, to keep the Home payload small. */
+export function mapProjects() {
+  return projects.map(p => ({
+    id: p.id, lat: p.lat, lng: p.lng,
+    name_ar: p.name_ar, name_en: p.name_en,
+    district_ar: p.district_ar, district_en: p.district_en,
+    intervention_ar: p.intervention_ar, intervention_en: p.intervention_en,
+    donor_ar: p.donor_ar, donor_en: p.donor_en,
+    implementer_ar: p.implementer_ar, implementer_en: p.implementer_en,
+    year: p.year, cost_usd: p.cost_usd,
+  }));
 }
 
 /** The latest news items by publication date. */
