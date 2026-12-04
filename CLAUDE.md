@@ -16,7 +16,7 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
    Enforced by: code-reviewer.
 3. **No wording changes in locale files** (`awsp-website/public/locales/`) unless the brief allows them. The same applies to inline Arabic and English text in components (Content pack).
    Enforced by: rule-check hook (locale files), code-reviewer (locale files and inline text).
-4. **Protected areas are not edited** unless the brief allows: CMS JSON content data, Taskforce profile data, /admin logic, auth configuration, deployment and build configuration (`vercel.json`, `awsp-website/vercel.json`, `awsp-website/next.config.ts`). Paths are listed in section 7.
+4. **Protected areas are not edited** unless the brief allows: CMS JSON content data, Taskforce profile data, /admin logic, auth configuration, deployment and build configuration (`vercel.json`, `awsp-website/vercel.json`, `awsp-website/next.config.ts` and any other `next.config.*`). Paths are listed in section 7.
    Enforced by: rule-check hook, code-reviewer.
 5. **Secrets are never read, printed or committed.** `.env*` and `secrets/` are denied.
    Enforced by: `.claude/settings.json` permissions (Read and Edit tools, root and nested paths), rule-check hook (Edit and Write tools), security-reviewer. Limit: these do not cover Bash commands (for example `cat .env`). Never use Bash to open these files.
@@ -138,11 +138,10 @@ Agent files: `.claude/agents/<name>.md`. Keep this table and the files identical
   - Personal data (Taskforce profiles) is shown only as approved by the Product Owner.
   - Environment variables are referred to by name only: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
   - New external services or CDNs are added to `docs/stack.md` before use.
-- **Protected areas (rule 4)**, under `awsp-website/`:
+- **Protected areas (rule 4).** At the repository root: `vercel.json` (deployment configuration). Under `awsp-website/`:
   - CMS JSON content data and Taskforce profile data: `src/data/`
   - /admin logic: `src/app/admin/`, `src/app/[locale]/admin/`, `src/app/api/admin/`, `src/components/Admin/`
   - Auth configuration: `src/lib/auth.ts`, `src/app/api/auth/`, `src/proxy.ts`
   - Locale files (rule 3): `public/locales/`
-  - Deployment and build configuration: `vercel.json`, `next.config.ts`
-  - At the repository root: `vercel.json` (deployment configuration)
+  - Deployment and build configuration: `vercel.json`, `next.config.*`
   - Always denied: `.env*`, `secrets/`

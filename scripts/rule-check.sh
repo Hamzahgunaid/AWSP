@@ -108,7 +108,7 @@ PROTECTED_PREFIXES=(
   "awsp-website/public/locales/|locale wording files (rule 3)"
   "vercel.json|deployment configuration (rule 4)"
   "awsp-website/vercel.json|deployment configuration (rule 4)"
-  "awsp-website/next.config.ts|build configuration (rule 4)"
+  "awsp-website/next.config.|build configuration (rule 4)"
 )
 for entry in "${PROTECTED_PREFIXES[@]}"; do
   prefix="${entry%%|*}"

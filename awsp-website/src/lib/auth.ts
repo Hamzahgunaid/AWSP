@@ -15,7 +15,7 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         const validUser = process.env.ADMIN_USERNAME;
         const validPass = process.env.ADMIN_PASSWORD;
-        const missing = REQUIRED_AUTH_ENV.filter((name) => !process.env[name]);
+        const missing = REQUIRED_AUTH_ENV.filter((name) => !process.env[name]?.trim());
         if (missing.length > 0 || !validUser || !validPass) {
           // Fail closed. Log variable names only, never values.
           console.error(

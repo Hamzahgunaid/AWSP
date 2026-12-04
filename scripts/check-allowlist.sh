@@ -16,12 +16,17 @@ if [ ! -f "$FILE" ]; then
   exit 0
 fi
 
+if [ ! -r "$FILE" ]; then
+  echo "check-allowlist: FAILED. $FILE cannot be read." >&2
+  exit 1
+fi
+
 ENTRIES="$(sed -e 's/#.*$//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' "$FILE" | grep -v '^$' || true)"
 
 if [ -n "$ENTRIES" ]; then
   echo "check-allowlist: FAILED. $FILE must be empty before merge. Entries found:" >&2
   printf '%s\n' "$ENTRIES" | sed 's/^/  /' >&2
-  echo "::error file=$FILE::rule-check allow-list is not empty. Remove all entries before this pull request is merged." 2>/dev/null
+  echo "::error file=$FILE::rule-check allow-list is not empty. Remove all entries before this pull request is merged."
   exit 1
 fi
 

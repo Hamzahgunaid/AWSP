@@ -28,7 +28,7 @@ jobs:
       # Blocking: the rule-check allow-list must be empty in every PR to main.
       - name: Rule-check allow-list is empty
         working-directory: .
-        run: scripts/check-allowlist.sh
+        run: bash scripts/check-allowlist.sh
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

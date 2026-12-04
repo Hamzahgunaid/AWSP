@@ -1,6 +1,6 @@
 # CONTEXT.md: AWSP website, current state
 
-Last updated: 2026-12-04 (Brief 000)
+Last updated: 2026-12-04 (Brief 000b)
 
 ## Current state
 
@@ -79,32 +79,27 @@ Brief 000c will fix both and make full lint and audit blocking (Product Owner, 2
 - `main` has no branch protection yet. The GitHub default branch is `claude/awsp-programme-website-2bmXP`. `main` was synced with it on 2026-12-04 (PR #28, including the PR #27 PWA merge).
 - Resend email integration exists only on the unmerged branch `claude/upbeat-fermi-X9YvM`. It is not part of the current site.
 
-### Known risks (pre-existing, out of scope for Brief 000)
-- **Hard-coded fallback admin credentials.** `awsp-website/src/lib/auth.ts` uses fallback values for the admin username and password when `ADMIN_USERNAME` or `ADMIN_PASSWORD` is not set. The repository is public, so these values are visible to anyone. Confirm the variables are set in every Vercel environment. Removing the fallback needs a brief that allows editing auth configuration. Priority: high.
-- **Critical advisories in `next` and `next-auth`.** next-auth guards /admin. The follow-up fix brief should treat these as high priority.
-- **No root `.gitignore`.** Only `awsp-website/.env*` is ignored. A root `.env` or a `secrets/` folder would not be ignored.
+### Known risks and open issues
+- **Admin credential fallback removed (Brief 000b).** `auth.ts` now refuses admin login when `ADMIN_USERNAME`, `ADMIN_PASSWORD` or `NEXTAUTH_SECRET` is missing or blank, and logs the missing names only. The old fallback values remain in public git history: treat them as known. If any environment ever ran on them, rotate `NEXTAUTH_SECRET` and the admin password.
+- **Critical advisories in `next` and `next-auth`.** next-auth guards /admin. Brief 000c should treat these as high priority.
+- **Authentication design (out of scope, open):** plain string comparison (not constant-time, username checked before password), password kept in plain text in an environment variable, no hashing, no rate limiting or lockout.
+- **Middleware matcher (open):** `src/proxy.ts` excludes any `/admin/login*` path, not only `/admin/login`. `/api/admin/*` routes are outside the matcher and rely on a session check in each route.
+- **Login page placeholder (open, low):** the admin username field shows a generic placeholder that hints at a conventional username. Use a non-obvious username in every environment.
+- **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 000: Repository setup (agent team, rules, hooks, docs). Branch `brief-000-repository-setup`. Pull request to `main` opened, awaiting Technical Reviewer merge.
+Brief 000b: Security hardening. Branch `brief-000b-security-hardening`. Pull request to `main` opened, awaiting Technical Reviewer merge. Brief 000 merged (PR #29).
 
 ## Next task
-Brief 001: Brand foundation (approved). Runs after Brief 000 is merged.
+Brief 001: Brand foundation (approved). Brief 000c (baseline lint and audit fixes) to be scheduled by the Product Owner.
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
-### Brief 000 (open items)
-- `main` synced (PR #28, 2026-12-04). Pull request to `main` opened with the template.
-- The Technical Reviewer reviews and merges.
-
-### Brief 000b: security hardening (scope agreed, brief to be written)
-- Remove the hard-coded admin credential fallback in `awsp-website/src/lib/auth.ts`. Do not change it before 000b. The Product Owner is checking the Vercel environment variables.
-- CI step that fails if `.claude/rule-check-allow` has entries on a pull request to `main` (completion report item 6).
-- Root `.gitignore` with `.env*` and `secrets/` (item 7).
-- Add `vercel.json`, `awsp-website/vercel.json` and `awsp-website/next.config.ts` to the protected areas (item 9).
-- Pin `actions/checkout` and `actions/setup-node` by commit SHA (item 10).
+### Brief 000b: security hardening (built, pull request open)
+- Done: credential fallback removed (fail closed); CI allow-list check; root `.gitignore`; `vercel.json`, `awsp-website/vercel.json` and `awsp-website/next.config.*` protected; actions pinned by SHA (`actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, node24).
 
 ### Product Owner actions
-- Branch protection on `main` (item 4): the Product Owner sets it in GitHub.
+- Branch protection on `main` (item 4): the Product Owner sets it in GitHub. Make the CI check a required status so the allow-list check cannot be skipped.
 
 ### Deferred (not scheduled)
 - CODEOWNERS for `.claude/`, `scripts/`, `.github/`, `vercel.json`, `awsp-website/next.config.ts` (item 5).
