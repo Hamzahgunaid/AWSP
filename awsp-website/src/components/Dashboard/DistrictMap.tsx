@@ -78,7 +78,7 @@ export default function DistrictMap({
       const label = currentMetric === 'investment' ? d.inv : String(d.count);
       const distName = isAr ? d.ar : name;
 
-      // Bubble colour — teal for water/high, sand for sanitation/medium, blue for infra/low
+      // Bubble colour by project count: --blue-700 (30+), --blue-300 (25–29), --amber-500 (20–24), --blue-100 (under 20)
       const bubbleColor =
         d.count >= 30 ? 'var(--blue-700)' :
         d.count >= 25 ? 'var(--blue-300)' :

@@ -592,9 +592,9 @@ export default function DashboardPage() {
                 </svg>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {[
-                    { color: 'var(--blue-700)', labelEn: 'Water Supply',   labelAr: 'إمداد المياه',   pct: '43%' },
+                    { color: 'var(--blue-600)', labelEn: 'Water Supply',   labelAr: 'إمداد المياه',   pct: '43%' },
                     { color: 'var(--amber-500)', labelEn: 'Sanitation',     labelAr: 'الصرف الصحي',   pct: '30%' },
-                    { color: 'var(--blue-700)', labelEn: 'Infrastructure', labelAr: 'البنية التحتية', pct: '24%' },
+                    { color: 'var(--blue-500)', labelEn: 'Infrastructure', labelAr: 'البنية التحتية', pct: '24%' },
                     { color: 'var(--line)', labelEn: 'Capacity',       labelAr: 'بناء القدرات',   pct: '3%' },
                   ].map(s => (
                     <div key={s.labelEn} style={{
