@@ -11,3 +11,4 @@
 # - .env files and secrets/ can never be allowed.
 #
 # Brief 000: no protected areas allowed.
+awsp-website/src/lib/auth.ts   # Brief 000b scope item 1 only. Remove before the PR.
