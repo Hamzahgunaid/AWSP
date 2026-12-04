@@ -79,6 +79,12 @@ A follow-up brief will fix both and make full lint and audit blocking (Product O
 - `main` has no branch protection yet. The GitHub default branch is `claude/awsp-programme-website-2bmXP`. The Product Owner is bringing `main` up to date with it (including the PR #27 PWA merge).
 - Resend email integration exists only on the unmerged branch `claude/upbeat-fermi-X9YvM`. It is not part of the current site.
 
+### Known risks (pre-existing, out of scope for Brief 000)
+- **Hard-coded fallback admin credentials.** `awsp-website/src/lib/auth.ts` uses fallback values for the admin username and password when `ADMIN_USERNAME` or `ADMIN_PASSWORD` is not set. The repository is public, so these values are visible to anyone. Confirm the variables are set in every Vercel environment. Removing the fallback needs a brief that allows editing auth configuration. Priority: high.
+- **Critical advisories in `next` and `next-auth`.** next-auth guards /admin. The follow-up fix brief should treat these as high priority.
+- **No root `.gitignore`.** Only `awsp-website/.env*` is ignored. A root `.env` or a `secrets/` folder would not be ignored.
+- **Stop hook before the `main` sync.** Until `main` includes the PR #27 merge, the Stop hook lints the PR #27 files and fails on the baseline error in `InstallPromptBanner.tsx`. It blocks once, then reports.
+
 ## Last completed task
 Brief 000: Repository setup (agent team, rules, hooks, docs). Branch `brief-000-repository-setup`. Pull request pending until `main` is updated.
 

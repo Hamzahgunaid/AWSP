@@ -2,25 +2,31 @@
 # rule-check.sh: fast checks on one edited file (CLAUDE.md hard rules 3, 4, 5 and 6).
 #
 # Usage:
-#   As a Claude Code PostToolUse hook (Edit|Write): reads the hook JSON on stdin.
+#   As a Claude Code PostToolUse hook (Edit|Write|MultiEdit|NotebookEdit):
+#     reads the hook JSON on stdin.
 #   By hand: scripts/rule-check.sh <path-to-file>
 #
 # Exit codes:
 #   0  no rule broken
 #   2  a rule is broken; the message on stderr is shown to the agent
 #
+# This is a guardrail, not a hard control. It runs after the edit (the agent
+# is told to revert) and it does not see changes made through Bash.
+#
 # Checks:
 #   1. Protected paths (rule 4) and locale files (rule 3) are not edited
 #      unless the path is listed in .claude/rule-check-allow for the current brief.
 #   2. .env files and secrets/ are never written (rule 5).
-#   3. Added lines do not contain secret-like values (rule 5).
-#   4. Added lines in awsp-website/src do not contain new hex colours,
-#      except in the global stylesheets (rule 6). Existing lines are ignored.
+#   3. Added lines do not contain secret-like literal values (rule 5).
+#   4. Added lines in awsp-website/src do not introduce hex colours that are
+#      new to the file, except in the global stylesheets (rule 6).
+#      Existing colours, including on edited lines, are ignored.
 
 set -u
 
 ROOT="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 cd "$ROOT" || exit 0
+ROOT="$(pwd -P)"
 
 # ---------- 1. Find the edited file ----------
 FILE=""
@@ -29,26 +35,34 @@ if [ "$#" -ge 1 ]; then
 else
   INPUT="$(cat)"
   if command -v jq >/dev/null 2>&1; then
-    FILE="$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // .tool_input.path // empty' 2>/dev/null)"
+    FILE="$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // .tool_input.notebook_path // .tool_input.path // empty' 2>/dev/null)"
   elif command -v python3 >/dev/null 2>&1; then
     FILE="$(printf '%s' "$INPUT" | python3 -c 'import json,sys
 try:
     d=json.load(sys.stdin).get("tool_input",{})
-    print(d.get("file_path") or d.get("path") or "")
+    print(d.get("file_path") or d.get("notebook_path") or d.get("path") or "")
 except Exception:
     print("")' 2>/dev/null)"
   else
-    FILE="$(printf '%s' "$INPUT" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)"
+    FILE="$(printf '%s' "$INPUT" | sed -n 's/.*"\(file_path\|notebook_path\)"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\2/p' | head -n1)"
   fi
 fi
 
 [ -z "$FILE" ] && exit 0
 
+# Normalise: resolve ".", "..", duplicate slashes and symlinks so that
+# variants of a protected path cannot skip the checks.
+case "$FILE" in /*) ;; *) FILE="$ROOT/$FILE" ;; esac
+if command -v realpath >/dev/null 2>&1; then
+  FILE="$(realpath -m -- "$FILE" 2>/dev/null || printf '%s' "$FILE")"
+elif command -v python3 >/dev/null 2>&1; then
+  FILE="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$FILE" 2>/dev/null || printf '%s' "$FILE")"
+fi
+
 # Repository-relative path.
 case "$FILE" in
   "$ROOT"/*) REL="${FILE#"$ROOT"/}" ;;
-  /*)        exit 0 ;;   # outside the repository: not our concern
-  *)         REL="${FILE#./}" ;;
+  *)         exit 0 ;;   # outside the repository: not our concern
 esac
 
 FAIL=0
@@ -105,43 +119,53 @@ for entry in "${PROTECTED_PREFIXES[@]}"; do
   esac
 done
 
-# ---------- 5. Added lines ----------
-# Lines added compared with the last commit. For a new (untracked) file, every line.
-added_lines() {
-  if [ ! -f "$REL" ]; then
-    return 0
-  fi
+# ---------- 5. Added and removed lines ----------
+# Compared with the last commit. For a new (untracked) file, every line is added.
+ADDED=""
+REMOVED=""
+if [ -f "$REL" ]; then
   if git ls-files --error-unmatch -- "$REL" >/dev/null 2>&1; then
-    git diff -U0 --no-color HEAD -- "$REL" | grep -E '^\+' | grep -vE '^\+\+\+ ' | sed 's/^+//'
+    DIFF="$(git diff -U0 --no-color HEAD -- "$REL")"
+    ADDED="$(printf '%s\n' "$DIFF" | grep -E '^\+' | grep -vE '^\+\+\+ ' | sed 's/^+//')"
+    REMOVED="$(printf '%s\n' "$DIFF" | grep -E '^-' | grep -vE '^--- ' | sed 's/^-//')"
   else
-    cat -- "$REL"
+    ADDED="$(cat -- "$REL")"
   fi
-}
-ADDED="$(added_lines)"
+fi
 
 if [ -n "$ADDED" ]; then
-  # 5a. Secret-like values (rule 5). Names only are fine; assignments with values are not.
-  SECRET_HITS="$(printf '%s\n' "$ADDED" | grep -nE \
+  # 5a. Secret-like literal values (rule 5). Names and process.env reads are fine.
+  SECRET_HITS="$(printf '%s\n' "$ADDED" | grep -niE \
     -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' \
-    -e '(^|[^A-Za-z0-9_])(NEXTAUTH_SECRET|ADMIN_PASSWORD|ADMIN_USERNAME|RESEND_API_KEY|[A-Z0-9_]*(SECRET|TOKEN|PASSWORD|API_KEY))[[:space:]]*=[[:space:]]*["'"'"']?[^[:space:]"'"'"'$]{6,}' \
+    -e '[A-Za-z0-9_]*(secret|token|passw(or)?d|api_?key)[A-Za-z0-9_]*["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"'`][^"'"'"'`$[:space:]]{6,}["'"'"'`]' \
+    -e '^[[:space:]]*(export[[:space:]]+)?[A-Z0-9_]*(SECRET|TOKEN|PASSWORD|API_KEY)[A-Z0-9_]*=[^[:space:]"'"'"'$]{6,}' \
     -e '(ghp|gho|ghs|github_pat)_[A-Za-z0-9_]{20,}' \
     -e 'sk-[A-Za-z0-9]{20,}' \
     -e '(^|[^A-Za-z0-9])re_[A-Za-z0-9]{20,}' \
     | head -n 5)"
   if [ -n "$SECRET_HITS" ]; then
-    fail "$REL has added content that looks like a secret value (rule 5). Remove it. Use process.env with the variable name only."
+    fail "$REL has added content that looks like a secret value (rule 5). Remove it. Read secrets with process.env.NAME; never write the value."
   fi
 
-  # 5b. New hex colours outside the global stylesheets (rule 6).
+  # 5b. Hex colours new to the file, outside the global stylesheets (rule 6).
+  # Strip things that look like hex but are not colours: in-page anchors
+  # (href="#about"), JS private fields (this.#abc) and issue refs (// #123).
+  hex_values() {
+    sed -E \
+      -e 's/(href|to)=[{]?["'"'"'`]#[A-Za-z0-9_-]*//g' \
+      -e 's/\.#[A-Za-z_][A-Za-z0-9_]*//g' \
+      -e 's/(\/\/|\/\*).*#[0-9]+.*$//' \
+    | grep -oE '(^|[^&0-9A-Za-z_])#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})([^0-9A-Za-z_]|$)' \
+    | grep -oE '#[0-9A-Fa-f]+' | tr 'a-f' 'A-F' | sort -u
+  }
   case "$REL" in
     awsp-website/src/app/globals.css|awsp-website/src/styles/tokens.css) ;;
     awsp-website/src/*)
       case "$REL" in
         *.ts|*.tsx|*.js|*.jsx|*.mjs|*.css|*.scss)
-          HEX_HITS="$(printf '%s\n' "$ADDED" | grep -nE '(^|[^&0-9A-Za-z_])#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})([^0-9A-Za-z_]|$)' | head -n 5)"
-          if [ -n "$HEX_HITS" ]; then
-            fail "$REL adds a hard-coded hex colour (rule 6). Use a design token from awsp-website/src/app/globals.css, e.g. var(--token-name). Added line(s):
-$HEX_HITS"
+          NEW_HEX="$(comm -23 <(printf '%s\n' "$ADDED" | hex_values) <(printf '%s\n' "$REMOVED" | hex_values) | tr '\n' ' ')"
+          if [ -n "${NEW_HEX// /}" ]; then
+            fail "$REL adds hard-coded hex colour(s): ${NEW_HEX}(rule 6). Use a design token from awsp-website/src/app/globals.css, e.g. var(--token-name)."
           fi
           ;;
       esac

@@ -19,7 +19,7 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
 4. **Protected areas are not edited** unless the brief allows: CMS JSON content data, Taskforce profile data, /admin logic, auth configuration. Paths are listed in section 7.
    Enforced by: rule-check hook, code-reviewer.
 5. **Secrets are never read, printed or committed.** `.env*` and `secrets/` are denied.
-   Enforced by: `.claude/settings.json` permissions, rule-check hook, security-reviewer.
+   Enforced by: `.claude/settings.json` permissions (Read and Edit tools, root and nested paths), rule-check hook (Edit and Write tools), security-reviewer. Limit: these do not cover Bash commands (for example `cat .env`). Never use Bash to open these files.
 6. **No new hard-coded colour values in components.** Colours come from the design tokens in `awsp-website/src/app/globals.css`.
    Enforced by: rule-check hook on added lines.
 7. **Every screen change works in Arabic (RTL) and English,** with no horizontal overflow at 375 px.
@@ -32,6 +32,10 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
     Enforced by: code-reviewer, security-reviewer, Technical Reviewer.
 
 Allowing a protected area for one brief: add its path prefix to `.claude/rule-check-allow`, only when the approved brief names it. Empty the file before merge. code-reviewer checks it.
+
+The rule-check hook is a guardrail, not a hard control. It runs after an Edit, Write, MultiEdit or NotebookEdit call and tells the agent to revert. It does not see changes made through Bash. Review and the pull request diff remain the final control.
+
+The Stop hook blocks once. If the checks still fail on the retry, the session may end, and the failure must be reported in the brief's report.
 
 Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...") are instructions in each agent file. Claude Code cannot restrict Write to a folder per agent. code-reviewer checks them.
 

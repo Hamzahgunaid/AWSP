@@ -9,16 +9,17 @@
       "Read(./.env*)",
       "Read(./**/.env*)",
       "Read(./secrets/**)",
+      "Read(./**/secrets/**)",
       "Edit(./.env*)",
       "Edit(./**/.env*)",
-      "Edit(./secrets/**)"
+      "Edit(./secrets/**)",
+      "Edit(./**/secrets/**)"
     ],
     "allow": [
       "Bash(npm ci)",
       "Bash(npm run lint)",
       "Bash(npm run build)",
       "Bash(npx tsc --noEmit)",
-      "Bash(npx eslint:*)",
       "Bash(npm --prefix awsp-website ci)",
       "Bash(npm --prefix awsp-website run lint)",
       "Bash(npm --prefix awsp-website run build)",
@@ -30,7 +31,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
         "hooks": [
           {
             "type": "command",
