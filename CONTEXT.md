@@ -91,6 +91,26 @@ Brief 000: Repository setup (agent team, rules, hooks, docs). Branch `brief-000-
 ## Next task
 Brief 001: Brand foundation (approved). Runs after Brief 000 is merged.
 
-## Pending
-- Gate 2 decision note text for `docs/decisions/2026-12-03-gate2-design-approval.md`.
-- Follow-up brief: fix the baseline lint errors and audit findings, then make them blocking in CI.
+## Next steps (Product Owner decisions, 2026-12-04)
+
+### Brief 000 (open items)
+- The Product Owner syncs `main` with `claude/awsp-programme-website-2bmXP` and confirms.
+- Then open the pull request with the template and report the CI result (acceptance criteria 10 and 11).
+
+### Brief 000b: repository hardening (approved, follow-up brief)
+- Remove the hard-coded admin credential fallback in `awsp-website/src/lib/auth.ts`. Do not change it before 000b. The Product Owner is checking the Vercel environment variables.
+- CI step that fails if `.claude/rule-check-allow` has entries on a pull request to `main` (completion report item 6).
+- Root `.gitignore` with `.env*` and `secrets/` (item 7).
+- Add `vercel.json`, `awsp-website/vercel.json` and `awsp-website/next.config.ts` to the protected areas (item 9).
+- Pin `actions/checkout` and `actions/setup-node` by commit SHA (item 10).
+
+### Product Owner actions
+- Branch protection on `main` (item 4): the Product Owner sets it in GitHub.
+
+### Deferred (not scheduled)
+- CODEOWNERS for `.claude/`, `scripts/`, `.github/`, `vercel.json`, `awsp-website/next.config.ts` (item 5).
+- PreToolUse Bash hook or Claude Code sandboxing to block Bash access to `.env*` and `secrets/` (item 8).
+- Extend the rule 6 check to `rgb()`, `hsl()` and named colours (item 11).
+
+### Follow-up brief: baseline fixes
+- Fix the 4 baseline lint errors and the audit findings, then make full lint and audit blocking in CI.
