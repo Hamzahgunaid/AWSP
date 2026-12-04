@@ -3,11 +3,11 @@
 ## Project Identity
 - Name: AWSP Programme Website (Aden Water Sector Plan)
 - Client: Ministry of Water and Environment (MWE) / LWSCA – Aden, Yemen
-- Framework: Next.js 14, TypeScript, Tailwind CSS
+- Framework: Next.js 16, TypeScript, Tailwind CSS
 - Deployment: Vercel
 
 ## Architecture Rules
-- App Router (Next.js 14) — use /src/app directory structure
+- App Router (Next.js 16) — use /src/app directory structure
 - All pages use server components by default
 - Client components marked with "use client" only when needed
   (interactivity, hooks, browser APIs)
@@ -103,12 +103,5 @@ Google Fonts used (load in layout.tsx):
 - All images must have descriptive alt text
 - WCAG 2.1 AA colour contrast minimum
 
-## Git Workflow — STRICT RULES
-- ALWAYS work on main branch only
-- NEVER create feature branches under any circumstances
-- NEVER create pull requests
-- After every file change: 
-  git add -A && git commit -m "description" && git push origin main
-- Before starting any work: git checkout main && git pull origin main
-- If you find yourself on a branch: immediately checkout main and merge
-- Zero exceptions to this rule
+## Git Workflow
+Follow the root `CLAUDE.md` (repository root). Its hard rules and workflow apply here and take precedence over this file.

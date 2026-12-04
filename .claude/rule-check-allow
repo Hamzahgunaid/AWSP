@@ -1,0 +1,13 @@
+# rule-check allow-list for the CURRENT brief only.
+#
+# List repository-relative path prefixes that the approved brief allows to be
+# edited despite being protected (CLAUDE.md hard rules 3 and 4). One per line.
+# Example:  awsp-website/public/locales/
+#
+# Rules:
+# - Add an entry only when the approved brief in docs/briefs/ names the area.
+# - code-reviewer checks every entry against the brief.
+# - Empty this file again before the brief's pull request is merged.
+# - .env files and secrets/ can never be allowed.
+#
+# Brief 000: no protected areas allowed.

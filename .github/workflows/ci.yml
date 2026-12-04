@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck, build, lint, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: awsp-website
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: awsp-website/package-lock.json
+
+      - name: Install (lockfile)
+        run: npm ci
+
+      # Blocking checks
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      # Reported, not blocking yet: known baseline failures (see CONTEXT.md).
+      # A follow-up brief fixes them and removes continue-on-error.
+      - name: Lint (full, reported only)
+        id: lint
+        continue-on-error: true
+        run: npm run lint
+
+      - name: Audit (high and above, reported only)
+        id: audit
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+      - name: Report non-blocking results
+        if: always()
+        run: |
+          {
+            echo "## Non-blocking checks"
+            echo ""
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Full lint | ${{ steps.lint.outcome }} |"
+            echo "| npm audit --audit-level=high | ${{ steps.audit.outcome }} |"
+            echo ""
+            echo "Known baseline failures are recorded in CONTEXT.md. They do not block this pull request yet."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.lint.outcome }}" = "failure" ]; then echo "::warning title=Lint::Full lint failed (non-blocking baseline). See the Lint step."; fi
+          if [ "${{ steps.audit.outcome }}" = "failure" ]; then echo "::warning title=Audit::npm audit found high or critical issues (non-blocking baseline). See the Audit step."; fi
