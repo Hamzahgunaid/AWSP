@@ -309,3 +309,80 @@ M1, M3, L1 to L4, L6, L9, L13, L14, L15. None blocks this branch.
 
 ### Files written
 - /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
+
+---
+
+## Re-check 3: donor count (2026-12-05)
+
+Reviewer: ui-design-qa. Branch: brief-003-rtl-figures, PR #37, commit 86aaf94. Scope: docs/briefs/003-home.md, "Donor count decision". Donors are now the calculated figure (35) with the label "Donors" / "المانحون" on Home key figures, the Projects hero KPI strip and the Dashboard KPI tile. The Home source line changed. The Dashboard donor tile has no change line.
+
+### Verdict: PASS (no critical, high or medium findings; 3 low, 1 of them a content note for the Product Owner)
+
+Method: code read (KeyFigures.tsx, ProjectsHero.tsx, DashboardView.tsx lines 176-220, home.css:31-32 and 76-89). Screenshots read by eye: donors-ar-home-375, donors-en-home-1440, donors-ar-projects-375, donors-en-dashboard-1440, donors-ar-dashboard-375. Not opened by eye: the other seven shots (AR Home 1440, EN Home 375, AR and EN Projects at the remaining widths, AR Dashboard 1440, EN Dashboard 375). Those are judged from the same code and from the measurements supplied (no horizontal overflow at 1440 or 375, no reversed symbol values, 0 px start-edge difference in Home cards).
+
+### Screens checked
+| Route | AR | EN | Widths |
+|---|---|---|---|
+| /ar and /en (Home, key figures band) | screenshot 375; 1440 by supplied measurement | screenshot 1440; 375 by code | 1440, 375 |
+| /ar and /en/projects (hero KPI strip) | screenshot 375; 1440 by code | by code | 1440, 375 |
+| /ar and /en/dashboard (KPI row) | screenshot 375 (page is English) | screenshot 1440; 375 by code | 1440, 375 |
+
+### Checks
+| Item | Result | Evidence |
+|---|---|---|
+| Labels match the decision (item 4) | PASS | KeyFigures.tsx:21 "Donors" / "المانحون"; ProjectsHero.tsx:60 "Donors" / "المانحون"; DashboardView.tsx:181 "Donors" / "المانحون". All three show 35, no "+" |
+| Source line matches the decision (item 6) | PASS | KeyFigures.tsx:41-42 matches the approved EN and AR text exactly. Two lines at 375 in AR, inside the padding, start-aligned (right in AR). One line at 1440 EN |
+| Source line contrast | PASS | home.css:31-32: 13 px `--surface` on `--blue-700`, about 5.4:1, above 4.5:1 |
+| Home key figures, AR 375 | PASS | "35" and "المانحون" sit flush right in their card, same edge as "8" and "مديريات مشمولة". Fifth card ("12") spans full width. No clipping |
+| Home key figures, EN 1440 | PASS | Five equal cards in one row. "35" and "Donors" flush left, same baseline as neighbours |
+| Projects hero KPI strip, AR 375 | PASS | ">$51M", "8", "194" in one row, "35" wraps to a second row, flush right with its label. No overflow. Order of symbols correct |
+| Projects hero KPI strip, labels | PASS | 12 px uppercase label in `--blue-100` on `--blue-700` (about 4.9:1, above 4.5:1). Value 32 px white on Blue 700 |
+| Dashboard donor tile without delta (see L16) | PASS with note | EN 1440: tile is the same height as its neighbours (grid stretch). Value "35" lines up with the other three values. The note line "Bilateral · multilateral · INGO" sits where the delta row is on the others, so the tile ends with a gap of about one line at the bottom. It reads as a tile with one fewer row, not as a broken tile. At 375 the tiles stack, so the missing row only makes this card slightly shorter |
+| Dashboard tile logic | PASS | DashboardView.tsx:202 skips the delta block when `deltaEn` is empty. The note row keeps its `marginTop: 6px`, so there is no collapsed or doubled gap. The Phase Completion tile (flat trend) still shows its delta, so the skip applies only to the donor tile |
+| Dashboard AR page | PASS (known limit) | Renders in English with RTL alignment (`useState('en')`, Brief 004). "35" and "DONORS" are flush right. Not a defect of this change |
+| Logical CSS only | PASS | No left or right added. `marginInlineStart` on the unit span is unchanged. `align-self: flex-start` still carries the Home values |
+| Tokens, no new hex | PASS | Changed lines use `var(--blue-700)`, `var(--surface)`, `var(--blue-100)`, `var(--text-muted)` only |
+| Overflow at 375 | PASS | Measured, none on Home, Projects or Dashboard. Screenshots agree |
+| Keyboard, targets | PASS (unchanged) | Home figure cards remain links (min-height 44, focus ring from globals.css). The Donors card links to /dashboard as before |
+| Directional icons, alt text | PASS | No icon or image changed |
+
+### Findings
+
+#### Critical / High / Medium
+None.
+
+#### Low
+
+L16. Low. Dashboard donor tile is one row shorter inside its card.
+- File: awsp-website/src/components/Dashboard/DashboardView.tsx:201-214.
+- Issue: at 1440 the Donors tile has a blank band at the bottom where the other tiles have a note row after the delta row. It is a mild imbalance, visible only when the four tiles sit side by side.
+- Judgement: acceptable. The label, value and note line up with the other tiles, and an empty delta row would only add a blank line. No fix needed. If the Product Owner wants it tidier, a sourced delta can be added later (the code already supports it), or the tile can be given the same bottom note row.
+
+L17. Low (content, for the Product Owner). The Donors tile note "Bilateral · multilateral · INGO" (DashboardView.tsx:181) groups donors into types that the donor count does not use. The count is distinct names from the project data, with five local and government sources excluded. A reader may take the note as a breakdown of the 35. The note was not part of this decision, so it is not changed here.
+- Suggested action: confirm the note is still wanted beside an exact calculated figure, or replace it in Brief 004 with a sourced line such as the counting rule.
+
+L18. Low (carried, for Brief 004). Two Dashboard items near the donor tile still look wrong on Arabic pages. They were not touched by this change.
+- In the AR 375 shot the Phase Completion note reads "of 12 phases done or active 3" (words in the wrong order, English text in an RTL row). Same family as L13.
+- The Dashboard "Top Donors & Partners" list is typed in and contradicts the project data (already first on the Brief 004 CONTEXT.md notes, decision item 8).
+
+### Earlier findings touched by this change
+- L14 (conflicting donor figures "20+", "22+" and 22 across Home, Projects hero and Dashboard): CLOSED for the three figures. All three now show 35 from `donorCount()`. The typed "Top Donors & Partners" list remains a separate conflict (L18).
+- M4 (source line): stays closed. The new wording still names both sources and no longer mentions donors as a published figure, which matches the decision.
+
+### Pass or fail per check (this round)
+| Check | Result |
+|---|---|
+| AR and EN both work | PASS |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (measured) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA, white on Blue 700 rule | PASS |
+| Keyboard access | PASS (unchanged) |
+| Directional icons flip, alt text | PASS (no change) |
+| Labels match the decision | PASS |
+
+### Still open
+M1, M3, L1 to L4, L6, L9, L13, L15, L16, L17, L18. None blocks this branch.
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
