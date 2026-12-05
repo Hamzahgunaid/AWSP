@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import BrandLockup from '@/components/Shared/BrandLockup';
 import { MAIN_NAV } from '@/config/navigation';
+import { FRAMEWORK_PDF, frameworkPdfAvailable } from '@/config/features';
 import { otherLocalePath, otherLocaleUrl } from './LanguageToggle';
 
 // Global shell footer (Gate 2, Brief 002). Light background, content already
 // on the live site only. Layout rules: globals.css (.site-footer).
 
-const FRAMEWORK_PDF = '/docs/AWSP_Development_Framework.pdf';
 const TASKFORCE_EMAIL = 'taskforce@awsp.gov.ye';
 
 export default function SiteFooter({ locale }: { locale: string }) {
@@ -24,7 +24,7 @@ export default function SiteFooter({ locale }: { locale: string }) {
   return (
     <footer className="site-footer" style={{ fontFamily: ff }}>
       <div className="wrap">
-        <div className="site-footer__grid">
+        <div className={frameworkPdfAvailable ? 'site-footer__grid' : 'site-footer__grid site-footer__grid--3'}>
           {/* Column 1: lockup and mission line */}
           <div className="site-footer__brand">
             <Link href={`/${locale}`} className="site-footer__brand-link">
@@ -53,7 +53,8 @@ export default function SiteFooter({ locale }: { locale: string }) {
             </ul>
           </nav>
 
-          {/* Resources */}
+          {/* Resources: its only link is the Framework PDF, so the column hides with it (D3b). */}
+          {frameworkPdfAvailable && (
           <div className="site-footer__col">
             <h2 className="site-footer__heading">{isAr ? 'الموارد' : 'Resources'}</h2>
             <ul>
@@ -64,6 +65,7 @@ export default function SiteFooter({ locale }: { locale: string }) {
               </li>
             </ul>
           </div>
+          )}
 
           {/* Programme Info: contact details already on the live site */}
           <div className="site-footer__col">

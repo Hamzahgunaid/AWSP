@@ -19,7 +19,7 @@
     "description_en": "LWSCA is the primary operational authority for water and sanitation services in Aden, contributing field expertise, infrastructure data, and technical input to the AWSP planning process.",
     "description_ar": "المؤسسة المحلية للمياه والصرف الصحي في عدن هي السلطة التشغيلية الرئيسية لخدمات المياه والصرف الصحي في عدن، وتساهم بالخبرة الميدانية وبيانات البنية التحتية والمدخلات التقنية في عملية تخطيط AWSP.",
     "logo_src": "/images/logo-lwsca.png",
-    "href": "#contact"
+    "href": "/contact"
   },
   {
     "id": "taskforce",

@@ -1,8 +1,7 @@
 import Link from 'next/link';
+import { FRAMEWORK_PDF, frameworkPdfAvailable } from '@/config/features';
 
 // Call-to-action band (Brief 003 section 9). Blue 700, white text. Approved text, verbatim.
-
-const FRAMEWORK_PDF = '/docs/AWSP_Development_Framework.pdf';
 
 export default function HomeCTA({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
@@ -24,9 +23,11 @@ export default function HomeCTA({ locale }: { locale: string }) {
           <Link href={`/${locale}/contact`} className="btn btn-light home-btn">
             {isAr ? 'تواصل معنا' : 'Contact Us'}
           </Link>
-          <a href={FRAMEWORK_PDF} download className="btn home-btn home-btn--outline-light">
-            {isAr ? 'تحميل الإطار' : 'Download the Framework'}
-          </a>
+          {frameworkPdfAvailable && (
+            <a href={FRAMEWORK_PDF} download className="btn home-btn home-btn--outline-light">
+              {isAr ? 'تحميل الإطار' : 'Download the Framework'}
+            </a>
+          )}
         </div>
       </div>
     </section>

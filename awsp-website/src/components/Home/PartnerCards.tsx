@@ -40,7 +40,8 @@ export default function PartnerCards({ locale }: { locale: string }) {
 
         <ul className="home-partners">
           {partnersData.map(p => {
-            const external = p.href.startsWith('http');
+            // Off-site links (including protocol-relative ones) open in a new tab with noopener.
+            const external = /^(https?:)?\/\//i.test(p.href.trim());
             const style = STYLE[p.id];
             return (
               <li key={p.id}>

@@ -85,10 +85,10 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 - **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 003: Home. Branch `brief-003-home`, stacked on Brief 002 (PR #33, open). Pull request to `main` opened, awaiting Technical Reviewer merge after #32 and #33.
+Brief 003: Home. Merged to `main` in PR #34 (Briefs 001 and 002 merged in PR #32 and PR #33). The Product Owner decisions of 2026-12-05 are in a follow-up pull request from branch `brief-003-home-decisions` (PR #35), awaiting Technical Reviewer merge.
 
 ## Next task
-Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Product Owner decisions D1 to D4 of Brief 003 are pending.
+Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Brief 003 decisions are recorded in its brief.
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -127,21 +127,28 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
 - `--header-h` is 64 px on mobile and 82 px from 768 px. `AboutSubNav` follows it. Page hero paddings still use a fixed 74 px (page briefs).
 - Product Owner decisions D1 to D7 (2026-12-05) are recorded in the brief: Arabic accessible names on Arabic pages with `lang` attributes; skip link on every page; compact 40 px lockup from 768 to 1023 px, 52 px from 1024 px; footer language link keeps the query string and hash.
 - Open:
-  - `/docs/` files are not in the repository, so these links return 404: `AWSP_Development_Framework.pdf` (footer, Home, About, Knowledge), `2025_04_30_Vol_A_Diagnostic_Study_Summary_Report_and_Roadmap_Arabic_Final.pdf` and `AWSP_Website_Specification_v1_2.pdf` (Knowledge, from `src/data/documents.json`). The Product Owner supplies the Framework PDF (D2).
+  - `/docs/` files are not in the repository, so these links return 404: `AWSP_Development_Framework.pdf` (Knowledge; footer, Home and About hide it while `frameworkPdfAvailable` is false, Brief 003), `2025_04_30_Vol_A_Diagnostic_Study_Summary_Report_and_Roadmap_Arabic_Final.pdf` and `AWSP_Website_Specification_v1_2.pdf` (Knowledge, from `src/data/documents.json`). The Product Owner supplies the Framework PDF (D2).
   - With `investEnabled` on, the header Partner with Us button shows from 1024 px; between 768 and 1023 px it has no room. Settled in the Invest brief (D6).
   - English-page toggle name: closed in Brief 003 ("Switch to Arabic").
   - Install banner name on Arabic pages: closed in Brief 003 ("خطة قطاع المياه في عدن", `lang="ar"`).
 
-### Brief 003: Home (built, pull request open)
+### Brief 003: Home (merged in PR #34; decisions in PR #35)
 - Done: Home rebuilt with nine sections in board order (hero, key figures, why invest now, plan progress, priority areas, where we work, partners, latest news, call to action). Ticker, scroll indicator, snapshot cards and old news section removed (`KPIBand`, `NewsStrip`, `SnapshotCards` deleted). Styles in `src/app/[locale]/home.css`; live figures in `src/components/Home/homeData.ts`.
 - Carried over from Brief 002: English toggle "Switch to Arabic"; header and mobile panel menus named "Main navigation" / "التنقل الرئيسي"; footer menu named "Footer navigation" / "روابط التذييل"; install banner mark named in Arabic with `lang="ar"` on Arabic pages (`BrandMark` takes `label` and `lang`).
-- Defaults built, awaiting the Product Owner: D1 key figures computed from data (194, $78.4M, 8 districts, 40 donors, 12 phases); D2 summary "1 of 12" and next milestone from the earliest-ending phase in progress (December 2025, in the past because statuses in `phases.json` are stale); D3 fact check of the four Diagnostic Study figures blocked (no PDF in `public/docs/`); D4 English project titles use the intervention and district fallback (`name_en` is empty).
+- Product Owner decisions D1 to D4 and follow-ups (2026-12-05) are recorded in the brief:
+  - Total investment ">$51M" and donors "20+" come from `src/config/publishedFigures.ts` (published figures; replace with calculated values in Stage 2). Projects, districts and phases are calculated.
+  - The next milestone is the earliest future end date among the phases in progress; with none, the line is hidden. Home is generated at build time, so the date is compared at build: a date that passes between deploys stays until the next build.
+  - AC3 closed by the Product Lead's check against the Diagnostic Study Vol. A (all four figures match).
+  - `frameworkPdfAvailable` in `src/config/features.ts` (default false) hides every Framework download: Home hero, Home call-to-action band, footer Resources (column hidden), About hero and About framework section.
+  - LWSCA partner link changed in `partners.json` to `/contact`; Home adds the page language.
+  - Home map has an accessible name, and scroll-wheel zoom starts only after a click or focus.
+  - News dates on Home are formatted in the page language.
 - Open:
-  - Framework PDF still 404 (Brief 002 D2).
-  - LWSCA partner link is `#contact` in `partners.json` (protected data); it points to no anchor on Home.
-  - Map tiles show "API KEY REQUIRED" in the test environment; confirm on the Vercel preview.
-  - Map has no accessible name and its markers are not keyboard reachable (wording needs approval). The reused map also catches the mouse wheel on Home.
-  - Map tooltips build HTML from project text without escaping (`ProjectsMap.tsx`, existing); fix before any project-write API exists.
-  - "At a glance" uses Eastern Arabic digits while the rest of Home uses Western digits (locked wording).
-  - News dates are stored in English only, so Arabic pages show them in English.
+  - Framework PDF not yet supplied (set `frameworkPdfAvailable` to true once it is in `public/docs/`).
+  - The Knowledge page still lists the Framework and other PDFs from `documents.json` (protected data); those links return 404.
+  - "At a glance" keeps Eastern Arabic digits (Product Owner decision).
 
+### For Brief 004 (Product Owner, 2026-12-05)
+- **Security:** map tooltips build HTML from project text without escaping (`src/components/Projects/ProjectsMap.tsx`). Escape the values or pass a DOM node.
+- **Map tiles failing:** CARTO tiles show "API KEY REQUIRED". They also fail on the live site.
+- **Keyboard access to markers:** map markers cannot be reached or opened by keyboard.

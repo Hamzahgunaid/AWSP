@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FRAMEWORK_PDF, frameworkPdfAvailable } from '@/config/features';
 
 export default function AboutHero({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
@@ -58,7 +59,8 @@ export default function AboutHero({ locale }: { locale: string }) {
         </p>
 
         <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-          <a href="/docs/AWSP_Development_Framework.pdf" download
+          {frameworkPdfAvailable && (
+          <a href={FRAMEWORK_PDF} download
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',
               padding: '14px 24px', fontSize: '15px', fontWeight: '600',
@@ -73,6 +75,7 @@ export default function AboutHero({ locale }: { locale: string }) {
               <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </a>
+          )}
           <Link href={`/${locale}/contact`}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '10px',

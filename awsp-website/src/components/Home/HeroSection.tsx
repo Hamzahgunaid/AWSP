@@ -1,9 +1,8 @@
 import Link from 'next/link';
+import { FRAMEWORK_PDF, frameworkPdfAvailable } from '@/config/features';
 
 // Home hero (Gate 2 Home board, Brief 003 section 1). Blue 50, dark text.
 // No photo yet: the right column shows the existing "At a glance" list as a card.
-
-const FRAMEWORK_PDF = '/docs/AWSP_Development_Framework.pdf';
 
 // Existing "At a glance" text (live site), unchanged.
 const AT_A_GLANCE = [
@@ -41,12 +40,14 @@ export default function HeroSection({ locale }: { locale: string }) {
                 <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
+            {frameworkPdfAvailable && (
             <a href={FRAMEWORK_PDF} download className="btn btn-secondary home-btn">
               {isAr ? 'تحميل الإطار' : 'Download the Framework'}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
+            )}
           </div>
         </div>
 
