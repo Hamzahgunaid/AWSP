@@ -194,3 +194,195 @@ L12. Low (carried, not new). The LWSCA card link text "Contact LWSCA" is now a d
 
 ### Files written
 - /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
+
+---
+
+## Re-check: RTL figures fix (2026-12-05)
+
+Reviewer: ui-design-qa. Branch: brief-003-rtl-figures. Scope: `LtrValue` (`<bdi dir="ltr" class="ltr-value">`) on Home key figures, Why invest values, featured project costs, Projects hero and Dashboard.
+
+### Verdict: FAIL (1 high, 1 medium, 2 low). Symbol placement is fixed everywhere checked. Start-edge alignment regressed for two Why invest values.
+
+Method: 10 Arabic screenshots read (Home figures, facts, featured; Projects hero; Dashboard top, at 1440 and 375). Code read: LtrValue.tsx, WhyInvest.tsx, home.css, globals.css:278-279. Overflow, 44 px targets and the reversed-symbol browser check are taken from the results supplied. Not checked by eye: any EN screenshot (none supplied; judged from code) and the Dashboard legend (below the supplied top-of-page shots; judged from code only).
+
+### Screens checked
+| Route | AR | EN | Widths |
+|---|---|---|---|
+| /ar and /en (Home: key figures, Why invest, featured projects) | screenshots | code only | 1440, 375 |
+| /ar and /en/projects (hero figures) | screenshots | code only | 1440, 375 |
+| /ar and /en/dashboard (top of page) | screenshot (page is English) | code only | 1440, 375 |
+
+### Findings
+
+H1. High. "42.4%" and "36%" sit at the left (end) edge of their cards on Arabic pages instead of the right (start) edge.
+- File: awsp-website/src/app/[locale]/home.css:101 (`.home-fact__value`), applied through awsp-website/src/components/Home/WhyInvest.tsx:37.
+- Evidence: rtl-home-facts-1440 and rtl-home-facts-375. "1.8 مليون" and "88 من 112" are flush right with their labels. "42.4%" and "36%" are flush left, so the four cards look inconsistent and the value is detached from its right-aligned label.
+- Cause: `.home-fact` is a column flex container, so the `<bdi>` becomes a full-width block item. Its own `direction: ltr` makes `text-align: start` resolve to left. The key figures avoid this because `.home-figures__value` has `align-self: flex-start` (home.css:88), which follows the RTL parent.
+- Fix: add `align-self: flex-start` to `.home-fact__value` (same as the key figures). Alternative: `text-align: end` is wrong in EN, so prefer `align-self`. Re-shoot AR 1440 and 375.
+
+M5. Medium. Dashboard heading "12-Phase Programme Roadmap" renders as "PHASE PROGRAMME ROADMAP-12" on Arabic pages. The number and hyphen move to the wrong end, which is the same bidi fault the brief fixes.
+- File: awsp-website/src/app/[locale]/dashboard/page.tsx:225 (English string `'12-Phase Programme Roadmap'` in an RTL context).
+- Evidence: rtl-dashboard-1440, roadmap card title.
+- Why the automated check missed it: it looks for symbol values, not a leading number with a hyphen.
+- Fix: wrap the English string in `<bdi dir="ltr">` (or give the h3 `dir="ltr"` when the string is English), or resolve it in Brief 004 when the Dashboard locale is fixed. Product Owner to decide whether it is in scope here.
+
+L13. Low. Dashboard text is English with RTL layout on Arabic pages: arrows in "→ All updates" and "→ View detailed roadmap" point right (toward the end), and the metric sub-lines such as "+2 this quarter ↑" are right-aligned English. Values and deltas themselves read correctly ("$51.9 M", "+$4.2M YTD", "28 %", "+12 vs last quarter"). Already recorded for Brief 004. Not a defect of this fix.
+
+L14. Low (content, for the Product Owner). Home key figures say "20+" partners and donors; the Projects hero says "22+" donors; the Dashboard says 22 active donors. The labels differ, but readers may see a conflict. Locked or published text, so not changed here.
+
+### What passed
+
+| Item | Result | Evidence |
+|---|---|---|
+| ">$51M" and "20+" on Home (AR) | PASS | Correct order at 1440 and 375, flush right, aligned with labels |
+| Key figures at 375 | PASS | Two-column grid, fifth card spans, no clipping. ">$51M" fits its card |
+| "42.4%", "36%" symbol placement | PASS | "%" is on the right of the digits. The edge alignment fails (H1) |
+| "1.8 مليون", "88 من 112" stay RTL | PASS | Read correctly, flush right |
+| Featured project costs "$4.0M", "$3.9M", "$3.4M" | PASS | "$" first, "M" last, on the start side of the row with the year beside them, at 1440 and 375 |
+| Projects hero ">$51M", "22+", "194", "8" | PASS | Correct order. Values share the right edge with their labels. At 375 the fourth figure wraps below, still right-aligned |
+| Dashboard values and deltas (28 %, 22, $51.9 M, 194, "+2", "+$4.2M YTD", "+12") | PASS | Correct order and right-aligned with labels at 1440 and 375 |
+| Dashboard legend | NOT SEEN | Code uses `LtrValue` (page.tsx:405, via `isLatinValue`). Needs a screenshot below the fold |
+| No horizontal overflow | PASS | Measured 1440 to 360; no overflow visible in the 375 shots |
+| 44 px targets | PASS | Measured |
+| Logical CSS | PASS | `.ltr-value` uses `direction` and `unicode-bidi` only. No left or right added in LtrValue.tsx or globals.css:279 |
+| No new hex | PASS | Fix adds none |
+| Contrast | PASS | Colours unchanged. White on Blue 700 band and Blue 700 on Blue 50 as before |
+| EN no visual regression | PASS (code only) | In an LTR parent, `dir="ltr"` and `direction: ltr` change nothing. `align-self: flex-start` on key figures is unchanged. In EN the Why invest values also start at the left. No EN screenshot was supplied; the Product Owner may want one EN shot of Why invest and Featured to confirm |
+
+### Pass or fail per check (this round)
+| Check | Result |
+|---|---|
+| AR and EN both work | FAIL (H1 on AR) |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (measured) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA | PASS |
+| Keyboard and targets | PASS (unchanged, 44 px measured) |
+| Directional icons flip, alt text | PASS (not changed by this fix; L13 for Dashboard) |
+
+### To re-pass
+Fix H1 and re-shoot rtl-home-facts at 1440 and 375 in AR, plus one EN shot. Decide M5 (fix now or Brief 004). Capture the Dashboard legend.
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
+
+---
+
+## Re-check 2: RTL figures fix (2026-12-05)
+
+Reviewer: ui-design-qa. Branch: brief-003-rtl-figures at commit 8476c3a. Scope: H1, M5 and the Dashboard legend from the previous re-check.
+
+### Verdict: PASS (no critical, high or medium findings open). H1 and M5 are closed. The legend colon (L15, low) is acceptable to defer to Brief 004.
+
+Method: code read (home.css:101, dashboard/page.tsx:225 and 405). Screenshots read: rtl-home-facts-ar-375, rtl-home-facts-ar-1440, rtl-home-facts-en-375, rtl-dashboard-heading, rtl-dashboard-legend. Not opened by eye: rtl-home-facts-en-1440 (judged from the EN 375 shot and the supplied measurement). The 0 px start-edge measurements are taken from the results supplied; the shots agree with them.
+
+### Checks
+| Item | Result | Evidence |
+|---|---|---|
+| H1: "42.4%" and "36%" start edge (AR) | CLOSED | home.css:101 now has `align-self: flex-start`. In AR 375 and AR 1440 all four values ("1.8 مليون", "42.4%", "88 من 112", "36%") sit flush right with their labels. "%" is on the right of the digits |
+| EN no regression | PASS | EN 375: all four values flush left with their labels, same as before. Order "1.8 million", "42.4%", "88 of 112", "36%" is intact. No overflow or clipping |
+| 375 layout | PASS | Two-column grid, no clipping in AR or EN |
+| M5: roadmap heading | CLOSED | page.tsx:225 wraps the English string in `LtrValue`. The shot reads "12-PHASE PROGRAMME ROADMAP", in order |
+| Dashboard legend | SEEN | "Under 20", "20-24", "25-29", "30+" and "Number of projects" read correctly. The size label reads ":SIZE BY" (see L15) |
+| Logical CSS | PASS | `align-self: flex-start` is direction-aware. No left or right added |
+| Tokens, no new hex | PASS | Only a layout property added. No colour change |
+| Contrast, keyboard, targets, overflow | PASS | Unchanged by this fix; no overflow at 375 (measured) |
+
+### Finding
+L15. Low. Dashboard legend shows ":SIZE BY" with the colon at the wrong end on Arabic pages.
+- File: awsp-website/src/app/[locale]/dashboard/page.tsx, legend block near line 403 (the "SIZE BY" label is English text in an RTL row, so the colon moves to the start).
+- Judgement: acceptable to defer to Brief 004. The label is decorative-scale (uppercase small caption), the meaning is clear, and the whole Dashboard is English inside an RTL page, which Brief 004 resolves with a proper Arabic locale. Fixing only this label would leave the arrows and metric sub-lines (L13) in the same state, so a partial fix adds little. Condition: keep it recorded in CONTEXT.md for Brief 004 and make sure Brief 004 lists it as an acceptance check. If the Product Owner wants a quick fix first, wrapping the label in `LtrValue` is a one-line change.
+
+### Pass or fail per check (this round)
+| Check | Result |
+|---|---|
+| AR and EN both work | PASS |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (measured) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA | PASS |
+| Keyboard access | PASS (unchanged) |
+| Directional icons flip, alt text | PASS (L13 for Dashboard stays with Brief 004) |
+
+### Still open
+M1, M3, L1 to L4, L6, L9, L13, L14, L15. None blocks this branch.
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
+
+---
+
+## Re-check 3: donor count (2026-12-05)
+
+Reviewer: ui-design-qa. Branch: brief-003-rtl-figures, PR #37, commit 86aaf94. Scope: docs/briefs/003-home.md, "Donor count decision". Donors are now the calculated figure (35) with the label "Donors" / "المانحون" on Home key figures, the Projects hero KPI strip and the Dashboard KPI tile. The Home source line changed. The Dashboard donor tile has no change line.
+
+### Verdict: PASS (no critical, high or medium findings; 3 low, 1 of them a content note for the Product Owner)
+
+Method: code read (KeyFigures.tsx, ProjectsHero.tsx, DashboardView.tsx lines 176-220, home.css:31-32 and 76-89). Screenshots read by eye: donors-ar-home-375, donors-en-home-1440, donors-ar-projects-375, donors-en-dashboard-1440, donors-ar-dashboard-375. Not opened by eye: the other seven shots (AR Home 1440, EN Home 375, AR and EN Projects at the remaining widths, AR Dashboard 1440, EN Dashboard 375). Those are judged from the same code and from the measurements supplied (no horizontal overflow at 1440 or 375, no reversed symbol values, 0 px start-edge difference in Home cards).
+
+### Screens checked
+| Route | AR | EN | Widths |
+|---|---|---|---|
+| /ar and /en (Home, key figures band) | screenshot 375; 1440 by supplied measurement | screenshot 1440; 375 by code | 1440, 375 |
+| /ar and /en/projects (hero KPI strip) | screenshot 375; 1440 by code | by code | 1440, 375 |
+| /ar and /en/dashboard (KPI row) | screenshot 375 (page is English) | screenshot 1440; 375 by code | 1440, 375 |
+
+### Checks
+| Item | Result | Evidence |
+|---|---|---|
+| Labels match the decision (item 4) | PASS | KeyFigures.tsx:21 "Donors" / "المانحون"; ProjectsHero.tsx:60 "Donors" / "المانحون"; DashboardView.tsx:181 "Donors" / "المانحون". All three show 35, no "+" |
+| Source line matches the decision (item 6) | PASS | KeyFigures.tsx:41-42 matches the approved EN and AR text exactly. Two lines at 375 in AR, inside the padding, start-aligned (right in AR). One line at 1440 EN |
+| Source line contrast | PASS | home.css:31-32: 13 px `--surface` on `--blue-700`, about 5.4:1, above 4.5:1 |
+| Home key figures, AR 375 | PASS | "35" and "المانحون" sit flush right in their card, same edge as "8" and "مديريات مشمولة". Fifth card ("12") spans full width. No clipping |
+| Home key figures, EN 1440 | PASS | Five equal cards in one row. "35" and "Donors" flush left, same baseline as neighbours |
+| Projects hero KPI strip, AR 375 | PASS | ">$51M", "8", "194" in one row, "35" wraps to a second row, flush right with its label. No overflow. Order of symbols correct |
+| Projects hero KPI strip, labels | PASS | 12 px uppercase label in `--blue-100` on `--blue-700` (about 4.9:1, above 4.5:1). Value 32 px white on Blue 700 |
+| Dashboard donor tile without delta (see L16) | PASS with note | EN 1440: tile is the same height as its neighbours (grid stretch). Value "35" lines up with the other three values. The note line "Bilateral · multilateral · INGO" sits where the delta row is on the others, so the tile ends with a gap of about one line at the bottom. It reads as a tile with one fewer row, not as a broken tile. At 375 the tiles stack, so the missing row only makes this card slightly shorter |
+| Dashboard tile logic | PASS | DashboardView.tsx:202 skips the delta block when `deltaEn` is empty. The note row keeps its `marginTop: 6px`, so there is no collapsed or doubled gap. The Phase Completion tile (flat trend) still shows its delta, so the skip applies only to the donor tile |
+| Dashboard AR page | PASS (known limit) | Renders in English with RTL alignment (`useState('en')`, Brief 004). "35" and "DONORS" are flush right. Not a defect of this change |
+| Logical CSS only | PASS | No left or right added. `marginInlineStart` on the unit span is unchanged. `align-self: flex-start` still carries the Home values |
+| Tokens, no new hex | PASS | Changed lines use `var(--blue-700)`, `var(--surface)`, `var(--blue-100)`, `var(--text-muted)` only |
+| Overflow at 375 | PASS | Measured, none on Home, Projects or Dashboard. Screenshots agree |
+| Keyboard, targets | PASS (unchanged) | Home figure cards remain links (min-height 44, focus ring from globals.css). The Donors card links to /dashboard as before |
+| Directional icons, alt text | PASS | No icon or image changed |
+
+### Findings
+
+#### Critical / High / Medium
+None.
+
+#### Low
+
+L16. Low. Dashboard donor tile is one row shorter inside its card.
+- File: awsp-website/src/components/Dashboard/DashboardView.tsx:201-214.
+- Issue: at 1440 the Donors tile has a blank band at the bottom where the other tiles have a note row after the delta row. It is a mild imbalance, visible only when the four tiles sit side by side.
+- Judgement: acceptable. The label, value and note line up with the other tiles, and an empty delta row would only add a blank line. No fix needed. If the Product Owner wants it tidier, a sourced delta can be added later (the code already supports it), or the tile can be given the same bottom note row.
+
+L17. Low (content, for the Product Owner). The Donors tile note "Bilateral · multilateral · INGO" (DashboardView.tsx:181) groups donors into types that the donor count does not use. The count is distinct names from the project data, with five local and government sources excluded. A reader may take the note as a breakdown of the 35. The note was not part of this decision, so it is not changed here.
+- Suggested action: confirm the note is still wanted beside an exact calculated figure, or replace it in Brief 004 with a sourced line such as the counting rule.
+
+L18. Low (carried, for Brief 004). Two Dashboard items near the donor tile still look wrong on Arabic pages. They were not touched by this change.
+- In the AR 375 shot the Phase Completion note reads "of 12 phases done or active 3" (words in the wrong order, English text in an RTL row). Same family as L13.
+- The Dashboard "Top Donors & Partners" list is typed in and contradicts the project data (already first on the Brief 004 CONTEXT.md notes, decision item 8).
+
+### Earlier findings touched by this change
+- L14 (conflicting donor figures "20+", "22+" and 22 across Home, Projects hero and Dashboard): CLOSED for the three figures. All three now show 35 from `donorCount()`. The typed "Top Donors & Partners" list remains a separate conflict (L18).
+- M4 (source line): stays closed. The new wording still names both sources and no longer mentions donors as a published figure, which matches the decision.
+
+### Pass or fail per check (this round)
+| Check | Result |
+|---|---|
+| AR and EN both work | PASS |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (measured) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA, white on Blue 700 rule | PASS |
+| Keyboard access | PASS (unchanged) |
+| Directional icons flip, alt text | PASS (no change) |
+| Labels match the decision | PASS |
+
+### Still open
+M1, M3, L1 to L4, L6, L9, L13, L15, L16, L17, L18. None blocks this branch.
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)

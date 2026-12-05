@@ -275,6 +275,9 @@ html[dir='rtl'] .lead { font-family: var(--font-ar); }
 
 [dir='rtl'] .icon-dir { transform: scaleX(-1); }
 
+/* Figures that read left to right in both languages (LtrValue, Brief 003 RTL fix). */
+.ltr-value { direction: ltr; unicode-bidi: isolate; }
+
 :focus-visible {
   /* No border-radius here: the outline follows each control's own shape
      (rounded on pills and buttons, square on plain links). */

@@ -1,3 +1,5 @@
+import LtrValue, { isLatinValue } from '@/components/Shared/LtrValue';
+
 // Why invest now (Brief 003 section 3). Approved text, verbatim.
 
 const FACTS = [
@@ -28,7 +30,13 @@ export default function WhyInvest({ locale }: { locale: string }) {
         <ul className="home-facts">
           {FACTS.map(f => (
             <li key={f.en} className="home-fact">
-              <span className="home-fact__value">{isAr ? f.valueAr : f.valueEn}</span>
+              {(() => {
+                const v = isAr ? f.valueAr : f.valueEn;
+                // "42.4%" and "36%" read left to right; "1.8 مليون" and "88 من 112" stay Arabic.
+                return isLatinValue(v)
+                  ? <LtrValue className="home-fact__value">{v}</LtrValue>
+                  : <span className="home-fact__value">{v}</span>;
+              })()}
               <span className="home-fact__label">{isAr ? f.ar : f.en}</span>
             </li>
           ))}

@@ -11,7 +11,7 @@ type Phase = (typeof phases)[number];
 /** District values in the project data that are not districts (D1 counting rule). */
 const NON_DISTRICT_VALUES = new Set(['Water Sources', 'Multi-district']);
 
-/** Figures calculated from the data. Total investment and donors are published figures (src/config/publishedFigures.ts, D1). */
+/** Figures calculated from the data. Total investment is a published figure (src/config/publishedFigures.ts, D1); donors come from src/lib/figures.ts. */
 export function keyFigures() {
   const districts = new Set(
     projects.map(p => p.district_en).filter(d => d && !NON_DISTRICT_VALUES.has(d)),

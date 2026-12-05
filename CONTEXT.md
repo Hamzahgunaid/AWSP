@@ -136,12 +136,13 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
 - Done: Home rebuilt with nine sections in board order (hero, key figures, why invest now, plan progress, priority areas, where we work, partners, latest news, call to action). Ticker, scroll indicator, snapshot cards and old news section removed (`KPIBand`, `NewsStrip`, `SnapshotCards` deleted). Styles in `src/app/[locale]/home.css`; live figures in `src/components/Home/homeData.ts`.
 - Carried over from Brief 002: English toggle "Switch to Arabic"; header and mobile panel menus named "Main navigation" / "التنقل الرئيسي"; footer menu named "Footer navigation" / "روابط التذييل"; install banner mark named in Arabic with `lang="ar"` on Arabic pages (`BrandMark` takes `label` and `lang`).
 - Product Owner decisions D1 to D4, follow-ups and the PR #35 decisions (2026-12-05) are recorded in the brief:
-  - Total investment ">$51M" and donors "20+" come from `src/config/publishedFigures.ts` (published figures; replace with calculated values in Stage 2). Projects, districts and phases are calculated.
+  - Total investment ">$51M" comes from `src/config/publishedFigures.ts` (published figure; replace with a calculated value in Stage 2). Projects, districts and phases are calculated.
+  - Donors are calculated by `donorCount()` in `src/lib/figures.ts` (donor count decision): distinct `donor_en` values, trimmed, blanks and five local and government sources excluded (35 on 2026-12-05). One label, "Donors" / "المانحون", and the exact number on Home, the Projects hero and the Dashboard. "Majour" stays counted until the Taskforce confirms it.
   - The next milestone is the earliest future end date among the phases in progress; with none, the line is hidden. Home is regenerated on the first visit after 24 hours (`revalidate = 86400`), so a passed date hides about a day later without a new deploy. The JSON in `src/data/` is read at build time, so content edits (including phase statuses) still need a new deploy to show.
   - AC3 closed by the Product Lead's check against the Diagnostic Study Vol. A (all four figures match).
   - `frameworkPdfAvailable` in `src/config/features.ts` (default false) hides every Framework download: Home hero, Home call-to-action band, footer Resources (column hidden), About hero and About framework section.
   - LWSCA partner link changed in `partners.json` to `/contact`; Home adds the page language. Card label "Contact LWSCA" / "التواصل مع المؤسسة".
-  - Key figures source line: "Sources: AWSP project database; investment and donor figures as published by the programme".
+  - Key figures source line: "Sources: AWSP project database; investment figure as published by the programme".
   - Home map has an accessible name, and scroll-wheel zoom starts only after a click or focus.
   - News dates on Home are formatted in the page language.
 - Open:
@@ -149,9 +150,13 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
   - "At a glance" keeps Eastern Arabic digits (Product Owner decision).
 
 ### For Brief 004 (Product Owner, 2026-12-05)
+- **Dashboard "Top Donors & Partners" list:** typed in (`DONORS` in `src/components/Dashboard/DashboardView.tsx`) and contradicts the project data. ICRC is not in the data. UNICEF is about $22K in the data but $11.6M on the Dashboard.
+- **Possible duplicate donor names (Stage 2 data clean-up in /admin):** European Union / European Commission; French Government Grant / French MFA; UK FCDO (DFID) / UK Government Grant; Kuwait / Kuwait Government; US Government Grant / US State Dept – Yemen Unit / USAID; the joint entry "KfW / UNDP" (KfW and UNDP are also listed on their own). The donor count follows the corrected data.
+- **Map legend language:** the map legend (intervention types) is in English on Arabic pages.
+- **Dashboard language:** the Dashboard page fixes its language to English (`useState('en')` in `src/components/Dashboard/DashboardView.tsx`, rendered by `src/app/[locale]/dashboard/page.tsx`), so Arabic pages show English text and English links inside a right-to-left page. Punctuation in that English text lands on the wrong side (for example the map legend reads ":SIZE BY"). Brief 003 isolated the Dashboard figures and the roadmap heading only. This is also the cause of the Framework link note below.
 - **Dashboard Framework link:** on Arabic pages the Dashboard "Framework" link points to the English About page (`/en/about#framework`).
 - **Security:** map tooltips build HTML from project text without escaping (`src/components/Projects/ProjectsMap.tsx`). Escape the values or pass a DOM node.
-- **Map tiles failing:** CARTO tiles show "API KEY REQUIRED". They also fail on the live site.
+- **Map tiles failing:** CARTO basemap tiles show "API KEY REQUIRED" watermarks (Home, Projects and Dashboard maps). They also fail on the live site.
 - **Keyboard access to markers:** map markers cannot be reached or opened by keyboard.
 
 ### For Brief 006 (Product Owner, 2026-12-05)
