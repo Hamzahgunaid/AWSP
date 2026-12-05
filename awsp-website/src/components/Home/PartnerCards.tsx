@@ -7,7 +7,8 @@ import LogoImage from '@/components/Shared/LogoImage';
 // Keyed by partner id, so a change of order in the data cannot swap them.
 const STYLE: Record<string, { bar: string; en: string; ar: string }> = {
   mwe:       { bar: 'var(--blue-600)',  en: 'Visit MWE',          ar: 'زيارة موقع الوزارة' },
-  lwsca:     { bar: 'var(--blue-500)',  en: 'Visit LWSCA',        ar: 'زيارة موقع المؤسسة' },
+  // The LWSCA card links to the Contact page (Product Owner, PR #35 decision 2).
+  lwsca:     { bar: 'var(--blue-500)',  en: 'Contact LWSCA',      ar: 'التواصل مع المؤسسة' },
   taskforce: { bar: 'var(--amber-500)', en: 'Meet the Taskforce', ar: 'تعرف على فريق العمل' },
 };
 

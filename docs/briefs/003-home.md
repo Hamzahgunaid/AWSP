@@ -109,3 +109,12 @@ Product Owner, 2026-12-05.
 - **News dates.** Formatted with the page locale (Arabic month names on Arabic pages). No stored data changes.
 - **"At a glance" digits.** Eastern Arabic digits stay as they are.
 - **Brief 004 notes (CONTEXT.md).** Map tooltip HTML escaping (security), map tiles failing (they also fail on the live site), keyboard access to markers.
+
+## Decisions on PR #35
+Product Owner, 2026-12-05.
+
+1. **Key figures source line.** Replaced with the approved text. EN: "Sources: AWSP project database; investment and donor figures as published by the programme". AR: "المصادر: قاعدة بيانات مشاريع الخطة، وأرقام الاستثمار والمانحين كما نشرها البرنامج".
+2. **LWSCA card label.** "Contact LWSCA" / "التواصل مع المؤسسة". The link stays on the Contact page. The label is in `src/components/Home/PartnerCards.tsx`, not in a data file, so no allow-list entry was needed.
+3. **Home revalidation.** The Home page regenerates at most once every 24 hours (`export const revalidate = 86400` in `src/app/[locale]/page.tsx`), so the next-milestone line hides without a new deploy.
+4. **CONTEXT.md notes.** For Brief 006: Knowledge page PDF links return 404; apply `frameworkPdfAvailable` and hide any other document whose file is missing. For Brief 004: the Dashboard "Framework" link on Arabic pages points to the English About page.
+5. **Old branch.** `brief-003-home` deleted locally. Deleting it on GitHub is refused from this session (the proxy blocks branch deletion), so the Product Owner deletes it on GitHub.
