@@ -11,8 +11,8 @@ import HomeCTA      from '@/components/Home/HomeCTA';
 
 // Home (Brief 003): nine sections in the order of the Gate 2 Home board.
 
-// Regenerate at most once every 24 hours, so date-based content (the next
-// milestone line) updates without a new deploy (Product Owner, PR #35 decision 3).
+// Regenerated on the first visit after 24 hours, so date-based content (the
+// next milestone line) updates without a new deploy (Product Owner, PR #35 decision 3).
 export const revalidate = 86400;
 
 export default async function HomePage({
