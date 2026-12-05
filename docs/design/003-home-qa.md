@@ -265,3 +265,47 @@ Fix H1 and re-shoot rtl-home-facts at 1440 and 375 in AR, plus one EN shot. Deci
 
 ### Files written
 - /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
+
+---
+
+## Re-check 2: RTL figures fix (2026-12-05)
+
+Reviewer: ui-design-qa. Branch: brief-003-rtl-figures at commit 8476c3a. Scope: H1, M5 and the Dashboard legend from the previous re-check.
+
+### Verdict: PASS (no critical, high or medium findings open). H1 and M5 are closed. The legend colon (L15, low) is acceptable to defer to Brief 004.
+
+Method: code read (home.css:101, dashboard/page.tsx:225 and 405). Screenshots read: rtl-home-facts-ar-375, rtl-home-facts-ar-1440, rtl-home-facts-en-375, rtl-dashboard-heading, rtl-dashboard-legend. Not opened by eye: rtl-home-facts-en-1440 (judged from the EN 375 shot and the supplied measurement). The 0 px start-edge measurements are taken from the results supplied; the shots agree with them.
+
+### Checks
+| Item | Result | Evidence |
+|---|---|---|
+| H1: "42.4%" and "36%" start edge (AR) | CLOSED | home.css:101 now has `align-self: flex-start`. In AR 375 and AR 1440 all four values ("1.8 مليون", "42.4%", "88 من 112", "36%") sit flush right with their labels. "%" is on the right of the digits |
+| EN no regression | PASS | EN 375: all four values flush left with their labels, same as before. Order "1.8 million", "42.4%", "88 of 112", "36%" is intact. No overflow or clipping |
+| 375 layout | PASS | Two-column grid, no clipping in AR or EN |
+| M5: roadmap heading | CLOSED | page.tsx:225 wraps the English string in `LtrValue`. The shot reads "12-PHASE PROGRAMME ROADMAP", in order |
+| Dashboard legend | SEEN | "Under 20", "20-24", "25-29", "30+" and "Number of projects" read correctly. The size label reads ":SIZE BY" (see L15) |
+| Logical CSS | PASS | `align-self: flex-start` is direction-aware. No left or right added |
+| Tokens, no new hex | PASS | Only a layout property added. No colour change |
+| Contrast, keyboard, targets, overflow | PASS | Unchanged by this fix; no overflow at 375 (measured) |
+
+### Finding
+L15. Low. Dashboard legend shows ":SIZE BY" with the colon at the wrong end on Arabic pages.
+- File: awsp-website/src/app/[locale]/dashboard/page.tsx, legend block near line 403 (the "SIZE BY" label is English text in an RTL row, so the colon moves to the start).
+- Judgement: acceptable to defer to Brief 004. The label is decorative-scale (uppercase small caption), the meaning is clear, and the whole Dashboard is English inside an RTL page, which Brief 004 resolves with a proper Arabic locale. Fixing only this label would leave the arrows and metric sub-lines (L13) in the same state, so a partial fix adds little. Condition: keep it recorded in CONTEXT.md for Brief 004 and make sure Brief 004 lists it as an acceptance check. If the Product Owner wants a quick fix first, wrapping the label in `LtrValue` is a one-line change.
+
+### Pass or fail per check (this round)
+| Check | Result |
+|---|---|
+| AR and EN both work | PASS |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (measured) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA | PASS |
+| Keyboard access | PASS (unchanged) |
+| Directional icons flip, alt text | PASS (L13 for Dashboard stays with Brief 004) |
+
+### Still open
+M1, M3, L1 to L4, L6, L9, L13, L14, L15. None blocks this branch.
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
