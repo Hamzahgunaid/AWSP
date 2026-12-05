@@ -149,9 +149,11 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
   - "At a glance" keeps Eastern Arabic digits (Product Owner decision).
 
 ### For Brief 004 (Product Owner, 2026-12-05)
+- **Map legend language:** the map legend (intervention types) is in English on Arabic pages.
+- **Dashboard language:** the Dashboard page fixes its language to English (`useState('en')` in `src/app/[locale]/dashboard/page.tsx`), so Arabic pages show English text and English links inside a right-to-left page. Punctuation in that English text lands on the wrong side (for example the map legend reads ":SIZE BY"). Brief 003 isolated the Dashboard figures and the roadmap heading only. This is also the cause of the Framework link note below.
 - **Dashboard Framework link:** on Arabic pages the Dashboard "Framework" link points to the English About page (`/en/about#framework`).
 - **Security:** map tooltips build HTML from project text without escaping (`src/components/Projects/ProjectsMap.tsx`). Escape the values or pass a DOM node.
-- **Map tiles failing:** CARTO tiles show "API KEY REQUIRED". They also fail on the live site.
+- **Map tiles failing:** CARTO basemap tiles show "API KEY REQUIRED" watermarks (Home, Projects and Dashboard maps). They also fail on the live site.
 - **Keyboard access to markers:** map markers cannot be reached or opened by keyboard.
 
 ### For Brief 006 (Product Owner, 2026-12-05)

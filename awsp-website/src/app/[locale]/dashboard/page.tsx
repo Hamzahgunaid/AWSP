@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import DistrictMap from '@/components/Dashboard/DistrictMapDynamic';
+import LtrValue, { isLatinValue } from '@/components/Shared/LtrValue';
 
 const PHASES = [
   { n: 1,  status: 'completed', labelEn: 'Framework',      labelAr: 'الإطار' },
@@ -192,15 +193,21 @@ export default function DashboardPage() {
                   color: 'var(--text)', lineHeight: 1,
                   fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em',
                 }}>
-                  {tile.value}
-                  <span style={{ fontSize: '0.5em', color: 'var(--text-muted)', marginInlineStart: '4px' }}>{tile.unit}</span>
+                  <LtrValue>
+                    {tile.value}
+                    <span style={{ fontSize: '0.5em', color: 'var(--text-muted)', marginInlineStart: '4px' }}>{tile.unit}</span>
+                  </LtrValue>
                 </div>
                 <div style={{
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   fontSize: '12px', fontWeight: '600', marginTop: '8px',
                   color: tile.trend === 'up' ? 'var(--blue-700)' : 'var(--text-muted)', fontFamily: ff,
                 }}>
-                  {tile.trend === 'up' ? '↑' : '→'} {isAr ? tile.deltaAr : tile.deltaEn}
+                  {tile.trend === 'up' ? '↑' : '→'}{' '}
+                  {(() => {
+                    const d = isAr ? tile.deltaAr : tile.deltaEn;
+                    return isLatinValue(d) ? <LtrValue>{d}</LtrValue> : d;
+                  })()}
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', fontFamily: ff }}>
                   {isAr ? tile.noteAr : tile.noteEn}
@@ -215,7 +222,7 @@ export default function DashboardPage() {
             {/* Phase progress panel */}
             <div style={panelStyle}>
               <div style={headStyle}>
-                <h3 style={headH3}>{isAr ? 'خارطة طريق البرنامج — ١٢ مرحلة' : '12-Phase Programme Roadmap'}</h3>
+                <h3 style={headH3}>{isAr ? 'خارطة طريق البرنامج — ١٢ مرحلة' : <LtrValue>12-Phase Programme Roadmap</LtrValue>}</h3>
                 <Link href={`/${locale}/about#phases`} style={moreLink}>
                   {isAr ? 'عرض التفاصيل ←' : 'View detailed roadmap →'}
                 </Link>
@@ -395,7 +402,7 @@ export default function DashboardPage() {
                   ].map(s => (
                     <span key={s.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                       <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: s.color, border: '1px solid var(--blue-700)', display: 'inline-block' }} />
-                      {s.label}
+                      {isLatinValue(s.label) ? <LtrValue>{s.label}</LtrValue> : s.label}
                     </span>
                   ))}
                 </div>

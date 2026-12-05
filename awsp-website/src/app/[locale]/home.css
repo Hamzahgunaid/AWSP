@@ -98,7 +98,7 @@
   background: var(--blue-50); border-radius: var(--radius-md);
   border-block-start: 4px solid var(--blue-600);
 }
-.home-fact__value { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.1; color: var(--blue-700); }
+.home-fact__value { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.1; color: var(--blue-700); align-self: flex-start; }
 .home-fact__label { font-size: 14px; line-height: 1.45; color: var(--text); }
 
 /* ---------- 4. Plan progress ---------- */
