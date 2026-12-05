@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HomeMap from './HomeMap';
+import LtrValue from '@/components/Shared/LtrValue';
 import { featuredProjects, mapProjects, projectTitle, usdCompact } from './homeData';
 
 // Where we work (Brief 003 section 6). Map preview and the three highest-cost
@@ -39,7 +40,7 @@ export default function WhereWeWork({ locale }: { locale: string }) {
                         {donor && <bdi>{donor}</bdi>}
                       </span>
                       <span className="home-project__figures">
-                        <span dir="ltr">{p.cost_usd > 0 ? usdCompact(p.cost_usd) : '—'}</span>
+                        <LtrValue>{p.cost_usd > 0 ? usdCompact(p.cost_usd) : '—'}</LtrValue>
                         <span>{p.year}</span>
                       </span>
                     </Link>

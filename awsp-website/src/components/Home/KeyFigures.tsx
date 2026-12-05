@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { keyFigures } from './homeData';
 import { PUBLISHED_FIGURES } from '@/config/publishedFigures';
+import LtrValue from '@/components/Shared/LtrValue';
 
 // Key figures band (Brief 003 section 2). Blue 700, white text.
 // Projects, districts and phases are calculated from the live data; total
@@ -26,7 +27,7 @@ export default function KeyFigures({ locale }: { locale: string }) {
           {items.map(item => (
             <li key={item.labelEn}>
               <Link href={`/${locale}${item.href}`} className="home-figures__item">
-                <span className="home-figures__value" dir="ltr">{item.value}</span>
+                <LtrValue className="home-figures__value">{item.value}</LtrValue>
                 <span className="home-figures__label">{isAr ? item.labelAr : item.labelEn}</span>
               </Link>
             </li>
