@@ -145,3 +145,52 @@ M1 (tile watermark, may be sandbox only), M3 (small phase text), L1 to L4, L6, L
 
 ### Files written
 - /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
+
+---
+
+## Re-check: PR #35 decisions (2026-12-05)
+
+Reviewer: ui-design-qa. Scope: two text changes on Home. (1) Key figures source line on the Blue 700 band. (2) LWSCA partner card link label "Contact LWSCA" / "التواصل مع المؤسسة".
+
+### Verdict: PASS (no critical, high or medium findings; 1 low). Closes M4.
+
+Method: code read (KeyFigures.tsx, PartnerCards.tsx, home.css, globals.css tokens). Screenshots read: figures band EN and AR at 1440 and 375, full Home EN and AR at 1440. Overflow and 44 px targets taken from the measured results supplied.
+
+### Source line on the Blue 700 band
+| Check | Result | Evidence |
+|---|---|---|
+| Contrast | PASS | home.css:31-32: 13 px, `--surface` (#FFFFFF) on `--blue-700` (#136FA8), about 5.4:1. Above 4.5:1 for small text. Blue 700 is the permitted background for small white text |
+| Wrapping EN 1440 / AR 1440 | PASS | One line in both, no clipping |
+| Wrapping 375 | PASS | Two lines in EN and AR, within the padding, no orphan word or stray punctuation. AR breaks after the comma-led clause, readable |
+| Alignment | PASS | Sits at the start edge: left in EN, right in AR, flush with the first card edge. Logical alignment, no directional CSS |
+| RTL punctuation | PASS | Colon after "المصادر" and the Arabic comma render on the correct side in the AR shots |
+| Figures "20+" and ">$51M" | PASS | `dir="ltr"` on the value keeps order in AR (seen at 1440 and 375) |
+| M4 (source covers published figures) | CLOSED | New text names both the project database and the published investment and donor figures |
+
+### LWSCA partner card
+| Check | Result | Evidence |
+|---|---|---|
+| Label and wording | PASS | EN "Contact LWSCA", AR "التواصل مع المؤسسة" as specified (PartnerCards.tsx:11) |
+| Arrow | PASS | Internal arrow with `icon-dir` (line 64-67, globals.css:276). Points right in EN, left in AR in the 1440 shots. The LWSCA link is internal, so the north-east external arrow is not used |
+| Card balance | PASS | EN and AR 1440: all three links share one baseline (`.home-partner__text` has `flex:1`). Three equal columns, equal height. The LWSCA name wraps to two lines in EN and the role/name/text blocks stay aligned at the top of the card below the logo. Label is shorter than "Visit MWE" neighbour pair, no wrap |
+| Touch target | PASS | `.home-link` min-height 44 (home.css:24); measured, none under 44 px |
+| Contrast of link | PASS | Blue 700 on white, above 4.5:1 |
+| Logical CSS and tokens | PASS | No left/right in the changed files; `--bar` uses tokens; no hex added |
+| Overflow 375 | PASS | Measured, none. One column on mobile (home.css:167) |
+
+### New finding
+L12. Low (carried, not new). The LWSCA card link text "Contact LWSCA" is now a different action from the card's other content, but the whole card is one link and the logo is decorative (`alt=""`). Screen readers read the full card text as the link name, ending in "Contact LWSCA". Acceptable. Note only; no fix needed.
+
+### Pass or fail per check (this round)
+| Check | Result |
+|---|---|
+| AR and EN both work | PASS |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (measured) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA, white on Blue 700 | PASS |
+| Keyboard access | PASS (unchanged; link focus ring from globals.css) |
+| Directional icons flip, alt text | PASS |
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)

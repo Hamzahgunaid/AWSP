@@ -33,7 +33,10 @@ export default function KeyFigures({ locale }: { locale: string }) {
           ))}
         </ul>
         <p className="home-source home-source--on-blue">
-          {isAr ? 'المصدر: قاعدة بيانات مشاريع خطة قطاع المياه' : 'Source: AWSP project database'}
+          {/* Approved text (Product Owner, PR #35 decision 1, 2026-12-05). */}
+          {isAr
+            ? 'المصادر: قاعدة بيانات مشاريع الخطة، وأرقام الاستثمار والمانحين كما نشرها البرنامج'
+            : 'Sources: AWSP project database; investment and donor figures as published by the programme'}
         </p>
       </div>
     </section>

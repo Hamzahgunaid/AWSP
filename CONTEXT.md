@@ -85,7 +85,7 @@ Remaining moderate and low advisories are out of Brief 000c scope (for example i
 - **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
 
 ## Last completed task
-Brief 003: Home. Merged to `main` in PR #34 (Briefs 001 and 002 merged in PR #32 and PR #33). The Product Owner decisions of 2026-12-05 are in a follow-up pull request from branch `brief-003-home-decisions` (PR #35), awaiting Technical Reviewer merge.
+Brief 003: Home. Merged to `main` in PR #34 (Briefs 001 and 002 merged in PR #32 and PR #33). The Product Owner decisions of 2026-12-05 were merged in PR #35. The decisions on PR #35 (source line, LWSCA label, 24-hour revalidation, Brief 004 and 006 notes) are in a follow-up pull request from branch `brief-003-home-pr35-decisions`, awaiting Technical Reviewer merge.
 
 ## Next task
 Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Brief 003 decisions are recorded in its brief.
@@ -132,23 +132,28 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
   - English-page toggle name: closed in Brief 003 ("Switch to Arabic").
   - Install banner name on Arabic pages: closed in Brief 003 ("خطة قطاع المياه في عدن", `lang="ar"`).
 
-### Brief 003: Home (merged in PR #34; decisions in PR #35)
+### Brief 003: Home (merged in PR #34 and PR #35; final decisions in a follow-up pull request)
 - Done: Home rebuilt with nine sections in board order (hero, key figures, why invest now, plan progress, priority areas, where we work, partners, latest news, call to action). Ticker, scroll indicator, snapshot cards and old news section removed (`KPIBand`, `NewsStrip`, `SnapshotCards` deleted). Styles in `src/app/[locale]/home.css`; live figures in `src/components/Home/homeData.ts`.
 - Carried over from Brief 002: English toggle "Switch to Arabic"; header and mobile panel menus named "Main navigation" / "التنقل الرئيسي"; footer menu named "Footer navigation" / "روابط التذييل"; install banner mark named in Arabic with `lang="ar"` on Arabic pages (`BrandMark` takes `label` and `lang`).
-- Product Owner decisions D1 to D4 and follow-ups (2026-12-05) are recorded in the brief:
+- Product Owner decisions D1 to D4, follow-ups and the PR #35 decisions (2026-12-05) are recorded in the brief:
   - Total investment ">$51M" and donors "20+" come from `src/config/publishedFigures.ts` (published figures; replace with calculated values in Stage 2). Projects, districts and phases are calculated.
-  - The next milestone is the earliest future end date among the phases in progress; with none, the line is hidden. Home is generated at build time, so the date is compared at build: a date that passes between deploys stays until the next build.
+  - The next milestone is the earliest future end date among the phases in progress; with none, the line is hidden. Home is regenerated on the first visit after 24 hours (`revalidate = 86400`), so a passed date hides about a day later without a new deploy. The JSON in `src/data/` is read at build time, so content edits (including phase statuses) still need a new deploy to show.
   - AC3 closed by the Product Lead's check against the Diagnostic Study Vol. A (all four figures match).
   - `frameworkPdfAvailable` in `src/config/features.ts` (default false) hides every Framework download: Home hero, Home call-to-action band, footer Resources (column hidden), About hero and About framework section.
-  - LWSCA partner link changed in `partners.json` to `/contact`; Home adds the page language.
+  - LWSCA partner link changed in `partners.json` to `/contact`; Home adds the page language. Card label "Contact LWSCA" / "التواصل مع المؤسسة".
+  - Key figures source line: "Sources: AWSP project database; investment and donor figures as published by the programme".
   - Home map has an accessible name, and scroll-wheel zoom starts only after a click or focus.
   - News dates on Home are formatted in the page language.
 - Open:
   - Framework PDF not yet supplied (set `frameworkPdfAvailable` to true once it is in `public/docs/`).
-  - The Knowledge page still lists the Framework and other PDFs from `documents.json` (protected data); those links return 404.
   - "At a glance" keeps Eastern Arabic digits (Product Owner decision).
 
 ### For Brief 004 (Product Owner, 2026-12-05)
+- **Dashboard Framework link:** on Arabic pages the Dashboard "Framework" link points to the English About page (`/en/about#framework`).
 - **Security:** map tooltips build HTML from project text without escaping (`src/components/Projects/ProjectsMap.tsx`). Escape the values or pass a DOM node.
 - **Map tiles failing:** CARTO tiles show "API KEY REQUIRED". They also fail on the live site.
 - **Keyboard access to markers:** map markers cannot be reached or opened by keyboard.
+
+### For Brief 006 (Product Owner, 2026-12-05)
+- **Knowledge page PDF links return 404.** Apply `frameworkPdfAvailable` to the Framework document, and hide any other document whose file is missing (documents listed in `src/data/documents.json`).
+
