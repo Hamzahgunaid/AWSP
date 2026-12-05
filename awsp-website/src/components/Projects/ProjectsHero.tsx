@@ -1,4 +1,5 @@
 import LtrValue from '@/components/Shared/LtrValue';
+import { donorCount } from '@/lib/figures';
 
 export default function ProjectsHero({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
@@ -56,7 +57,7 @@ export default function ProjectsHero({ locale }: { locale: string }) {
             { val: '194',   labelEn: 'Total Projects',    labelAr: 'إجمالي المشاريع' },
             { val: '8',     labelEn: 'Districts',          labelAr: 'المديريات' },
             { val: '>$51M', labelEn: 'Total Investment',  labelAr: 'إجمالي الاستثمار' },
-            { val: '22+',   labelEn: 'Donors',            labelAr: 'الجهات المانحة' },
+            { val: String(donorCount()), labelEn: 'Donors', labelAr: 'المانحون' },
           ].map((k, i) => (
             <div key={i}>
               <div style={{ fontFamily: serif, fontSize: '2rem', fontWeight: '400', color: 'var(--surface)', lineHeight: 1 }}><LtrValue>{k.val}</LtrValue></div>

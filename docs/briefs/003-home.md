@@ -118,3 +118,15 @@ Product Owner, 2026-12-05.
 3. **Home revalidation.** The Home page regenerates at most once every 24 hours (`export const revalidate = 86400` in `src/app/[locale]/page.tsx`), so the next-milestone line hides without a new deploy.
 4. **CONTEXT.md notes.** For Brief 006: Knowledge page PDF links return 404; apply `frameworkPdfAvailable` and hide any other document whose file is missing. For Brief 004: the Dashboard "Framework" link on Arabic pages points to the English About page.
 5. **Old branch.** `brief-003-home` deleted locally. Deleting it on GitHub is refused from this session (the proxy blocks branch deletion), so the Product Owner deletes it on GitHub.
+
+## Donor count decision
+Product Owner, 2026-12-05.
+
+1. **Method.** Donors are counted from the project data (`src/data/projects.json`): distinct `donor_en` values, trimmed, blanks excluded. Five local and government sources are not counted: Al-Mansoura District, Local Council, Government, Government Support and Community Contributions. Result on 2026-12-05: 35. Names are not merged in code. Duplicate names are corrected later as data corrections in /admin (Stage 2), and the count follows the data.
+2. **"Majour".** Counted until the Taskforce confirms it.
+3. **One shared function.** `donorCount()` in `awsp-website/src/lib/figures.ts` gives the figure on Home (key figures), the Projects hero and the Dashboard. The exact number is shown, with no "+".
+4. **Label.** "Donors" / "المانحون" on all three pages.
+5. **Published figures.** The donor figure is removed from `src/config/publishedFigures.ts`. ">$51M" stays there.
+6. **Key figures source line.** EN: "Sources: AWSP project database; investment figure as published by the programme". AR: "المصادر: قاعدة بيانات مشاريع الخطة، ورقم الاستثمار كما نشره البرنامج".
+7. **Dashboard.** The "+2 this quarter" / "+٢ هذا الربع" text next to the donor figure is removed.
+8. **CONTEXT.md notes for Brief 004.** First item: the Dashboard "Top Donors & Partners" list is typed in and contradicts the project data. Also the possible duplicate donor names, for the Stage 2 data clean-up.
