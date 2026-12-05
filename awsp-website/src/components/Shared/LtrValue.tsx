@@ -7,7 +7,8 @@ import type { ReactNode } from 'react';
 
 /** True when the text has no Arabic letters or digits, so it can be shown left to right. */
 export function isLatinValue(text: string): boolean {
-  return !/[؀-ۿ]/.test(text);
+  // Arabic block U+0600 to U+06FF (letters and Arabic-Indic digits).
+  return !/[\u0600-\u06FF]/.test(text);
 }
 
 export default function LtrValue({ children, className }: { children: ReactNode; className?: string }) {

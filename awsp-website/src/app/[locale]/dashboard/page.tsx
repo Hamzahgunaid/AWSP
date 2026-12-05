@@ -222,7 +222,7 @@ export default function DashboardPage() {
             {/* Phase progress panel */}
             <div style={panelStyle}>
               <div style={headStyle}>
-                <h3 style={headH3}>{isAr ? 'خارطة طريق البرنامج — ١٢ مرحلة' : '12-Phase Programme Roadmap'}</h3>
+                <h3 style={headH3}>{isAr ? 'خارطة طريق البرنامج — ١٢ مرحلة' : <LtrValue>12-Phase Programme Roadmap</LtrValue>}</h3>
                 <Link href={`/${locale}/about#phases`} style={moreLink}>
                   {isAr ? 'عرض التفاصيل ←' : 'View detailed roadmap →'}
                 </Link>

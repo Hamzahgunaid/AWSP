@@ -194,3 +194,74 @@ L12. Low (carried, not new). The LWSCA card link text "Contact LWSCA" is now a d
 
 ### Files written
 - /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
+
+---
+
+## Re-check: RTL figures fix (2026-12-05)
+
+Reviewer: ui-design-qa. Branch: brief-003-rtl-figures. Scope: `LtrValue` (`<bdi dir="ltr" class="ltr-value">`) on Home key figures, Why invest values, featured project costs, Projects hero and Dashboard.
+
+### Verdict: FAIL (1 high, 1 medium, 2 low). Symbol placement is fixed everywhere checked. Start-edge alignment regressed for two Why invest values.
+
+Method: 10 Arabic screenshots read (Home figures, facts, featured; Projects hero; Dashboard top, at 1440 and 375). Code read: LtrValue.tsx, WhyInvest.tsx, home.css, globals.css:278-279. Overflow, 44 px targets and the reversed-symbol browser check are taken from the results supplied. Not checked by eye: any EN screenshot (none supplied; judged from code) and the Dashboard legend (below the supplied top-of-page shots; judged from code only).
+
+### Screens checked
+| Route | AR | EN | Widths |
+|---|---|---|---|
+| /ar and /en (Home: key figures, Why invest, featured projects) | screenshots | code only | 1440, 375 |
+| /ar and /en/projects (hero figures) | screenshots | code only | 1440, 375 |
+| /ar and /en/dashboard (top of page) | screenshot (page is English) | code only | 1440, 375 |
+
+### Findings
+
+H1. High. "42.4%" and "36%" sit at the left (end) edge of their cards on Arabic pages instead of the right (start) edge.
+- File: awsp-website/src/app/[locale]/home.css:101 (`.home-fact__value`), applied through awsp-website/src/components/Home/WhyInvest.tsx:37.
+- Evidence: rtl-home-facts-1440 and rtl-home-facts-375. "1.8 مليون" and "88 من 112" are flush right with their labels. "42.4%" and "36%" are flush left, so the four cards look inconsistent and the value is detached from its right-aligned label.
+- Cause: `.home-fact` is a column flex container, so the `<bdi>` becomes a full-width block item. Its own `direction: ltr` makes `text-align: start` resolve to left. The key figures avoid this because `.home-figures__value` has `align-self: flex-start` (home.css:88), which follows the RTL parent.
+- Fix: add `align-self: flex-start` to `.home-fact__value` (same as the key figures). Alternative: `text-align: end` is wrong in EN, so prefer `align-self`. Re-shoot AR 1440 and 375.
+
+M5. Medium. Dashboard heading "12-Phase Programme Roadmap" renders as "PHASE PROGRAMME ROADMAP-12" on Arabic pages. The number and hyphen move to the wrong end, which is the same bidi fault the brief fixes.
+- File: awsp-website/src/app/[locale]/dashboard/page.tsx:225 (English string `'12-Phase Programme Roadmap'` in an RTL context).
+- Evidence: rtl-dashboard-1440, roadmap card title.
+- Why the automated check missed it: it looks for symbol values, not a leading number with a hyphen.
+- Fix: wrap the English string in `<bdi dir="ltr">` (or give the h3 `dir="ltr"` when the string is English), or resolve it in Brief 004 when the Dashboard locale is fixed. Product Owner to decide whether it is in scope here.
+
+L13. Low. Dashboard text is English with RTL layout on Arabic pages: arrows in "→ All updates" and "→ View detailed roadmap" point right (toward the end), and the metric sub-lines such as "+2 this quarter ↑" are right-aligned English. Values and deltas themselves read correctly ("$51.9 M", "+$4.2M YTD", "28 %", "+12 vs last quarter"). Already recorded for Brief 004. Not a defect of this fix.
+
+L14. Low (content, for the Product Owner). Home key figures say "20+" partners and donors; the Projects hero says "22+" donors; the Dashboard says 22 active donors. The labels differ, but readers may see a conflict. Locked or published text, so not changed here.
+
+### What passed
+
+| Item | Result | Evidence |
+|---|---|---|
+| ">$51M" and "20+" on Home (AR) | PASS | Correct order at 1440 and 375, flush right, aligned with labels |
+| Key figures at 375 | PASS | Two-column grid, fifth card spans, no clipping. ">$51M" fits its card |
+| "42.4%", "36%" symbol placement | PASS | "%" is on the right of the digits. The edge alignment fails (H1) |
+| "1.8 مليون", "88 من 112" stay RTL | PASS | Read correctly, flush right |
+| Featured project costs "$4.0M", "$3.9M", "$3.4M" | PASS | "$" first, "M" last, on the start side of the row with the year beside them, at 1440 and 375 |
+| Projects hero ">$51M", "22+", "194", "8" | PASS | Correct order. Values share the right edge with their labels. At 375 the fourth figure wraps below, still right-aligned |
+| Dashboard values and deltas (28 %, 22, $51.9 M, 194, "+2", "+$4.2M YTD", "+12") | PASS | Correct order and right-aligned with labels at 1440 and 375 |
+| Dashboard legend | NOT SEEN | Code uses `LtrValue` (page.tsx:405, via `isLatinValue`). Needs a screenshot below the fold |
+| No horizontal overflow | PASS | Measured 1440 to 360; no overflow visible in the 375 shots |
+| 44 px targets | PASS | Measured |
+| Logical CSS | PASS | `.ltr-value` uses `direction` and `unicode-bidi` only. No left or right added in LtrValue.tsx or globals.css:279 |
+| No new hex | PASS | Fix adds none |
+| Contrast | PASS | Colours unchanged. White on Blue 700 band and Blue 700 on Blue 50 as before |
+| EN no visual regression | PASS (code only) | In an LTR parent, `dir="ltr"` and `direction: ltr` change nothing. `align-self: flex-start` on key figures is unchanged. In EN the Why invest values also start at the left. No EN screenshot was supplied; the Product Owner may want one EN shot of Why invest and Featured to confirm |
+
+### Pass or fail per check (this round)
+| Check | Result |
+|---|---|
+| AR and EN both work | FAIL (H1 on AR) |
+| Logical CSS only | PASS |
+| No overflow at 375 px | PASS (measured) |
+| Tokens only, no new hex | PASS |
+| WCAG 2.1 AA | PASS |
+| Keyboard and targets | PASS (unchanged, 44 px measured) |
+| Directional icons flip, alt text | PASS (not changed by this fix; L13 for Dashboard) |
+
+### To re-pass
+Fix H1 and re-shoot rtl-home-facts at 1440 and 375 in AR, plus one EN shot. Decide M5 (fix now or Brief 004). Capture the Dashboard legend.
+
+### Files written
+- /home/user/AWSP/docs/design/003-home-qa.md (this section appended)
