@@ -40,8 +40,8 @@ export function phaseList() {
  * Summary card: phases completed, and the next milestone. The data has no
  * milestone field, so the next milestone is the earliest end date, still in
  * the future, among the phases in progress (Product Owner, D2). When there is
- * none, the line is hidden. The Home page regenerates every 24 hours, so the
- * comparison is at most a day old.
+ * none, the line is hidden. The Home page is regenerated on the first visit
+ * after 24 hours, so the comparison is refreshed about once a day.
  */
 export function phaseSummary(now: Date = new Date()) {
   const completed = phases.filter(p => p.status === 'completed').length;
