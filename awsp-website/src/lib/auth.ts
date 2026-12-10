@@ -1,7 +1,7 @@
 import { createHash, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import type { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import { beginAttempt, clearFailures, failureDelay, lockoutKeys } from './auth-lockout';
+import { beginAttempt, clearFailures, failureDelay, lockoutKeys, usernameKey } from './auth-lockout';
 
 // Admin sign-in (Brief 000d, SEC-02). The password is checked against an
 // scrypt hash; the plain password is never stored or compared.
@@ -97,15 +97,16 @@ export const authOptions: NextAuthOptions = {
         }
 
         // The attempt is counted before the password is checked (see beginAttempt).
+        const adminUsername = process.env.ADMIN_USERNAME ?? '';
         const keys = lockoutKeys(clientIp(req?.headers), username);
-        if (!beginAttempt(keys)) {
+        if (!beginAttempt(keys, usernameKey(adminUsername))) {
           console.warn('[auth] Admin login refused: too many failed attempts');
           await failureDelay();
           return null;
         }
 
         // Both checks always run, whatever the first one returns.
-        const userOk = username.length <= MAX_USERNAME_LENGTH && usernameMatches(username, process.env.ADMIN_USERNAME ?? '');
+        const userOk = username.length <= MAX_USERNAME_LENGTH && usernameMatches(username, adminUsername);
         const passOk = password.length <= MAX_PASSWORD_LENGTH && (await passwordMatches(password, stored));
         if (userOk && passOk) {
           clearFailures(keys);
