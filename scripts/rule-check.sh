@@ -64,6 +64,9 @@ case "$FILE" in
   "$ROOT"/*) REL="${FILE#"$ROOT"/}" ;;
   *)         exit 0 ;;   # outside the repository: not our concern
 esac
+# Lower-case copy for matching, so a path in different letter case cannot skip
+# the checks on a case-insensitive file system (Brief 000d, SEC-06).
+REL_LC="${REL,,}"
 
 FAIL=0
 fail() {
@@ -81,17 +84,17 @@ is_allowed() {
     line="${line%%#*}"
     line="$(printf '%s' "$line" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
     [ -z "$line" ] && continue
-    case "$path" in "$line"*) return 0 ;; esac
+    case "${path,,}" in "${line,,}"*) return 0 ;; esac
   done < .claude/rule-check-allow
   return 1
 }
 
 # ---------- 3. Secrets paths (rule 5, never allowed) ----------
-BASENAME="$(basename "$REL")"
+BASENAME="$(basename "$REL_LC")"
 case "$BASENAME" in
   .env|.env.*) fail "$REL is an environment file. Secrets are never read, written or committed (rule 5)." ;;
 esac
-case "$REL" in
+case "$REL_LC" in
   secrets/*|*/secrets/*) fail "$REL is under secrets/. This area is denied (rule 5)." ;;
 esac
 
@@ -104,7 +107,11 @@ PROTECTED_PREFIXES=(
   "awsp-website/src/components/Admin/|/admin components (rule 4)"
   "awsp-website/src/app/api/auth/|auth configuration (rule 4)"
   "awsp-website/src/lib/auth.ts|auth configuration (rule 4)"
+  "awsp-website/src/lib/auth-lockout.ts|auth configuration (rule 4)"
   "awsp-website/src/proxy.ts|auth middleware (rule 4)"
+  "awsp-website/proxy.ts|auth middleware (rule 4)"
+  "awsp-website/src/middleware.ts|auth middleware (rule 4)"
+  "awsp-website/middleware.ts|auth middleware (rule 4)"
   "awsp-website/public/locales/|locale wording files (rule 3)"
   "vercel.json|deployment configuration (rule 4)"
   "awsp-website/vercel.json|deployment configuration (rule 4)"
@@ -113,8 +120,8 @@ PROTECTED_PREFIXES=(
 for entry in "${PROTECTED_PREFIXES[@]}"; do
   prefix="${entry%%|*}"
   label="${entry#*|}"
-  case "$REL" in
-    "$prefix"*)
+  case "$REL_LC" in
+    "${prefix,,}"*)
       if ! is_allowed "$REL"; then
         fail "$REL is a protected area: $label. Edit it only if the approved brief allows it, and list the path in .claude/rule-check-allow. Revert this change now."
       fi
@@ -161,10 +168,10 @@ if [ -n "$ADDED" ]; then
     | grep -oE '(^|[^&0-9A-Za-z_])#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})([^0-9A-Za-z_]|$)' \
     | grep -oE '#[0-9A-Fa-f]+' | tr 'a-f' 'A-F' | sort -u
   }
-  case "$REL" in
+  case "$REL_LC" in
     awsp-website/src/app/globals.css|awsp-website/src/styles/tokens.css) ;;
     awsp-website/src/*)
-      case "$REL" in
+      case "$REL_LC" in
         *.ts|*.tsx|*.js|*.jsx|*.mjs|*.css|*.scss)
           NEW_HEX="$(comm -23 <(printf '%s\n' "$ADDED" | hex_values) <(printf '%s\n' "$REMOVED" | hex_values) | tr '\n' ' ')"
           if [ -n "${NEW_HEX// /}" ]; then

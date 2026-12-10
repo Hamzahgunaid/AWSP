@@ -4,6 +4,13 @@ import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 
+// One generic sign-in error for every failure (Product Owner, Brief 000d, 2026-12-10).
+// The admin is English only; the Arabic text is kept for a future Arabic admin.
+const SIGN_IN_FAILED = {
+  en: 'Sign-in failed. Check your details or try again later.',
+  ar: 'تعذّر تسجيل الدخول. تحقّق من البيانات أو حاول لاحقاً.',
+} as const;
+
 export default function AdminLoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -20,7 +27,7 @@ export default function AdminLoginPage() {
     if (res?.ok) {
       router.push('/admin');
     } else {
-      setError('Invalid username or password.');
+      setError(SIGN_IN_FAILED.en);
     }
   };
 
@@ -59,7 +66,7 @@ export default function AdminLoginPage() {
             </label>
             <input id="username" type="text" value={username}
               onChange={e => setUsername(e.target.value)}
-              placeholder="admin" autoComplete="username" required
+              autoComplete="username" required
               style={{
                 padding: '12px 14px', fontSize: '14px', border: '1px solid #E5DFD0',
                 borderRadius: '8px', outline: 'none', background: '#F9F7F4',
