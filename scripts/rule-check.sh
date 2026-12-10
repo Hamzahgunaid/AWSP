@@ -24,6 +24,13 @@
 
 set -u
 
+# Case-insensitive matching below needs bash 4 or later. Block rather than
+# skip the checks on an older bash (for example macOS's default 3.2).
+if [ "${BASH_VERSINFO[0]:-0}" -lt 4 ]; then
+  echo "RULE-CHECK BLOCKED: bash 4 or later is required (found ${BASH_VERSION:-unknown}). Install a newer bash and retry." >&2
+  exit 2
+fi
+
 ROOT="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 cd "$ROOT" || exit 0
 ROOT="$(pwd -P)"
@@ -108,10 +115,10 @@ PROTECTED_PREFIXES=(
   "awsp-website/src/app/api/auth/|auth configuration (rule 4)"
   "awsp-website/src/lib/auth.ts|auth configuration (rule 4)"
   "awsp-website/src/lib/auth-lockout.ts|auth configuration (rule 4)"
-  "awsp-website/src/proxy.ts|auth middleware (rule 4)"
-  "awsp-website/proxy.ts|auth middleware (rule 4)"
-  "awsp-website/src/middleware.ts|auth middleware (rule 4)"
-  "awsp-website/middleware.ts|auth middleware (rule 4)"
+  "awsp-website/src/proxy.|auth middleware (rule 4)"
+  "awsp-website/proxy.|auth middleware (rule 4)"
+  "awsp-website/src/middleware.|auth middleware (rule 4)"
+  "awsp-website/middleware.|auth middleware (rule 4)"
   "awsp-website/public/locales/|locale wording files (rule 3)"
   "vercel.json|deployment configuration (rule 4)"
   "awsp-website/vercel.json|deployment configuration (rule 4)"

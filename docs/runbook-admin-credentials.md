@@ -74,4 +74,5 @@ Changing `NEXTAUTH_SECRET` signs out every open admin session. That is expected.
 - Every failed attempt also waits about one second.
 - The message on the page is the same for every failure. It does not say whether the username, the password or the lockout was the cause.
 - The counters are kept in the server's memory (Stage 1). They reset when Vercel starts a new server instance, for example after a redeploy. Each instance keeps its own counters. A lasting lockout comes in Stage 2 with the database.
+- Anyone who knows the username can set off the lockout for it. A username that is hard to guess makes this unlikely. Do not reuse any earlier admin username or password.
 - To clear a lockout sooner, redeploy.

@@ -1,6 +1,6 @@
 # CONTEXT.md: AWSP website, current state
 
-Last updated: 2026-12-04 (Brief 003)
+Last updated: 2026-12-11 (Brief 000d)
 
 ## Current state
 

@@ -1,13 +1,7 @@
 import { createHash, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import type { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import {
-  clearFailures,
-  failureDelay,
-  isLocked,
-  lockoutKeys,
-  recordFailure,
-} from './auth-lockout';
+import { beginAttempt, clearFailures, failureDelay, lockoutKeys } from './auth-lockout';
 
 // Admin sign-in (Brief 000d, SEC-02). The password is checked against an
 // scrypt hash; the plain password is never stored or compared.
@@ -23,8 +17,11 @@ const REQUIRED_AUTH_ENV = ['ADMIN_USERNAME', 'ADMIN_PASSWORD_HASH', 'NEXTAUTH_SE
  */
 const CLIENT_IP_HEADER = 'x-vercel-forwarded-for';
 
-/** Longest password accepted, so a huge input cannot tie up the server. */
+/** Longest password and username accepted, so a huge input cannot tie up the server. */
 const MAX_PASSWORD_LENGTH = 1024;
+const MAX_USERNAME_LENGTH = 256;
+/** Memory one scrypt check may use (the hash tool's settings need 32 MiB). */
+const MAX_SCRYPT_MEMORY = 256 * 1024 * 1024;
 
 type StoredHash = { N: number; r: number; p: number; salt: Buffer; hash: Buffer };
 
@@ -40,8 +37,9 @@ function parseStoredHash(value: string): StoredHash | null {
   const salt = Buffer.from(parts[4], 'base64url');
   const hash = Buffer.from(parts[5], 'base64url');
   const powerOfTwo = Number.isInteger(N) && N > 1 && (N & (N - 1)) === 0;
-  if (!powerOfTwo || N < 2 ** 14 || N > 2 ** 20) return null;
-  if (!(r >= 1 && r <= 32) || !(p >= 1 && p <= 16)) return null;
+  if (!powerOfTwo || N < 2 ** 14 || N > 2 ** 17) return null;
+  if (!(r >= 1 && r <= 16) || !(p >= 1 && p <= 4)) return null;
+  if (128 * N * r * p > MAX_SCRYPT_MEMORY) return null;
   if (salt.length < 16 || hash.length < 32 || hash.length > 128) return null;
   return { N, r, p, salt, hash };
 }
@@ -54,7 +52,7 @@ function scryptAsync(password: string, salt: Buffer, keylen: number, options: Sc
 
 async function passwordMatches(password: string, stored: StoredHash): Promise<boolean> {
   const { N, r, p, salt, hash } = stored;
-  const maxmem = 128 * N * r * p + 32 * 1024 * 1024;
+  const maxmem = 128 * N * r * p + 16 * 1024 * 1024;
   const candidate = await scryptAsync(password, salt, hash.length, { N, r, p, maxmem });
   return timingSafeEqual(candidate, hash);
 }
@@ -98,22 +96,22 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
+        // The attempt is counted before the password is checked (see beginAttempt).
         const keys = lockoutKeys(clientIp(req?.headers), username);
-        if (isLocked(keys)) {
+        if (!beginAttempt(keys)) {
           console.warn('[auth] Admin login refused: too many failed attempts');
           await failureDelay();
           return null;
         }
 
         // Both checks always run, whatever the first one returns.
-        const userOk = usernameMatches(username, process.env.ADMIN_USERNAME ?? '');
+        const userOk = username.length <= MAX_USERNAME_LENGTH && usernameMatches(username, process.env.ADMIN_USERNAME ?? '');
         const passOk = password.length <= MAX_PASSWORD_LENGTH && (await passwordMatches(password, stored));
         if (userOk && passOk) {
           clearFailures(keys);
           return { id: '1', name: 'AWSP Admin', email: 'admin@awsp.gov.ye' };
         }
 
-        recordFailure(keys);
         await failureDelay();
         return null;
       },

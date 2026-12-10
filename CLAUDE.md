@@ -33,7 +33,7 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
 
 Allowing a protected area for one brief: add its path prefix to `.claude/rule-check-allow`, only when the approved brief names it. Empty the file before the pull request is opened. CI fails any pull request to main while the file has entries (`scripts/check-allowlist.sh`). code-reviewer checks it.
 
-The rule-check hook is a guardrail, not a hard control. It runs after an Edit, Write, MultiEdit or NotebookEdit call and tells the agent to revert. Path matching ignores letter case. It does not see changes made through Bash. Review and the pull request diff remain the final control.
+The rule-check hook is a guardrail, not a hard control. It runs after an Edit, Write, MultiEdit or NotebookEdit call and tells the agent to revert. Path matching ignores letter case, and the hook needs bash 4 or later (it blocks on an older bash). It does not see changes made through Bash. Review and the pull request diff remain the final control.
 
 The Stop hook blocks once. If the checks still fail on the retry, the session may end, and the failure must be reported in the brief's report.
 
@@ -145,7 +145,7 @@ Agent files: `.claude/agents/<name>.md`. Keep this table and the files identical
   - CMS JSON content data and Taskforce profile data: `src/data/`
   - /admin logic: `src/app/admin/`, `src/app/[locale]/admin/`, `src/app/api/admin/`, `src/components/Admin/`
   - Auth configuration: `src/lib/auth.ts`, `src/lib/auth-lockout.ts`, `src/app/api/auth/`
-  - Middleware/proxy file, in every name Next.js accepts: `src/proxy.ts`, `proxy.ts`, `src/middleware.ts`, `middleware.ts`
+  - Middleware/proxy file, in every name and extension Next.js accepts: `src/proxy.*`, `proxy.*`, `src/middleware.*`, `middleware.*`
   - Locale files (rule 3): `public/locales/`
   - Deployment and build configuration: `vercel.json`, `next.config.*`
   - Always denied: `.env*`, `secrets/`
