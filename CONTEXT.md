@@ -1,6 +1,6 @@
 # CONTEXT.md: AWSP website, current state
 
-Last updated: 2026-12-04 (Brief 003)
+Last updated: 2026-12-11 (Brief 000d)
 
 ## Current state
 
@@ -51,7 +51,7 @@ API:
 - `NEXTAUTH_SECRET`
 - `NEXTAUTH_URL`
 - `ADMIN_USERNAME`
-- `ADMIN_PASSWORD`
+- `ADMIN_PASSWORD_HASH` (replaces `ADMIN_PASSWORD` from Brief 000d; see `docs/runbook-admin-credentials.md`)
 
 ### Check results (Brief 000c, 2026-12-04)
 | Check | Before (baseline) | After Brief 000c | Blocking |
@@ -67,28 +67,34 @@ xlsx removed (Product Owner decision, option A, 2026-12-04). It was installed bu
 
 Transitive major changes required by the minimum fixing versions: `uuid` 8.3.2 to 11.1.1 (required by next-auth 4.24.15; not imported in src) and `sharp` 0.34.5 to 0.35.6 (required by next 16.4.5; 0.x line). Accepted by the Product Owner (2026-12-04).
 
-Remaining moderate and low advisories are out of Brief 000c scope (for example i18next, the @typescript-eslint chain, @babel/core).
+Remaining moderate and low advisories: SEC-11, dependency advisories item (monitor), see Product Lead register.
 
 ### Repository and workflow
 - Agent team, rules and hooks: see root `CLAUDE.md`.
-- `main` has no branch protection yet. The GitHub default branch is `claude/awsp-programme-website-2bmXP`. `main` was synced with it on 2026-12-04 (PR #28, including the PR #27 PWA merge).
+- SEC-07, branch protection item: fixed. A repository ruleset, "Protect main", is active on `main` (checked read-only on 2026-12-11). The GitHub default branch is `main`.
 - Resend email integration exists only on the unmerged branch `claude/upbeat-fermi-X9YvM`. It is not part of the current site.
 
 ### Known risks and open issues
-- **Admin credential fallback removed (Brief 000b).** `auth.ts` now refuses admin login when `ADMIN_USERNAME`, `ADMIN_PASSWORD` or `NEXTAUTH_SECRET` is missing or blank, and logs the missing names only. The old fallback values remain in public git history: treat them as known. If any environment ever ran on them, rotate `NEXTAUTH_SECRET` and the admin password.
+Security items are named by Product Lead register ID only (Brief 000d). Details are kept in the register, not in this repository.
+- **SEC-01, credential rotation item (open):** the Product Owner sets new admin values in Vercel when Brief 000d is merged, following `docs/runbook-admin-credentials.md`. See Product Lead register.
 - **Critical advisories in `next` and `next-auth` (fixed in Brief 000c).** Upgraded within the current major versions. xlsx removed.
 - **SiteHeader colour on resize (closed, Brief 002):** the header is white at all times; the scroll logic is removed.
 - **InstallPromptBanner localStorage (open, low, existing):** reads localStorage during render. `awsp-website/CLAUDE.md` asks for no localStorage in components.
-- **Authentication design (out of scope, open):** plain string comparison (not constant-time, username checked before password), password kept in plain text in an environment variable, no hashing, no rate limiting or lockout.
-- **Middleware matcher (open):** `src/proxy.ts` excludes any `/admin/login*` path, not only `/admin/login`. `/api/admin/*` routes are outside the matcher and rely on a session check in each route.
-- **Login page placeholder (open, low):** the admin username field shows a generic placeholder that hints at a conventional username. Use a non-obvious username in every environment.
-- **Guardrail gaps (open, low):** `awsp-website/middleware.ts` and `awsp-website/src/middleware.ts` are not protected paths. rule-check does not normalise letter case (affects case-insensitive file systems). `awsp-website/.gitignore` ignores `.env*` without a `!.env.example` exception.
+- **SEC-02, admin sign-in item:** fixed in Brief 000d (hashed password, constant-time checks, one generic error, in-memory lockout). The lockout resets when a server instance restarts (accepted for Stage 1; a lasting store comes in Stage 2).
+- **SEC-03, admin route protection item:** fixed in Brief 000d.
+- **SEC-04, map tooltip item (open):** scheduled for Brief 004. See Product Lead register.
+- **SEC-05, login page item:** fixed in Brief 000d.
+- **SEC-06, repository guardrails item:** fixed in Brief 000d.
+- **SEC-07, branch protection item:** fixed (ruleset "Protect main").
+- **SEC-08, branch clean-up item (open):** branch report delivered with Brief 000d; the Product Owner decides which branches to delete.
+- **SEC-09, public wording item:** fixed in Brief 000d.
+- **SEC-11, dependency advisories item (monitor).**
 
 ## Last completed task
-Brief 003: Home. Merged to `main` in PR #34 (Briefs 001 and 002 merged in PR #32 and PR #33). The Product Owner decisions of 2026-12-05 were merged in PR #35. The decisions on PR #35 (source line, LWSCA label, 24-hour revalidation, Brief 004 and 006 notes) are in a follow-up pull request from branch `brief-003-home-pr35-decisions`, awaiting Technical Reviewer merge.
+Brief 000d: admin login hardening. Built on branch `brief-000d-admin-login-hardening`, pull request open, awaiting Technical Reviewer merge. Brief 003 (Home) is merged, including the RTL figures fix and the donor count (PR #37).
 
 ## Next task
-Brief 004 onwards: page briefs inside the new shell (to be issued by the Product Owner). Brief 003 decisions are recorded in its brief.
+After Brief 000d is merged: the Product Owner sets the new admin values in Vercel (SEC-01, `docs/runbook-admin-credentials.md`). Then Brief 004.
 
 ## Next steps (Product Owner decisions, 2026-12-04)
 
@@ -96,7 +102,7 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
 - Done: credential fallback removed (fail closed); CI allow-list check; root `.gitignore`; `vercel.json`, `awsp-website/vercel.json` and `awsp-website/next.config.*` protected; actions pinned by SHA (`actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, node24).
 
 ### Product Owner actions
-- Branch protection on `main` (item 4): the Product Owner sets it in GitHub. Make the CI check a required status so the allow-list check cannot be skipped.
+- Branch protection on `main` (item 4): done, ruleset "Protect main" (SEC-07).
 
 ### Deferred (not scheduled)
 - CODEOWNERS for `.claude/`, `scripts/`, `.github/`, `vercel.json`, `awsp-website/next.config.ts` (item 5).
@@ -155,7 +161,7 @@ Brief 004 onwards: page briefs inside the new shell (to be issued by the Product
 - **Map legend language:** the map legend (intervention types) is in English on Arabic pages.
 - **Dashboard language:** the Dashboard page fixes its language to English (`useState('en')` in `src/components/Dashboard/DashboardView.tsx`, rendered by `src/app/[locale]/dashboard/page.tsx`), so Arabic pages show English text and English links inside a right-to-left page. Punctuation in that English text lands on the wrong side (for example the map legend reads ":SIZE BY"). Brief 003 isolated the Dashboard figures and the roadmap heading only. This is also the cause of the Framework link note below.
 - **Dashboard Framework link:** on Arabic pages the Dashboard "Framework" link points to the English About page (`/en/about#framework`).
-- **Security:** map tooltips build HTML from project text without escaping (`src/components/Projects/ProjectsMap.tsx`). Escape the values or pass a DOM node.
+- **Security:** SEC-04, map tooltip item, see Product Lead register.
 - **Map tiles failing:** CARTO basemap tiles show "API KEY REQUIRED" watermarks (Home, Projects and Dashboard maps). They also fail on the live site.
 - **Keyboard access to markers:** map markers cannot be reached or opened by keyboard.
 

@@ -108,7 +108,7 @@ Product Owner, 2026-12-05.
 - **Home map.** Accessible name "Map of project locations in Aden" / "خريطة مواقع المشاريع في عدن". Scroll-wheel zoom only after the user clicks or focuses the map.
 - **News dates.** Formatted with the page locale (Arabic month names on Arabic pages). No stored data changes.
 - **"At a glance" digits.** Eastern Arabic digits stay as they are.
-- **Brief 004 notes (CONTEXT.md).** Map tooltip HTML escaping (security), map tiles failing (they also fail on the live site), keyboard access to markers.
+- **Brief 004 notes (CONTEXT.md).** SEC-04, map tooltip item (see Product Lead register), map tiles failing (they also fail on the live site), keyboard access to markers.
 
 ## Decisions on PR #35
 Product Owner, 2026-12-05.
