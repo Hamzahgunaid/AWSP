@@ -7,8 +7,8 @@ Close the security gaps found in Brief 000: remove the hard-coded admin credenti
 
 ## Background and decisions made
 - Brief 000 (repository setup) is merged (PR #29). Its reviews found these items; the Product Owner approved them for this brief on 2026-12-04 (hardening items 6, 7, 9, 10 and the auth.ts fallback).
-- awsp-website/src/lib/auth.ts falls back to hard-coded admin credentials when ADMIN_USERNAME or ADMIN_PASSWORD is not set. The repository is public. The Product Owner confirmed ADMIN_USERNAME, ADMIN_PASSWORD and NEXTAUTH_SECRET are set in Vercel for Production and Preview (2026-12-04).
-- The fallback values stay visible in the public git history. Treat them as known to anyone.
+- awsp-website/src/lib/auth.ts had a hard-coded credential fallback (fixed by this brief). The repository is public. The Product Owner confirmed ADMIN_USERNAME, ADMIN_PASSWORD and NEXTAUTH_SECRET are set in Vercel for Production and Preview (2026-12-04).
+- Follow-up: SEC-01, credential rotation item, see Product Lead register (Brief 000d).
 - Security level: L2 Sensitive.
 - Baseline lint errors and dependency upgrades are Brief 000c, not this brief.
 

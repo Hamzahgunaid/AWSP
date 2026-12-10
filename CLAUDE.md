@@ -16,7 +16,7 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
    Enforced by: code-reviewer.
 3. **No wording changes in locale files** (`awsp-website/public/locales/`) unless the brief allows them. The same applies to inline Arabic and English text in components (Content pack).
    Enforced by: rule-check hook (locale files), code-reviewer (locale files and inline text).
-4. **Protected areas are not edited** unless the brief allows: CMS JSON content data, Taskforce profile data, /admin logic, auth configuration, deployment and build configuration (`vercel.json`, `awsp-website/vercel.json`, `awsp-website/next.config.ts` and any other `next.config.*`). Paths are listed in section 7.
+4. **Protected areas are not edited** unless the brief allows: CMS JSON content data, Taskforce profile data, /admin logic, auth configuration (including the middleware/proxy file), deployment and build configuration (`vercel.json`, `awsp-website/vercel.json`, `awsp-website/next.config.ts` and any other `next.config.*`). Paths are listed in section 7.
    Enforced by: rule-check hook, code-reviewer.
 5. **Secrets are never read, printed or committed.** `.env*` and `secrets/` are denied.
    Enforced by: `.claude/settings.json` permissions (Read and Edit tools, root and nested paths), rule-check hook (Edit and Write tools), security-reviewer. Limit: these do not cover Bash commands (for example `cat .env`). Never use Bash to open these files.
@@ -33,7 +33,7 @@ Each rule names how it is enforced. A brief may relax rules 2, 3 and 4 only wher
 
 Allowing a protected area for one brief: add its path prefix to `.claude/rule-check-allow`, only when the approved brief names it. Empty the file before the pull request is opened. CI fails any pull request to main while the file has entries (`scripts/check-allowlist.sh`). code-reviewer checks it.
 
-The rule-check hook is a guardrail, not a hard control. It runs after an Edit, Write, MultiEdit or NotebookEdit call and tells the agent to revert. It does not see changes made through Bash. Review and the pull request diff remain the final control.
+The rule-check hook is a guardrail, not a hard control. It runs after an Edit, Write, MultiEdit or NotebookEdit call and tells the agent to revert. Path matching ignores letter case. It does not see changes made through Bash. Review and the pull request diff remain the final control.
 
 The Stop hook blocks once. If the checks still fail on the retry, the session may end, and the failure must be reported in the brief's report.
 
@@ -47,7 +47,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 - Maps: Leaflet 1.9.4 and React-Leaflet. Leaflet is loaded with dynamic `import('leaflet')`. Leaflet CSS is imported from the leaflet package (`leaflet/dist/leaflet.css`).
 - External runtime assets: CARTO basemap tiles, Unsplash photos (hot-linked). See `docs/stack.md`.
 - Charts: Recharts is installed but not imported by any file.
-- Auth: next-auth v4 (credentials provider) for /admin. Middleware in `src/proxy.ts`.
+- Auth: next-auth v4 (credentials provider) for /admin. The admin password is checked against an scrypt hash (`ADMIN_PASSWORD_HASH`, made with `npm run --silent hash-password`; see `docs/runbook-admin-credentials.md`). Route protection in `src/proxy.ts`.
 - CMS: JSON files in `src/data/`, edited through /admin and the `/api/admin/*` routes, which write to those files.
 - Contact: `mailto:` link. No email service (Resend is not in use on this branch).
 - PWA: hand-written `public/sw.js` and `public/manifest.json`. No next-pwa.
@@ -75,7 +75,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
 ├── .github/               pull_request_template.md, workflows/ci.yml
 ├── docs/                  briefs/, decisions/, design/, incidents/, stack.md
 ├── scripts/               rule-check.sh, run-tests.sh, check-allowlist.sh,
-│                          audit-check.mjs
+│                          audit-check.mjs, hash-password.mjs
 └── awsp-website/          Next.js app
     ├── public/            brand/, icons/, images/, data/aden-districts.geojson,
     │                      locales/{ar,en}/common.json, manifest.json, sw.js
@@ -94,7 +94,7 @@ Agent folder limits ("writes in docs/ only", "tests/ only", "Bash limited to ...
         │                  Projects, PWA, Shared
         ├── data/          CMS JSON: projects, phases, news, documents,
         │                  partners, stakeholders, taskforce
-        ├── lib/           auth.ts, utils.ts
+        ├── lib/           auth.ts, auth-lockout.ts, utils.ts
         ├── types/         index.ts
         └── proxy.ts       next-auth middleware for /admin
 ```
@@ -139,12 +139,13 @@ Agent files: `.claude/agents/<name>.md`. Keep this table and the files identical
 - **Level: L2 Sensitive.** The site shows Taskforce member profiles.
 - **Data rules:**
   - Personal data (Taskforce profiles) is shown only as approved by the Product Owner.
-  - Environment variables are referred to by name only: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`.
+  - Environment variables are referred to by name only: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`.
   - New external services or CDNs are added to `docs/stack.md` before use.
 - **Protected areas (rule 4).** At the repository root: `vercel.json` (deployment configuration). Under `awsp-website/`:
   - CMS JSON content data and Taskforce profile data: `src/data/`
   - /admin logic: `src/app/admin/`, `src/app/[locale]/admin/`, `src/app/api/admin/`, `src/components/Admin/`
-  - Auth configuration: `src/lib/auth.ts`, `src/app/api/auth/`, `src/proxy.ts`
+  - Auth configuration: `src/lib/auth.ts`, `src/lib/auth-lockout.ts`, `src/app/api/auth/`
+  - Middleware/proxy file, in every name Next.js accepts: `src/proxy.ts`, `proxy.ts`, `src/middleware.ts`, `middleware.ts`
   - Locale files (rule 3): `public/locales/`
   - Deployment and build configuration: `vercel.json`, `next.config.*`
   - Always denied: `.env*`, `secrets/`

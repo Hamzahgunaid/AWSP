@@ -71,3 +71,14 @@ Out:
 ## Report back format
 - Plan summary before building.
 - After completion: files changed, a demo for each criterion, CI result, review findings, branch report, open issues, PR link.
+
+## Decisions on the plan
+Product Owner, 2026-12-11. Plan approved with these answers:
+1. /admin/login shows the English message only. The Arabic text stays in the code for a future Arabic admin.
+2. Register IDs: SEC-07 is the branch protection item (in place; recorded as fixed). SEC-11 is the dependency advisories item (monitor).
+3. /ar/admin and /en/admin stay as they are in this brief. They move to pre-launch QA.
+4. Branch protection is a repository ruleset, "Protect main", on main. Verified read-only; no repository setting is changed.
+5. docs/stack.md names ADMIN_PASSWORD_HASH.
+6. The hash tool requires at least 16 characters.
+7. The end of the lockout may be shown with a temporary, uncommitted local build with a shortened window; git diff shows it was reverted.
+8. The lockout client IP does not come from the client's own x-forwarded-for. It comes from the client IP header that Vercel documents as set by Vercel (x-vercel-forwarded-for, https://vercel.com/docs/headers/request-headers).

@@ -25,7 +25,7 @@ Project security level: **L2 Sensitive** (Taskforce member profiles).
 | Tailwind CSS v4 | Styling | Gate 2 brand tokens as CSS custom properties in `globals.css`, mapped with `@theme inline` |
 | Leaflet 1.9.4, React-Leaflet | Maps | Dynamic import. CSS imported from the leaflet package (unpkg.com no longer used, Brief 000c) |
 | Recharts | Charts | Installed, not used by any file |
-| next-auth v4 | /admin login (credentials provider) | Uses `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD` |
+| next-auth v4 | /admin login (credentials provider) | Uses `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` (scrypt hash, Node built-in crypto) |
 | Service worker (`public/sw.js`) | PWA offline support | Hand-written. No next-pwa |
 
 ## Not in use on the current branch
